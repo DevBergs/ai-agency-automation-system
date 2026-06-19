@@ -1,0 +1,385 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 930"
+  font-family="ui-monospace,'JetBrains Mono','Fira Code',monospace">
+
+  <defs>
+    <!-- Arrow markers -->
+    <marker id="a"   markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="#384058"/></marker>
+    <marker id="ab"  markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="#5A8AFF"/></marker>
+    <marker id="ag"  markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="#3AC97E"/></marker>
+    <marker id="ar"  markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="#FF4060"/></marker>
+    <marker id="ao"  markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><polygon points="0,0 7,3.5 0,7" fill="#E08020"/></marker>
+  </defs>
+
+  <!-- ── BACKGROUND ──────────────────────────────────────── -->
+  <rect width="1260" height="930" fill="#09090D"/>
+
+  <!-- Pricing zone background -->
+  <rect x="870" y="295" width="365" height="390" rx="10"
+        fill="#0B0D14" stroke="#1A2035" stroke-width="1"/>
+  <text x="1052" y="314" text-anchor="middle" fill="#1E2A40"
+        font-size="9" letter-spacing="3">CENOŠANAS MODULIS</text>
+
+  <!-- Output zone background -->
+  <rect x="42" y="820" width="810" height="90" rx="10"
+        fill="#0C0F0C" stroke="#1A2A1A" stroke-width="1"/>
+  <text x="447" y="838" text-anchor="middle" fill="#1E301E"
+        font-size="9" letter-spacing="3">GALA IZVADE</text>
+
+  <!-- ── TITLE ───────────────────────────────────────────── -->
+  <text x="630" y="24" text-anchor="middle" fill="#2A3858"
+        font-size="11" letter-spacing="5">AI_OS 2.0 — SISTĒMAS ALGORITMA KOKS  ·  v2.23.0</text>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN FLOW
+       ═══════════════════════════════════════════════════════ -->
+
+  <!-- ── ANKETA ── -->
+  <g transform="translate(420,62)">
+    <rect x="-115" y="-20" width="230" height="40" rx="8"
+          fill="#131B2E" stroke="#4A80FF" stroke-width="1.5"/>
+    <text x="0" y="-2" text-anchor="middle" fill="#D0DBFF"
+          font-size="13" font-weight="bold">ANKETA</text>
+    <text x="0" y="13" text-anchor="middle" fill="#3A5080"
+          font-size="9">app/index.html · LV/EN · multi-sadaļu vednis</text>
+  </g>
+
+  <!-- ANKETA → Mode A/B arrows -->
+  <line x1="350" y1="82" x2="280" y2="128" stroke="#2A3550" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="490" y1="82" x2="563" y2="128" stroke="#2A3550" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- ── Režīms A ── -->
+  <g transform="translate(248,150)">
+    <rect x="-85" y="-18" width="170" height="36" rx="6"
+          fill="#0D1812" stroke="#2A7A40" stroke-width="1"/>
+    <text x="0" y="-2" text-anchor="middle" fill="#3AC97E"
+          font-size="11" font-weight="bold">Režīms A</text>
+    <text x="0" y="12" text-anchor="middle" fill="#1E5030"
+          font-size="9">Lokāls · server.js · saglabā uz diska</text>
+  </g>
+
+  <!-- ── Režīms B ── -->
+  <g transform="translate(597,150)">
+    <rect x="-85" y="-18" width="170" height="36" rx="6"
+          fill="#0D1812" stroke="#2A7A40" stroke-width="1"/>
+    <text x="0" y="-2" text-anchor="middle" fill="#3AC97E"
+          font-size="11" font-weight="bold">Režīms B</text>
+    <text x="0" y="12" text-anchor="middle" fill="#1E5030"
+          font-size="9">Netlify · EmailJS → e-pasts</text>
+  </g>
+
+  <!-- Modes → /EXTRACT arrows -->
+  <line x1="248" y1="168" x2="370" y2="216" stroke="#2A3550" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="597" y1="168" x2="473" y2="216" stroke="#2A3550" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- ── /EXTRACT ── -->
+  <g transform="translate(420,238)">
+    <rect x="-115" y="-20" width="230" height="40" rx="8"
+          fill="#12141E" stroke="#5060CC" stroke-width="1.5"/>
+    <text x="0" y="-2" text-anchor="middle" fill="#9090FF"
+          font-size="13" font-weight="bold">/EXTRACT</text>
+    <text x="0" y="13" text-anchor="middle" fill="#40408A"
+          font-size="9">Q0–Q26 + EC1–EC11 → slug → ~/Documents/Web/[slug]/</text>
+  </g>
+
+  <!-- /EXTRACT → blueprint.json -->
+  <line x1="420" y1="258" x2="420" y2="302" stroke="#3AC97E" stroke-width="1.5" marker-end="url(#ag)"/>
+
+  <!-- ── blueprint.json ── -->
+  <g transform="translate(420,325)">
+    <rect x="-125" y="-21" width="250" height="42" rx="8"
+          fill="#0C180E" stroke="#3AC97E" stroke-width="2"/>
+    <text x="0" y="-2" text-anchor="middle" fill="#3AC97E"
+          font-size="13" font-weight="bold">blueprint.json</text>
+    <text x="0" y="14" text-anchor="middle" fill="#1E5030"
+          font-size="9">Vienīgais projekta fails · dati + PHASE_RESOURCES + SCOPE_FINAL</text>
+  </g>
+
+  <!-- blueprint.json → S1 (path: down → left → into S1 top) -->
+  <path d="M420,346 L420,374 L97,374 L97,393"
+        fill="none" stroke="#5060CC" stroke-width="1.5" marker-end="url(#ab)"/>
+
+  <!-- ── PHASE ROW ── -->
+  <!-- bracket bg -->
+  <rect x="42" y="393" width="716" height="78" rx="8"
+        fill="#100E07" stroke="#CC7010" stroke-width="1" opacity="0.7"/>
+
+  <!-- Phase label -->
+  <text x="758" y="436" fill="#804010" font-size="9" letter-spacing="2">SECĪGAS FĀZES</text>
+
+  <!-- /S1 -->
+  <g transform="translate(97,432)">
+    <rect x="-52" y="-30" width="104" height="60" rx="6"
+          fill="#18100A" stroke="#CC7010" stroke-width="1.5"/>
+    <text x="0" y="-10" text-anchor="middle" fill="#FF9030" font-size="12" font-weight="bold">/S1</text>
+    <text x="0" y="5"  text-anchor="middle" fill="#7A4810" font-size="8">Senior Conv.</text>
+    <text x="0" y="17" text-anchor="middle" fill="#7A4810" font-size="8">Strategist</text>
+  </g>
+
+  <!-- S1→S2 -->
+  <line x1="149" y1="432" x2="185" y2="432" stroke="#CC7010" stroke-width="1.5" marker-end="url(#ao)"/>
+
+  <!-- /S2 -->
+  <g transform="translate(237,432)">
+    <rect x="-52" y="-30" width="104" height="60" rx="6"
+          fill="#18100A" stroke="#CC7010" stroke-width="1.5"/>
+    <text x="0" y="-10" text-anchor="middle" fill="#FF9030" font-size="12" font-weight="bold">/S2</text>
+    <text x="0" y="5"  text-anchor="middle" fill="#7A4810" font-size="8">UX Architect</text>
+    <text x="0" y="17" text-anchor="middle" fill="#7A4810" font-size="8">Sitemap · Funnel</text>
+  </g>
+
+  <!-- S2→S3 -->
+  <line x1="289" y1="432" x2="325" y2="432" stroke="#CC7010" stroke-width="1.5" marker-end="url(#ao)"/>
+
+  <!-- /S3 -->
+  <g transform="translate(377,432)">
+    <rect x="-52" y="-30" width="104" height="60" rx="6"
+          fill="#18100A" stroke="#CC7010" stroke-width="1.5"/>
+    <text x="0" y="-10" text-anchor="middle" fill="#FF9030" font-size="12" font-weight="bold">/S3</text>
+    <text x="0" y="5"  text-anchor="middle" fill="#7A4810" font-size="8">DR Copywriter</text>
+    <text x="0" y="17" text-anchor="middle" fill="#7A4810" font-size="8">Hero · CTA · FAQ</text>
+  </g>
+
+  <!-- S3→S4 -->
+  <line x1="429" y1="432" x2="465" y2="432" stroke="#CC7010" stroke-width="1.5" marker-end="url(#ao)"/>
+
+  <!-- /S4 -->
+  <g transform="translate(517,432)">
+    <rect x="-52" y="-30" width="104" height="60" rx="6"
+          fill="#18100A" stroke="#CC7010" stroke-width="1.5"/>
+    <text x="0" y="-10" text-anchor="middle" fill="#FF9030" font-size="12" font-weight="bold">/S4</text>
+    <text x="0" y="5"  text-anchor="middle" fill="#7A4810" font-size="8">Tech Architect</text>
+    <text x="0" y="17" text-anchor="middle" fill="#7A4810" font-size="8">SEO · Platform</text>
+  </g>
+
+  <!-- S4→S5 -->
+  <line x1="569" y1="432" x2="605" y2="432" stroke="#CC7010" stroke-width="1.5" marker-end="url(#ao)"/>
+
+  <!-- /S5 -->
+  <g transform="translate(657,432)">
+    <rect x="-52" y="-30" width="104" height="60" rx="6"
+          fill="#18100A" stroke="#CC7010" stroke-width="1.5"/>
+    <text x="0" y="-10" text-anchor="middle" fill="#FF9030" font-size="12" font-weight="bold">/S5</text>
+    <text x="0" y="5"  text-anchor="middle" fill="#7A4810" font-size="8">UI Designer</text>
+    <text x="0" y="17" text-anchor="middle" fill="#7A4810" font-size="8">Palette · Layout</text>
+  </g>
+
+  <!-- S5 exit → /CHECK (path right→down→left→down) -->
+  <path d="M709,432 L770,432 L770,510 L535,510"
+        fill="none" stroke="#2A3550" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- ── /CHECK ── -->
+  <g transform="translate(420,530)">
+    <rect x="-115" y="-20" width="230" height="40" rx="8"
+          fill="#101808" stroke="#60A020" stroke-width="1.5"/>
+    <text x="0" y="-2" text-anchor="middle" fill="#80CC30"
+          font-size="13" font-weight="bold">/CHECK</text>
+    <text x="0" y="13" text-anchor="middle" fill="#385010"
+          font-size="9">7 dimensijas · Strategic · UX · Copy · Tech · SEO · Design</text>
+  </g>
+
+  <!-- /CHECK → gate -->
+  <line x1="420" y1="550" x2="420" y2="578" stroke="#60A020" stroke-width="1.5" marker-end="url(#ag)"/>
+
+  <!-- ── GATE ≥ 8/10? ── -->
+  <g transform="translate(420,603)">
+    <polygon points="0,-24 100,0 0,24 -100,0"
+             fill="#181400" stroke="#EEC020" stroke-width="1.5"/>
+    <text x="0" y="5" text-anchor="middle" fill="#EEC020"
+          font-size="11" font-weight="bold">≥ 8 / 10 ?</text>
+  </g>
+
+  <!-- Gate NO → feedback loop back to phases -->
+  <path d="M320,603 L40,603 L40,432 L45,432"
+        fill="none" stroke="#FF4060" stroke-width="1.5"
+        stroke-dasharray="5,3" marker-end="url(#ar)"/>
+  <text x="20" y="518" text-anchor="middle" fill="#FF4060"
+        font-size="9" transform="rotate(-90,20,518)">ATGRIEŽAS</text>
+  <!-- NO label -->
+  <text x="270" y="598" fill="#FF4060" font-size="10" font-weight="bold">NĒ &lt;8</text>
+
+  <!-- Gate YES → /FINAL -->
+  <line x1="420" y1="627" x2="420" y2="655" stroke="#3AC97E" stroke-width="1.5" marker-end="url(#ag)"/>
+  <text x="432" y="644" fill="#3AC97E" font-size="10">JĀ ≥8</text>
+
+  <!-- ── /FINAL ── -->
+  <g transform="translate(420,677)">
+    <rect x="-115" y="-20" width="230" height="40" rx="8"
+          fill="#12141E" stroke="#5060CC" stroke-width="1.5"/>
+    <text x="0" y="-2" text-anchor="middle" fill="#9090FF"
+          font-size="13" font-weight="bold">/FINAL</text>
+    <text x="0" y="13" text-anchor="middle" fill="#40408A"
+          font-size="9">Build Prompt · Roadmap · Client Deck · AI Script</text>
+  </g>
+
+  <!-- /FINAL → scope? -->
+  <line x1="420" y1="697" x2="420" y2="733" stroke="#2A3550" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- ── SCOPE DIAMOND ── -->
+  <g transform="translate(420,758)">
+    <polygon points="0,-23 115,0 0,23 -115,0"
+             fill="#180C10" stroke="#FF5080" stroke-width="1.5"/>
+    <text x="0" y="5" text-anchor="middle" fill="#FF5080"
+          font-size="10" font-weight="bold">Scope mainījās?</text>
+  </g>
+
+  <!-- Scope YES path → /api/finalize -->
+  <path d="M305,758 L185,758 L185,832"
+        fill="none" stroke="#2A3550" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="238" y="752" fill="#7A8BAA" font-size="9">JĀ</text>
+
+  <!-- Scope NO path → final.md -->
+  <path d="M535,758 L658,758 L658,832"
+        fill="none" stroke="#2A3550" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="597" y="752" fill="#7A8BAA" font-size="9">NĒ</text>
+
+  <!-- ── /api/finalize ── -->
+  <g transform="translate(185,855)">
+    <rect x="-100" y="-20" width="200" height="40" rx="6"
+          fill="#180C12" stroke="#FF5080" stroke-width="1.5"/>
+    <text x="0" y="-3" text-anchor="middle" fill="#FF5080"
+          font-size="11" font-weight="bold">POST /api/finalize</text>
+    <text x="0" y="13" text-anchor="middle" fill="#7A2040"
+          font-size="8">calcFinal() · pārrēķina cenu · delta</text>
+  </g>
+
+  <!-- /api/finalize → proposal-final -->
+  <line x1="185" y1="875" x2="185" y2="895" stroke="#2A3550" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- ── proposal-final outputs ── -->
+  <g transform="translate(185,906)">
+    <rect x="-100" y="-10" width="200" height="20" rx="4"
+          fill="#0C0E14" stroke="#303850" stroke-width="1"/>
+    <text x="0" y="4" text-anchor="middle" fill="#505A7A"
+          font-size="8">[slug]-proposal-final.json + .pdf</text>
+  </g>
+
+  <!-- ── [slug]-final.md ── -->
+  <g transform="translate(658,855)">
+    <rect x="-105" y="-20" width="210" height="40" rx="6"
+          fill="#0C120C" stroke="#305030" stroke-width="1.5"/>
+    <text x="0" y="-3" text-anchor="middle" fill="#6A8A6A"
+          font-size="11" font-weight="bold">[slug]-final.md</text>
+    <text x="0" y="13" text-anchor="middle" fill="#2A4A2A"
+          font-size="8">Gala izvade saglabāta · opcija</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════
+       PRICING TRACK (right column)
+       ═══════════════════════════════════════════════════════ -->
+
+  <!-- blueprint.json → /PRICE (dashed horizontal) -->
+  <line x1="545" y1="325" x2="890" y2="325"
+        stroke="#5060CC" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#ab)"/>
+  <text x="716" y="318" text-anchor="middle" fill="#2A3060"
+        font-size="8">auto_price.js</text>
+
+  <!-- ── /PRICE ── -->
+  <g transform="translate(1052,350)">
+    <rect x="-110" y="-22" width="220" height="44" rx="8"
+          fill="#12141E" stroke="#5060CC" stroke-width="1.5"/>
+    <text x="0" y="-2" text-anchor="middle" fill="#9090FF"
+          font-size="13" font-weight="bold">/PRICE</text>
+    <text x="0" y="14" text-anchor="middle" fill="#40408A"
+          font-size="9">Scope score → tier → addons → multipliers → total</text>
+  </g>
+
+  <!-- /PRICE → PRICING_RESULT -->
+  <line x1="1052" y1="372" x2="1052" y2="400" stroke="#5A8AFF" stroke-width="1.5" marker-end="url(#ab)"/>
+
+  <!-- ── PRICING_RESULT ── -->
+  <g transform="translate(1052,416)">
+    <rect x="-110" y="-14" width="220" height="28" rx="5"
+          fill="#0C180E" stroke="#2A6A30" stroke-width="1"/>
+    <text x="0" y="4" text-anchor="middle" fill="#3AC97E"
+          font-size="9">PRICING_RESULT → blueprint.json</text>
+  </g>
+
+  <!-- PRICING_RESULT → /PROPOSAL -->
+  <line x1="1052" y1="430" x2="1052" y2="456" stroke="#5A8AFF" stroke-width="1.5" marker-end="url(#ab)"/>
+
+  <!-- ── /PROPOSAL ── -->
+  <g transform="translate(1052,478)">
+    <rect x="-110" y="-20" width="220" height="40" rx="8"
+          fill="#12141E" stroke="#5060CC" stroke-width="1.5"/>
+    <text x="0" y="-2" text-anchor="middle" fill="#9090FF"
+          font-size="13" font-weight="bold">/PROPOSAL</text>
+    <text x="0" y="14" text-anchor="middle" fill="#40408A"
+          font-size="9">buildProposal() → JSON struktūra</text>
+  </g>
+
+  <!-- /PROPOSAL → proposal.json -->
+  <line x1="1052" y1="498" x2="1052" y2="524" stroke="#3AC97E" stroke-width="1.5" marker-end="url(#ag)"/>
+
+  <!-- ── proposal.json ── -->
+  <g transform="translate(1052,538)">
+    <rect x="-110" y="-13" width="220" height="26" rx="5"
+          fill="#0C180E" stroke="#2A6A30" stroke-width="1"/>
+    <text x="0" y="4" text-anchor="middle" fill="#3AC97E"
+          font-size="9">[slug]-proposal.json</text>
+  </g>
+
+  <!-- proposal.json → generate_pdf.js -->
+  <line x1="1052" y1="551" x2="1052" y2="578" stroke="#2A3550" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- ── generate_pdf.js ── -->
+  <g transform="translate(1052,594)">
+    <rect x="-110" y="-14" width="220" height="28" rx="5"
+          fill="#14100A" stroke="#7A5018" stroke-width="1"/>
+    <text x="0" y="4" text-anchor="middle" fill="#AA7030"
+          font-size="9">node pricing/generate_pdf.js</text>
+  </g>
+
+  <!-- generate_pdf.js → proposal.pdf -->
+  <line x1="1052" y1="608" x2="1052" y2="632" stroke="#2A3550" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- ── proposal.pdf ── -->
+  <g transform="translate(1052,646)">
+    <rect x="-110" y="-13" width="220" height="26" rx="5"
+          fill="#0C0E14" stroke="#303850" stroke-width="1"/>
+    <text x="0" y="4" text-anchor="middle" fill="#505A7A"
+          font-size="9">[slug]-proposal.pdf  ·  PDF klients</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════
+       LEGEND
+       ═══════════════════════════════════════════════════════ -->
+  <g transform="translate(870,756)">
+    <rect x="0" y="0" width="368" height="115" rx="8"
+          fill="#0B0C12" stroke="#181C28" stroke-width="1"/>
+    <text x="184" y="17" text-anchor="middle" fill="#252D40"
+          font-size="9" letter-spacing="3">LEĢENDA</text>
+
+    <!-- Row 1 -->
+    <rect x="12" y="26" width="72" height="20" rx="4" fill="#12141E" stroke="#5060CC" stroke-width="1"/>
+    <text x="48" y="40" text-anchor="middle" fill="#9090FF" font-size="8">Komanda</text>
+
+    <rect x="98" y="26" width="72" height="20" rx="4" fill="#0C180E" stroke="#2A6A30" stroke-width="1"/>
+    <text x="134" y="40" text-anchor="middle" fill="#3AC97E" font-size="8">Fails / dati</text>
+
+    <rect x="184" y="26" width="72" height="20" rx="4" fill="#18100A" stroke="#CC7010" stroke-width="1"/>
+    <text x="220" y="40" text-anchor="middle" fill="#FF9030" font-size="8">Fāze</text>
+
+    <polygon points="304,26 338,36 304,46 270,36" fill="#181400" stroke="#EEC020" stroke-width="1"/>
+    <text x="304" y="40" text-anchor="middle" fill="#EEC020" font-size="8">Vārti</text>
+
+    <!-- Row 2 -->
+    <rect x="12" y="58" width="72" height="20" rx="4" fill="#180C12" stroke="#FF5080" stroke-width="1"/>
+    <text x="48" y="72" text-anchor="middle" fill="#FF5080" font-size="8">API endpoint</text>
+
+    <rect x="98" y="58" width="72" height="20" rx="4" fill="#0C120C" stroke="#305030" stroke-width="1"/>
+    <text x="134" y="72" text-anchor="middle" fill="#6A8A6A" font-size="8">Gala izvade</text>
+
+    <line x1="184" y1="68" x2="256" y2="68" stroke="#5060CC" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#ab)"/>
+    <text x="220" y="82" text-anchor="middle" fill="#252D40" font-size="7">paralēls savienojums</text>
+
+    <line x1="270" y1="68" x2="352" y2="68" stroke="#FF4060" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#ar)"/>
+    <text x="311" y="82" text-anchor="middle" fill="#252D40" font-size="7">atgriešanās loops</text>
+
+    <!-- Data files note -->
+    <text x="12" y="100" fill="#1E2A3A" font-size="8">blueprint.json = centrālais datu repozitorijs  ·  Sākotnējais proposal netiek mainīts</text>
+  </g>
+
+  <!-- ── Version stamp ── -->
+  <text x="1248" y="924" text-anchor="end" fill="#181C28" font-size="8">2026-03-02</text>
+
+</svg>

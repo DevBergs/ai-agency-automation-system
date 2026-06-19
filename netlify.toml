@@ -1,0 +1,18 @@
+# Netlify konfigurācija — AI_OS 2.0 Blueprint Engine
+# Publicē tikai app/ mapi kā statisko lapu
+
+[build]
+  publish = "app"
+  command = "npx terser app/app.js --compress --mangle --output app/app.js 2>/dev/null || true"
+
+# SPA routing — visas lapas atgriežas uz index.html
+[[redirects]]
+  from = "/*"
+  to   = "/index.html"
+  status = 200
+
+# Izņēmumi — konkrēti faili tiek apkalpoti tieši
+[[redirects]]
+  from   = "/guide.html"
+  to     = "/guide.html"
+  status = 200

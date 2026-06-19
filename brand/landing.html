@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevBerg — Tīmekļa projektu izstrāde</title>
+  <meta name="description" content="Strukturēts process tīmekļa projektu izstrādei. Stratēģija, dizains, saturs, tehnoloģija — skaidri soļi, paredzams rezultāts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+    :root {
+      --bg:        #F5F5F7;
+      --surface:   #FFFFFF;
+      --dark:      #1D1D1F;
+      --text:      #1D1D1F;
+      --text-2:    #3A3A3C;
+      --text-3:    #6E6E73;
+      --text-4:    #AEAEB2;
+      --text-5:    #C7C7CC;
+      --border:    #D2D2D7;
+      --border-l:  #E8E8ED;
+      --s1: #F0F0F5; --s2: #E8E8ED; --s3: #C7C7CC;
+      --s4: #AEAEB2; --s5: #8E8E93; --s6: #6E6E73;
+      --nav-h: 52px;
+      --max-w: 1080px;
+      --font: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    body { font-family: var(--font); background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+    /* ── NAV ───────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: var(--nav-h);
+      background: rgba(245,245,247,0.88);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(210,210,215,0.7);
+    }
+    .nav-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 0 28px;
+      height: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 9px; text-decoration: none; }
+    .nav-wm { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; color: var(--text); }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .lang-wrap { display: flex; gap: 2px; margin-right: 6px; }
+    .lang-btn {
+      font-size: 12px; font-weight: 500; padding: 5px 9px; border: none; background: none;
+      color: var(--text-4); cursor: pointer; border-radius: 6px; font-family: var(--font);
+      transition: color .15s, background .15s; letter-spacing: 0.03em;
+    }
+    .lang-btn:hover { color: var(--text-2); background: rgba(0,0,0,0.05); }
+    .lang-btn.active { color: var(--text); background: rgba(0,0,0,0.07); font-weight: 600; }
+    .nav-cta {
+      font-size: 13px; font-weight: 500; color: var(--text); background: var(--surface);
+      border: 1px solid var(--border); border-radius: 100px; padding: 7px 18px;
+      text-decoration: none; transition: background .15s, border-color .15s, color .15s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--text); color: #fff; border-color: var(--text); }
+
+    /* ── HERO ──────────────────────────────────────────── */
+    .hero {
+      min-height: 100svh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 100px 28px 72px;
+      background: radial-gradient(ellipse 120% 65% at 50% -5%, rgba(174,174,178,.14) 0%, transparent 62%);
+      position: relative;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--text-3); margin-bottom: 32px;
+    }
+    .hero-eyebrow-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--s4); }
+    .hero-logo { margin-bottom: 36px; }
+    .hero h1 {
+      font-size: clamp(38px,7.5vw,76px); font-weight: 700;
+      letter-spacing: -0.045em; line-height: 1.04; color: var(--text);
+      max-width: 720px; margin-bottom: 20px;
+    }
+    .hero-sub {
+      font-size: clamp(16px,2.2vw,20px); font-weight: 400; color: var(--text-3);
+      max-width: 500px; line-height: 1.55; margin-bottom: 40px;
+    }
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .btn-p {
+      font-size: 15px; font-weight: 500; color: #fff; background: var(--dark);
+      border-radius: 100px; padding: 13px 30px; text-decoration: none;
+      transition: opacity .15s; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-p:hover { opacity: .78; }
+    .btn-s {
+      font-size: 15px; font-weight: 500; color: var(--text); background: var(--surface);
+      border: 1px solid var(--border); border-radius: 100px; padding: 13px 30px;
+      text-decoration: none; transition: border-color .15s;
+    }
+    .btn-s:hover { border-color: var(--s5); }
+    .hero-scroll {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--text-5);
+    }
+    .scroll-bar { width: 1px; height: 28px; background: var(--border); }
+
+    /* ── SECTIONS ──────────────────────────────────────── */
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 28px 112px; }
+    .sec-line {
+      height: 1px; max-width: var(--max-w); margin: 0 auto;
+      background: linear-gradient(90deg, transparent 0%, var(--border) 25%, var(--border) 75%, transparent 100%);
+      margin-bottom: 0;
+    }
+    .sec-eye {
+      font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--text-5); margin-bottom: 12px;
+    }
+    .sec-h2 {
+      font-size: clamp(26px,3.8vw,40px); font-weight: 700; letter-spacing: -0.035em;
+      line-height: 1.1; color: var(--text); margin-bottom: 14px;
+    }
+    .sec-desc { font-size: 17px; color: var(--text-3); max-width: 480px; line-height: 1.6; margin-bottom: 52px; }
+
+    /* ── STEPS ─────────────────────────────────────────── */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px,1fr)); gap: 10px; }
+    .step-card {
+      background: var(--surface); border-radius: 18px; padding: 34px 30px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 20px rgba(0,0,0,.05);
+      transition: box-shadow .2s;
+    }
+    .step-card:hover { box-shadow: 0 2px 4px rgba(0,0,0,.06), 0 8px 32px rgba(0,0,0,.08); }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--s2) 0%, var(--s3) 100%);
+      font-size: 11px; font-weight: 700; color: var(--text-2);
+      letter-spacing: .02em; margin-bottom: 22px;
+    }
+    .step-title { font-size: 18px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 9px; }
+    .step-desc { font-size: 14px; color: var(--text-3); line-height: 1.6; }
+
+    /* ── SERVICES ──────────────────────────────────────── */
+    .svc-list { display: flex; flex-direction: column; gap: 2px; }
+    .svc-row {
+      background: var(--surface); border-radius: 14px; padding: 24px 28px;
+      display: grid; grid-template-columns: 88px 1fr auto; align-items: center; gap: 20px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .svc-row:hover { box-shadow: 0 2px 8px rgba(0,0,0,.07), 0 8px 28px rgba(0,0,0,.06); transform: translateY(-1px); }
+    .svc-tag {
+      font-size: 10px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+      color: var(--text-5); background: var(--s1); border-radius: 8px;
+      padding: 5px 10px; text-align: center; white-space: nowrap;
+    }
+    .svc-name { font-size: 16px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 3px; }
+    .svc-desc { font-size: 13px; color: var(--text-3); }
+    .svc-role {
+      font-size: 10px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+      color: var(--text-5); background: var(--bg); padding: 5px 11px;
+      border-radius: 100px; white-space: nowrap;
+    }
+    .svc-row.dark-row {
+      background: var(--dark);
+      box-shadow: none;
+    }
+    .svc-row.dark-row .svc-tag { background: rgba(255,255,255,.08); color: rgba(255,255,255,.3); }
+    .svc-row.dark-row .svc-name { color: #fff; }
+    .svc-row.dark-row .svc-desc { color: rgba(255,255,255,.45); }
+    .svc-row.dark-row .svc-role { background: rgba(255,255,255,.07); color: rgba(255,255,255,.25); }
+
+    /* ── WHY ───────────────────────────────────────────── */
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .why-card {
+      background: var(--surface); border-radius: 18px; padding: 32px 28px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 20px rgba(0,0,0,.05);
+    }
+    .why-icon {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--s1) 0%, var(--s2) 100%);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px; font-size: 16px;
+    }
+    .why-title { font-size: 16px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 8px; }
+    .why-desc { font-size: 13px; color: var(--text-3); line-height: 1.6; }
+
+    /* ── CTA BLOCK ─────────────────────────────────────── */
+    .cta-block {
+      background: var(--dark); border-radius: 22px; padding: 76px 48px;
+      text-align: center;
+      background-image: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(174,174,178,.07) 0%, transparent 70%);
+    }
+    .cta-block h2 {
+      font-size: clamp(26px,4vw,42px); font-weight: 700; letter-spacing: -.04em;
+      color: #fff; margin-bottom: 14px;
+    }
+    .cta-block p { font-size: 17px; color: rgba(255,255,255,.55); max-width: 380px; margin: 0 auto 36px; line-height: 1.5; }
+    .btn-white {
+      font-size: 15px; font-weight: 500; color: var(--text); background: #fff;
+      border-radius: 100px; padding: 14px 34px; text-decoration: none;
+      display: inline-block; transition: opacity .15s;
+    }
+    .btn-white:hover { opacity: .88; }
+
+    /* ── FAQ ───────────────────────────────────────────── */
+    .faq-list { display: flex; flex-direction: column; gap: 2px; }
+    .faq-item {
+      background: var(--surface); border-radius: 14px;
+      box-shadow: 0 1px 2px rgba(0,0,0,.04); overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; background: none; border: none; font-family: var(--font);
+      font-size: 15px; font-weight: 600; color: var(--text); letter-spacing: -.01em;
+      padding: 20px 24px; text-align: left; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      transition: background .15s;
+    }
+    .faq-q:hover { background: rgba(0,0,0,.02); }
+    .faq-chevron {
+      flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--bg); display: flex; align-items: center; justify-content: center;
+      transition: transform .25s, background .15s;
+    }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); background: var(--s2); }
+    .faq-a {
+      font-size: 14px; color: var(--text-3); line-height: 1.65;
+      max-height: 0; overflow: hidden; transition: max-height .3s ease, padding .3s ease;
+      padding: 0 24px;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding: 0 24px 20px; }
+
+    /* ── FOOTER ────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border-l);
+      background: var(--surface);
+    }
+    .footer-top {
+      max-width: var(--max-w); margin: 0 auto; padding: 56px 28px 40px;
+      display: grid; grid-template-columns: 1.8fr 1fr 1fr; gap: 40px;
+    }
+    .footer-logo { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .footer-wm { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--text); }
+    .footer-slogan { font-size: 13px; color: var(--text-4); line-height: 1.5; max-width: 220px; margin-bottom: 20px; }
+    .footer-contact-line { font-size: 13px; color: var(--text-3); margin-bottom: 6px; }
+    .footer-contact-line a { color: var(--text-3); text-decoration: none; }
+    .footer-contact-line a:hover { color: var(--text); }
+    .footer-col-title {
+      font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--text-5); margin-bottom: 16px;
+    }
+    .footer-link {
+      display: block; font-size: 13px; color: var(--text-3); text-decoration: none;
+      margin-bottom: 10px; transition: color .15s;
+    }
+    .footer-link:hover { color: var(--text); }
+    .footer-bottom {
+      border-top: 1px solid var(--border-l);
+      max-width: var(--max-w); margin: 0 auto; padding: 18px 28px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-copy { font-size: 12px; color: var(--text-5); }
+    .footer-legal { display: flex; gap: 20px; }
+    .footer-legal a { font-size: 12px; color: var(--text-5); text-decoration: none; transition: color .15s; }
+    .footer-legal a:hover { color: var(--text-3); }
+
+    /* ── COOKIE BANNER ─────────────────────────────────── */
+    #cookie-bar {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      z-index: 300; background: var(--dark); border-radius: 14px;
+      padding: 14px 20px; display: flex; align-items: center; gap: 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.25); max-width: 600px; width: calc(100% - 40px);
+      animation: slideUp .3s ease;
+    }
+    @keyframes slideUp { from { opacity:0; transform: translateX(-50%) translateY(12px); } to { opacity:1; transform: translateX(-50%) translateY(0); } }
+    #cookie-bar.hidden { display: none; }
+    .cookie-text { font-size: 13px; color: rgba(255,255,255,.7); flex: 1; line-height: 1.45; }
+    .cookie-btns { display: flex; gap: 8px; flex-shrink: 0; }
+    .cookie-acc {
+      font-size: 13px; font-weight: 500; color: var(--dark); background: #fff;
+      border: none; border-radius: 100px; padding: 7px 16px; cursor: pointer; font-family: var(--font);
+      transition: opacity .15s;
+    }
+    .cookie-acc:hover { opacity: .85; }
+    .cookie-dec {
+      font-size: 13px; font-weight: 400; color: rgba(255,255,255,.55); background: none;
+      border: 1px solid rgba(255,255,255,.2); border-radius: 100px; padding: 7px 14px;
+      cursor: pointer; font-family: var(--font); transition: border-color .15s, color .15s;
+    }
+    .cookie-dec:hover { color: rgba(255,255,255,.8); border-color: rgba(255,255,255,.4); }
+
+    /* ── MODALS ────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,.45);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      z-index: 400; display: flex; align-items: center; justify-content: center; padding: 20px;
+      opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--surface); border-radius: 20px; padding: 40px;
+      max-width: 560px; width: 100%; max-height: 80vh; overflow-y: auto;
+      box-shadow: 0 24px 64px rgba(0,0,0,.18);
+      transform: scale(.96) translateY(12px); transition: transform .2s;
+    }
+    .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+    .modal h2 { font-size: 22px; font-weight: 700; letter-spacing: -.03em; margin-bottom: 20px; }
+    .modal-body { font-size: 14px; color: var(--text-3); line-height: 1.7; }
+    .modal-body h3 { font-size: 14px; font-weight: 600; color: var(--text); margin: 16px 0 6px; }
+    .modal-close {
+      float: right; background: var(--bg); border: none; border-radius: 50%;
+      width: 30px; height: 30px; font-size: 16px; cursor: pointer; color: var(--text-3);
+      display: flex; align-items: center; justify-content: center; font-family: var(--font);
+      transition: background .15s;
+    }
+    .modal-close:hover { background: var(--border-l); color: var(--text); }
+
+    /* ── RESPONSIVE ────────────────────────────────────── */
+    @media (max-width: 720px) {
+      .svc-row { grid-template-columns: 1fr; gap: 8px; }
+      .svc-role { display: none; }
+      .why-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .cta-block { padding: 52px 28px; }
+      .hero-scroll { display: none; }
+    }
+    @media (max-width: 480px) {
+      .lang-wrap { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── HIDDEN SVG DEFS ──────────────────────────────────────── -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gTri" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C0C0C8"/>
+      <stop offset="55%" stop-color="#8E8E93"/>
+      <stop offset="100%" stop-color="#2C2C2E"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ─── NAV ──────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+        <polygon points="12,1 23,23 1,23" fill="url(#gTri)"/>
+      </svg>
+      <span class="nav-wm">DEVBERG</span>
+    </a>
+    <div class="nav-right">
+      <div class="lang-wrap">
+        <button class="lang-btn active" data-lang="lv" onclick="setLang('lv')">LV</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+      </div>
+      <a href="../app/index.html" class="nav-cta" data-i18n="nav_cta">Sākt projektu</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────────────── -->
+<section class="hero">
+  <p class="hero-eyebrow">
+    <span class="hero-eyebrow-dot"></span>
+    <span data-i18n="hero_eye">Tīmekļa izstrāde · Strukturēts process</span>
+  </p>
+  <div class="hero-logo">
+    <svg width="196" height="48" viewBox="0 0 196 48" fill="none">
+      <defs>
+        <linearGradient id="gTriHero" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#C0C0C8"/>
+          <stop offset="55%" stop-color="#8E8E93"/>
+          <stop offset="100%" stop-color="#2C2C2E"/>
+        </linearGradient>
+      </defs>
+      <polygon points="16,9 30,39 2,39" fill="url(#gTriHero)"/>
+      <text x="42" y="34" font-family="'JetBrains Mono','Courier New',monospace"
+        font-size="22" font-weight="600" letter-spacing="0.06em" fill="#1D1D1F">DEVBERG</text>
+    </svg>
+  </div>
+  <h1 data-i18n="hero_h1">No idejas līdz gatavam projektam</h1>
+  <p class="hero-sub" data-i18n="hero_sub">Stratēģija, dizains, saturs un tehnoloģija — vienā pārdomātā procesā. Skaidri soļi, paredzams rezultāts.</p>
+  <div class="hero-btns">
+    <a href="../app/index.html" class="btn-p" data-i18n="hero_btn1">Aizpildi anketu</a>
+    <a href="#process" class="btn-s" data-i18n="hero_btn2">Uzzini vairāk</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-bar"></div>
+    <span data-i18n="hero_scroll">Ritini</span>
+  </div>
+</section>
+
+<div class="sec-line"></div>
+
+<!-- ─── PROCESS ──────────────────────────────────────────────── -->
+<section class="wrap" id="process">
+  <p class="sec-eye" data-i18n="proc_eye">Kā tas notiek</p>
+  <h2 class="sec-h2" data-i18n="proc_h2">Trīs soļi līdz gatavam projektam</h2>
+  <p class="sec-desc" data-i18n="proc_desc">Nekas nav jāuzmin. Process ir dokumentēts no sākuma līdz beigām.</p>
+
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num" data-i18n="s1_num">01</div>
+      <div class="step-title" data-i18n="s1_title">Pastāsti par projektu</div>
+      <div class="step-desc" data-i18n="s1_desc">Aizpildi projekta anketu — ~15 minūtes. Jautājumi aptver mērķi, auditoriju, stilistiku un tehniskās prasības.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num" data-i18n="s2_num">02</div>
+      <div class="step-title" data-i18n="s2_title">Saņem koncepciju</div>
+      <div class="step-desc" data-i18n="s2_desc">Balstoties uz anketas datiem, sagatavoju detalizētu projekta koncepciju. Pirms darba sākšanas viss ir saskaņots.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num" data-i18n="s3_num">03</div>
+      <div class="step-title" data-i18n="s3_title">Projekts tiek izstrādāts</div>
+      <div class="step-desc" data-i18n="s3_desc">Darbs norit secīgos posmos — katrs posms tiek apstiprināts pirms turpināšanas. Rezultāts ir paredzams.</div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-line"></div>
+
+<!-- ─── SERVICES ─────────────────────────────────────────────── -->
+<section class="wrap" id="services">
+  <p class="sec-eye" data-i18n="svc_eye">Ko iegūsti</p>
+  <h2 class="sec-h2" data-i18n="svc_h2">Pilns risinājums. Vienā procesā.</h2>
+  <p class="sec-desc" data-i18n="svc_desc">Katrs posms ir atsevišķs eksperta darbs, kas kopā veido veselu projektu.</p>
+
+  <div class="svc-list">
+    <div class="svc-row">
+      <span class="svc-tag" data-i18n="svc_s1_tag">Posms 1</span>
+      <div><div class="svc-name" data-i18n="svc_s1_name">Analīze un stratēģija</div><div class="svc-desc" data-i18n="svc_s1_desc">Mērķauditorija, pozicionēšana, USP, konversijas virziens</div></div>
+      <span class="svc-role" data-i18n="svc_s1_role">Stratēģija</span>
+    </div>
+    <div class="svc-row">
+      <span class="svc-tag" data-i18n="svc_s2_tag">Posms 2</span>
+      <div><div class="svc-name" data-i18n="svc_s2_name">Struktūra un arhitektūra</div><div class="svc-desc" data-i18n="svc_s2_desc">Lapas struktūra, navigācija, informācijas hierarhija, funnel</div></div>
+      <span class="svc-role" data-i18n="svc_s2_role">UX</span>
+    </div>
+    <div class="svc-row">
+      <span class="svc-tag" data-i18n="svc_s3_tag">Posms 3</span>
+      <div><div class="svc-name" data-i18n="svc_s3_name">Saturs un teksti</div><div class="svc-desc" data-i18n="svc_s3_desc">Virsraksti, apraksti, aicinājumi uz darbību, FAQ — klientu valodā</div></div>
+      <span class="svc-role" data-i18n="svc_s3_role">Copywriting</span>
+    </div>
+    <div class="svc-row">
+      <span class="svc-tag" data-i18n="svc_s4_tag">Posms 4</span>
+      <div><div class="svc-name" data-i18n="svc_s4_name">Tehnoloģija un SEO</div><div class="svc-desc" data-i18n="svc_s4_desc">Pareiza platforma, URL struktūra, Schema.org, ātrums, hostings</div></div>
+      <span class="svc-role" data-i18n="svc_s4_role">Tech</span>
+    </div>
+    <div class="svc-row">
+      <span class="svc-tag" data-i18n="svc_s5_tag">Posms 5</span>
+      <div><div class="svc-name" data-i18n="svc_s5_name">Dizains</div><div class="svc-desc" data-i18n="svc_s5_desc">Krāsu sistēma, tipogrāfija, layout, vizuālā hierarhija</div></div>
+      <span class="svc-role" data-i18n="svc_s5_role">UI Design</span>
+    </div>
+    <div class="svc-row dark-row">
+      <span class="svc-tag" data-i18n="svc_check_tag">/CHECK</span>
+      <div><div class="svc-name" data-i18n="svc_check_name">Kvalitātes validācija</div><div class="svc-desc" data-i18n="svc_check_desc">7 dimensijas, min. 8/10 — ja mazāk, posms tiek atkārtots</div></div>
+      <span class="svc-role" data-i18n="svc_check_role">/FINAL</span>
+    </div>
+  </div>
+</section>
+
+<div class="sec-line"></div>
+
+<!-- ─── WHY ───────────────────────────────────────────────────── -->
+<section class="wrap" id="why">
+  <p class="sec-eye" data-i18n="why_eye">Kāpēc šī pieeja</p>
+  <h2 class="sec-h2" data-i18n="why_h2">Process, ne intuīcija</h2>
+  <p class="sec-desc" data-i18n="why_desc">Katrs lēmums ir pamatots un dokumentēts. Nav pārsteigumu.</p>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">📋</div>
+      <div class="why-title" data-i18n="w1_title">Dokumentēts process</div>
+      <div class="why-desc" data-i18n="w1_desc">Katrs projekta posms ir pierakstīts un apstiprināts. Tev vienmēr ir pilna skaidrība par to, kas tiek darīts un kāpēc.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎯</div>
+      <div class="why-title" data-i18n="w2_title">Bez pārsteigumiem</div>
+      <div class="why-desc" data-i18n="w2_desc">Koncepcija tiek saskaņota pirms izstrādes sākuma. Zini ko saņemsi — cenu, saturu un termiņu.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">📈</div>
+      <div class="why-title" data-i18n="w3_title">Mērāmi mērķi</div>
+      <div class="why-desc" data-i18n="w3_desc">Mērķi tiek definēti pirmajā posmā. Rezultātu ir iespējams novērtēt, salīdzināt un uzlabot.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔄</div>
+      <div class="why-title" data-i18n="w4_title">Atkārtojami standarti</div>
+      <div class="why-desc" data-i18n="w4_desc">Katrs projekts tiek izstrādāts pēc vieniem principiem. Kvalitāte nav atkarīga no noskaņojuma vai apstākļiem.</div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-line"></div>
+
+<!-- ─── CTA ───────────────────────────────────────────────────── -->
+<section class="wrap">
+  <div class="cta-block">
+    <h2 data-i18n="cta_h2">Sāc savu projektu</h2>
+    <p data-i18n="cta_p">Aizpildi anketu un saņem pilnu projekta koncepciju.</p>
+    <a href="../app/index.html" class="btn-white" data-i18n="cta_btn">Aizpildi anketu →</a>
+  </div>
+</section>
+
+<div class="sec-line"></div>
+
+<!-- ─── FAQ ───────────────────────────────────────────────────── -->
+<section class="wrap" id="faq">
+  <p class="sec-eye" data-i18n="faq_eye">Biežākie jautājumi</p>
+  <h2 class="sec-h2" data-i18n="faq_h2">Vai tev ir jautājumi?</h2>
+  <p class="sec-desc" style="margin-bottom:32px" data-i18n="faq_desc">Šeit atradīsi atbildes uz visbiežāk uzdotajiem jautājumiem.</p>
+
+  <div class="faq-list" id="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q1">Cik ilgs ir izstrādes laiks?</span>
+        <span class="faq-chevron"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="faq-a" data-i18n="faq_a1">Atkarīgs no apjoma: vienkārša vienas lapas vietne — 2–4 nedēļas, plašāks projekts ar vairākām lapām — 6–10 nedēļas. Precīzs termiņš tiek noteikts pēc anketas aizpildīšanas.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q2">Ko man jāsagatavo pirms sākam?</span>
+        <span class="faq-chevron"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="faq-a" data-i18n="faq_a2">Tikai atbildes uz anketu — apmēram 15 minūtes. Visu pārējo (koncepciju, tekstus, dizainu) izstrādājam kopā pakāpeniski.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q3">Kāda ir maksājuma kārtība?</span>
+        <span class="faq-chevron"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="faq-a" data-i18n="faq_a3">50% priekšapmaksa pirms darba sākuma, 50% pēc projekta pabeigšanas un nodošanas. Rēķins tiek izsniegts elektroniski.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q4">Vai pēc nodošanas var veikt izmaiņas?</span>
+        <span class="faq-chevron"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="faq-a" data-i18n="faq_a4">Pirmajā mēnesī pēc nodošanas ir iekļauti nelieli labojumi bez papildus maksas. Lielākas izmaiņas tiek vienotas atsevišķi ar papildus piedāvājumu.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q5">Vai jūs uzturiet mājaslapu pēc nodošanas?</span>
+        <span class="faq-chevron"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="faq-a" data-i18n="faq_a5">Jā, piedāvājam uzturēšanas pakalpojumu. Tas ietver drošības atjauninājumus, satura labojumus un tehnisko atbalstu pēc nepieciešamības.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q6">Kādas tehnoloģijas tiek izmantotas?</span>
+        <span class="faq-chevron"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="faq-a" data-i18n="faq_a6">Tehnoloģiju steks tiek izvēlēts katram projektam individuāli, balstoties uz mērķiem, budžetu un funkcionalitāti — no statiskām lapām līdz pilnvērtīgiem CMS risinājumiem.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q7">Vai strādājat arī ar maziem budžetiem?</span>
+        <span class="faq-chevron"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="faq-a" data-i18n="faq_a7">Jā. Pēc anketas aizpildīšanas varam pārrunāt optimālu risinājumu jūsu budžetam. Dažreiz mazāks apjoms sākotnēji ir labāka stratēģija.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q8">Kā notiek saziņa projekta laikā?</span>
+        <span class="faq-chevron"><svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="#6E6E73" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="faq-a" data-i18n="faq_a8">Komunicējam e-pastā vai videozvanos. Katrā projekta posmā saņemsi atskaiti un apstiprinājuma pieprasījumu pirms turpinām tālāk.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+          <defs><linearGradient id="gTriFt" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#C0C0C8"/><stop offset="100%" stop-color="#2C2C2E"/></linearGradient></defs>
+          <polygon points="12,1 23,23 1,23" fill="url(#gTriFt)"/>
+        </svg>
+        <span class="footer-wm">DEVBERG</span>
+      </div>
+      <p class="footer-slogan" data-i18n="footer_slogan">Strukturēts process tīmekļa projektu izstrādei.</p>
+      <p class="footer-contact-line"><a href="mailto:info@example.com">info@example.com</a></p>
+      <p class="footer-contact-line"><a href="tel:+37100000000">+371 000 00 000</a></p>
+    </div>
+    <div>
+      <div class="footer-col-title" data-i18n="footer_nav">Navigācija</div>
+      <a href="#process" class="footer-link" data-i18n="f_process">Process</a>
+      <a href="#services" class="footer-link" data-i18n="f_services">Pakalpojumi</a>
+      <a href="#faq" class="footer-link" data-i18n="f_faq">FAQ</a>
+      <a href="../app/index.html" class="footer-link" data-i18n="f_start">Sākt projektu</a>
+    </div>
+    <div>
+      <div class="footer-col-title" data-i18n="footer_contact">Sazinies</div>
+      <p class="footer-link" style="cursor:default">Latvija</p>
+      <a href="mailto:info@example.com" class="footer-link">info@example.com</a>
+      <a href="tel:+37100000000" class="footer-link">+371 000 00 000</a>
+    </div>
+  </div>
+  <div class="footer-bottom" style="max-width:var(--max-w);margin:0 auto;padding:18px 28px;">
+    <span class="footer-copy">© 2026 DEVBERG · <span data-i18n="footer_copy">Visas tiesības aizsargātas</span></span>
+    <div class="footer-legal">
+      <a href="#" onclick="openModal('terms');return false;" data-i18n="f_terms">Lietošanas noteikumi</a>
+      <a href="#" onclick="openModal('privacy');return false;" data-i18n="f_privacy">Privātuma politika</a>
+      <a href="#" onclick="openModal('cookies');return false;" data-i18n="f_cookies">Sīkfaili</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── COOKIE BANNER ─────────────────────────────────────────── -->
+<div id="cookie-bar">
+  <p class="cookie-text" data-i18n="cookie_text">Mēs izmantojam sīkfailus, lai nodrošinātu vietnes darbību un uzlabotu pieredzi.</p>
+  <div class="cookie-btns">
+    <button class="cookie-acc" onclick="cookieAction('accept')" data-i18n="cookie_acc">Pieņemt</button>
+    <button class="cookie-dec" onclick="cookieAction('decline')" data-i18n="cookie_dec">Noraidīt</button>
+  </div>
+</div>
+
+<!-- ─── MODAL: TERMS ──────────────────────────────────────────── -->
+<div class="modal-overlay" id="modal-terms" onclick="closeModal(event,'terms')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModalById('terms')">✕</button>
+    <h2 data-i18n="terms_title">Lietošanas noteikumi</h2>
+    <div class="modal-body">
+      <h3>1. Vispārīgi noteikumi</h3>
+      <p>Izmantojot šo vietni un aizpildot projekta anketu, jūs piekrītat šiem noteikumiem. Vietne pieder [Vārds Uzvārds / Uzņēmuma nosaukums], reģ. Nr. [Nr.], Latvija.</p>
+      <h3>2. Pakalpojumu apraksts</h3>
+      <p>Vietne piedāvā projekta pieprasījumu iesniegšanas iespēju. Anketas aizpildīšana nav juridiski saistošs pakalpojumu pasūtījums — tā kalpo kā sākotnējais kontakts un projekta izpēte.</p>
+      <h3>3. Intelektuālais īpašums</h3>
+      <p>Visas vietnes dizains, teksti un grafika ir autortiesību aizsargāti. To izmantošana bez rakstiskas atļaujas ir aizliegta.</p>
+      <h3>4. Atbildības ierobežojums</h3>
+      <p>Pakalpojumu sniedzējs nav atbildīgs par netiešiem zaudējumiem, kas saistīti ar vietnes izmantošanu vai pakalpojumu sniegšanas kavēšanos nepārvaramas varas gadījumos.</p>
+      <h3>5. Grozījumi</h3>
+      <p>Noteikumi var tikt mainīti jebkurā laikā. Izmaiņas stājas spēkā no to publicēšanas brīža vietnē.</p>
+      <h3>6. Piemērojamie tiesību akti</h3>
+      <p>Noteikumiem piemērojami Latvijas Republikas tiesību akti. Strīdi risināmi Latvijas tiesās.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MODAL: PRIVACY ────────────────────────────────────────── -->
+<div class="modal-overlay" id="modal-privacy" onclick="closeModal(event,'privacy')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModalById('privacy')">✕</button>
+    <h2 data-i18n="privacy_title">Privātuma politika</h2>
+    <div class="modal-body">
+      <h3>1. Datu pārzinis</h3>
+      <p>[Vārds Uzvārds / Uzņēmuma nosaukums], e-pasts: info@example.com. Reģistrācijas Nr. [Nr.], Latvija.</p>
+      <h3>2. Kādi dati tiek vākti</h3>
+      <p>Aizpildot projekta anketu, mēs vācam: vārdu un uzvārdu, e-pasta adresi, tālruņa numuru, kā arī projekta aprakstu un informāciju.</p>
+      <h3>3. Apstrādes nolūks</h3>
+      <p>Dati tiek izmantoti projekta piedāvājuma sagatavošanai un saziņai ar klientu. Dati netiek nodoti trešajām pusēm bez jūsu piekrišanas.</p>
+      <h3>4. Datu glabāšana</h3>
+      <p>Dati tiek glabāti droši šifrētā vidē ne ilgāk kā 3 gadus pēc pēdējā kontakta, ja vien nav lūgts tos dzēst agrāk.</p>
+      <h3>5. Jūsu tiesības</h3>
+      <p>Jums ir tiesības: piekļūt saviem datiem, tos labot vai dzēst, ierobežot apstrādi, iebilst pret apstrādi. Sazinieties: info@example.com</p>
+      <h3>6. Sūdzības</h3>
+      <p>Ja uzskatāt, ka jūsu dati tiek apstrādāti pretlikumīgi, varat vērsties Datu valsts inspekcijā: www.dvi.gov.lv</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MODAL: COOKIES ────────────────────────────────────────── -->
+<div class="modal-overlay" id="modal-cookies" onclick="closeModal(event,'cookies')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModalById('cookies')">✕</button>
+    <h2 data-i18n="cookies_title">Sīkfailu politika</h2>
+    <div class="modal-body">
+      <h3>Kas ir sīkfaili?</h3>
+      <p>Sīkfaili (cookies) ir mazi teksta faili, ko tīmekļa vietne saglabā jūsu ierīcē. Tie palīdz vietnei atcerēties jūsu preferences un nodrošina pareizu darbību.</p>
+      <h3>Kādus sīkfailus izmantojam</h3>
+      <p><strong>Funkcionālie sīkfaili</strong> — nepieciešami vietnes darbībai (piem., valodas izvēles atcerēšanās). Šos nevar atslēgt.</p>
+      <p style="margin-top:10px"><strong>Analītikas sīkfaili</strong> — palīdz saprast, kā apmeklētāji izmanto vietni. Tiek aktivizēti tikai ar jūsu piekrišanu.</p>
+      <h3>Kā pārvaldīt sīkfailus</h3>
+      <p>Varat atteikties no analītikas sīkfailiem, noklikšķinot "Noraidīt" sīkfailu paziņojumā. Varat arī dzēst sīkfailus pārlūkprogrammas iestatījumos jebkurā laikā.</p>
+      <h3>Trešo pušu sīkfaili</h3>
+      <p>Ja ir aktivizēta analītika (Google Analytics u.c.), šo pakalpojumu sīkfaili var tikt saglabāti saskaņā ar to privātuma politikām.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── TRANSLATIONS ─────────────────────────────────────────────────
+const T = {
+  lv: {
+    nav_cta:"Sākt projektu", hero_eye:"Tīmekļa izstrāde · Strukturēts process",
+    hero_h1:"No idejas līdz gatavam projektam",
+    hero_sub:"Stratēģija, dizains, saturs un tehnoloģija — vienā pārdomātā procesā. Skaidri soļi, paredzams rezultāts.",
+    hero_btn1:"Aizpildi anketu", hero_btn2:"Uzzini vairāk", hero_scroll:"Ritini",
+    proc_eye:"Kā tas notiek", proc_h2:"Trīs soļi līdz gatavam projektam",
+    proc_desc:"Nekas nav jāuzmin. Process ir dokumentēts no sākuma līdz beigām.",
+    s1_num:"01", s1_title:"Pastāsti par projektu",
+    s1_desc:"Aizpildi projekta anketu — ~15 minūtes. Jautājumi aptver mērķi, auditoriju, stilistiku un tehniskās prasības.",
+    s2_num:"02", s2_title:"Saņem koncepciju",
+    s2_desc:"Balstoties uz anketas datiem, sagatavoju detalizētu projekta koncepciju. Pirms darba sākšanas viss ir saskaņots.",
+    s3_num:"03", s3_title:"Projekts tiek izstrādāts",
+    s3_desc:"Darbs norit secīgos posmos — katrs posms tiek apstiprināts pirms turpināšanas. Rezultāts ir paredzams.",
+    svc_eye:"Ko iegūsti", svc_h2:"Pilns risinājums. Vienā procesā.",
+    svc_desc:"Katrs posms ir atsevišķs eksperta darbs, kas kopā veido veselu projektu.",
+    svc_s1_tag:"Posms 1", svc_s1_name:"Analīze un stratēģija", svc_s1_desc:"Mērķauditorija, pozicionēšana, USP, konversijas virziens", svc_s1_role:"Stratēģija",
+    svc_s2_tag:"Posms 2", svc_s2_name:"Struktūra un arhitektūra", svc_s2_desc:"Lapas struktūra, navigācija, informācijas hierarhija, funnel", svc_s2_role:"UX",
+    svc_s3_tag:"Posms 3", svc_s3_name:"Saturs un teksti", svc_s3_desc:"Virsraksti, apraksti, aicinājumi uz darbību, FAQ — klientu valodā", svc_s3_role:"Copywriting",
+    svc_s4_tag:"Posms 4", svc_s4_name:"Tehnoloģija un SEO", svc_s4_desc:"Pareiza platforma, URL struktūra, Schema.org, ātrums, hostings", svc_s4_role:"Tech",
+    svc_s5_tag:"Posms 5", svc_s5_name:"Dizains", svc_s5_desc:"Krāsu sistēma, tipogrāfija, layout, vizuālā hierarhija", svc_s5_role:"UI Design",
+    svc_check_tag:"/CHECK", svc_check_name:"Kvalitātes validācija", svc_check_desc:"7 dimensijas, min. 8/10 — ja mazāk, posms tiek atkārtots", svc_check_role:"/FINAL",
+    why_eye:"Kāpēc šī pieeja", why_h2:"Process, ne intuīcija", why_desc:"Katrs lēmums ir pamatots un dokumentēts. Nav pārsteigumu.",
+    w1_title:"Dokumentēts process", w1_desc:"Katrs projekta posms ir pierakstīts un apstiprināts. Tev vienmēr ir pilna skaidrība par to, kas tiek darīts un kāpēc.",
+    w2_title:"Bez pārsteigumiem", w2_desc:"Koncepcija tiek saskaņota pirms izstrādes sākuma. Zini ko saņemsi — cenu, saturu un termiņu.",
+    w3_title:"Mērāmi mērķi", w3_desc:"Mērķi tiek definēti pirmajā posmā. Rezultātu ir iespējams novērtēt, salīdzināt un uzlabot.",
+    w4_title:"Atkārtojami standarti", w4_desc:"Katrs projekts tiek izstrādāts pēc vieniem principiem. Kvalitāte nav atkarīga no noskaņojuma vai apstākļiem.",
+    cta_h2:"Sāc savu projektu", cta_p:"Aizpildi anketu un saņem pilnu projekta koncepciju.", cta_btn:"Aizpildi anketu →",
+    faq_eye:"Biežākie jautājumi", faq_h2:"Vai tev ir jautājumi?", faq_desc:"Šeit atradīsi atbildes uz visbiežāk uzdotajiem jautājumiem.",
+    faq_q1:"Cik ilgs ir izstrādes laiks?", faq_a1:"Atkarīgs no apjoma: vienkārša vienas lapas vietne — 2–4 nedēļas, plašāks projekts ar vairākām lapām — 6–10 nedēļas. Precīzs termiņš tiek noteikts pēc anketas aizpildīšanas.",
+    faq_q2:"Ko man jāsagatavo pirms sākam?", faq_a2:"Tikai atbildes uz anketu — apmēram 15 minūtes. Visu pārējo (koncepciju, tekstus, dizainu) izstrādājam kopā pakāpeniski.",
+    faq_q3:"Kāda ir maksājuma kārtība?", faq_a3:"50% priekšapmaksa pirms darba sākuma, 50% pēc projekta pabeigšanas un nodošanas. Rēķins tiek izsniegts elektroniski.",
+    faq_q4:"Vai pēc nodošanas var veikt izmaiņas?", faq_a4:"Pirmajā mēnesī pēc nodošanas ir iekļauti nelieli labojumi bez papildus maksas. Lielākas izmaiņas tiek vienotas atsevišķi.",
+    faq_q5:"Vai jūs uzturiet mājaslapu pēc nodošanas?", faq_a5:"Jā, piedāvājam uzturēšanas pakalpojumu — drošības atjauninājumi, satura labojumi un tehniskais atbalsts.",
+    faq_q6:"Kādas tehnoloģijas tiek izmantotas?", faq_a6:"Tehnoloģiju steks tiek izvēlēts katram projektam individuāli — no statiskām lapām līdz pilnvērtīgiem CMS risinājumiem.",
+    faq_q7:"Vai strādājat arī ar maziem budžetiem?", faq_a7:"Jā. Pēc anketas aizpildīšanas varam pārrunāt optimālu risinājumu jūsu budžetam.",
+    faq_q8:"Kā notiek saziņa projekta laikā?", faq_a8:"Komunicējam e-pastā vai videozvanos. Katrā posmā saņemsi atskaiti un apstiprinājuma pieprasījumu.",
+    footer_slogan:"Strukturēts process tīmekļa projektu izstrādei.", footer_nav:"Navigācija", footer_contact:"Sazinies",
+    f_process:"Process", f_services:"Pakalpojumi", f_faq:"FAQ", f_start:"Sākt projektu",
+    footer_copy:"Visas tiesības aizsargātas", f_terms:"Lietošanas noteikumi", f_privacy:"Privātuma politika", f_cookies:"Sīkfaili",
+    cookie_text:"Mēs izmantojam sīkfailus, lai nodrošinātu vietnes darbību un uzlabotu pieredzi.", cookie_acc:"Pieņemt", cookie_dec:"Noraidīt",
+    terms_title:"Lietošanas noteikumi", privacy_title:"Privātuma politika", cookies_title:"Sīkfailu politika"
+  },
+  en: {
+    nav_cta:"Start project", hero_eye:"Web development · Structured process",
+    hero_h1:"From idea to finished project",
+    hero_sub:"Strategy, design, content and technology — in one structured process. Clear steps, predictable results.",
+    hero_btn1:"Fill in the form", hero_btn2:"Learn more", hero_scroll:"Scroll",
+    proc_eye:"How it works", proc_h2:"Three steps to a finished project",
+    proc_desc:"Nothing to guess. The process is documented from start to finish.",
+    s1_num:"01", s1_title:"Tell us about your project",
+    s1_desc:"Fill in the project questionnaire — ~15 minutes. Questions cover goals, audience, style and technical requirements.",
+    s2_num:"02", s2_title:"Receive a concept",
+    s2_desc:"Based on your answers, a detailed project concept is prepared. Everything is agreed before work begins.",
+    s3_num:"03", s3_title:"Project is developed",
+    s3_desc:"Work proceeds in sequential phases — each phase is approved before continuing. The result is predictable.",
+    svc_eye:"What you get", svc_h2:"Complete solution. One process.",
+    svc_desc:"Each phase is separate expert work that together forms a complete project.",
+    svc_s1_tag:"Phase 1", svc_s1_name:"Analysis and strategy", svc_s1_desc:"Target audience, positioning, USP, conversion direction", svc_s1_role:"Strategy",
+    svc_s2_tag:"Phase 2", svc_s2_name:"Structure and architecture", svc_s2_desc:"Page structure, navigation, information hierarchy, funnel", svc_s2_role:"UX",
+    svc_s3_tag:"Phase 3", svc_s3_name:"Content and copy", svc_s3_desc:"Headlines, descriptions, calls to action, FAQ — in client language", svc_s3_role:"Copywriting",
+    svc_s4_tag:"Phase 4", svc_s4_name:"Technology and SEO", svc_s4_desc:"Right platform, URL structure, Schema.org, speed, hosting", svc_s4_role:"Tech",
+    svc_s5_tag:"Phase 5", svc_s5_name:"Design", svc_s5_desc:"Color system, typography, layout, visual hierarchy", svc_s5_role:"UI Design",
+    svc_check_tag:"/CHECK", svc_check_name:"Quality validation", svc_check_desc:"7 dimensions, min. 8/10 — if less, the phase is repeated", svc_check_role:"/FINAL",
+    why_eye:"Why this approach", why_h2:"Process, not intuition", why_desc:"Every decision is justified and documented. No surprises.",
+    w1_title:"Documented process", w1_desc:"Every project phase is written down and approved. You always have full clarity on what is being done and why.",
+    w2_title:"No surprises", w2_desc:"The concept is agreed before development starts. Know what you'll get — price, content and deadline.",
+    w3_title:"Measurable goals", w3_desc:"Goals are defined in the first phase. Results can be measured, compared and improved.",
+    w4_title:"Repeatable standards", w4_desc:"Every project is developed by the same principles. Quality doesn't depend on mood.",
+    cta_h2:"Start your project", cta_p:"Fill in the questionnaire and receive a full project concept.", cta_btn:"Fill in the form →",
+    faq_eye:"Frequently asked questions", faq_h2:"Do you have questions?", faq_desc:"Find answers to the most common questions here.",
+    faq_q1:"How long does development take?", faq_a1:"Depends on scope: a simple one-page site — 2–4 weeks, a larger multi-page project — 6–10 weeks. The exact timeline is set after the questionnaire.",
+    faq_q2:"What do I need to prepare?", faq_a2:"Just answers to the questionnaire — about 15 minutes. We develop everything else (concept, content, design) together step by step.",
+    faq_q3:"What are the payment terms?", faq_a3:"50% advance payment before work begins, 50% after project completion and handover. Invoice is issued electronically.",
+    faq_q4:"Can I request changes after handover?", faq_a4:"Minor corrections are included in the first month after handover at no extra cost. Larger changes are agreed separately.",
+    faq_q5:"Do you maintain the website after handover?", faq_a5:"Yes, we offer a maintenance service — security updates, content corrections and technical support.",
+    faq_q6:"What technologies do you use?", faq_a6:"The technology stack is chosen individually for each project — from static sites to full CMS solutions.",
+    faq_q7:"Do you work with small budgets?", faq_a7:"Yes. After filling in the questionnaire we can discuss the optimal solution for your budget.",
+    faq_q8:"How does communication work during the project?", faq_a8:"We communicate via email or video calls. At each phase you'll receive a report and approval request.",
+    footer_slogan:"Structured process for web project development.", footer_nav:"Navigation", footer_contact:"Get in touch",
+    f_process:"Process", f_services:"Services", f_faq:"FAQ", f_start:"Start project",
+    footer_copy:"All rights reserved", f_terms:"Terms of use", f_privacy:"Privacy policy", f_cookies:"Cookies",
+    cookie_text:"We use cookies to ensure the website functions properly and to improve user experience.", cookie_acc:"Accept", cookie_dec:"Decline",
+    terms_title:"Terms of use", privacy_title:"Privacy policy", cookies_title:"Cookie policy"
+  }
+};
+
+let currentLang = localStorage.getItem('lang') || 'lv';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (T[lang] && T[lang][key] !== undefined) el.textContent = T[lang][key];
+  });
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  document.documentElement.lang = lang;
+  localStorage.setItem('lang', lang);
+}
+
+// ── FAQ ACCORDION ─────────────────────────────────────────────────
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ── ANALYTICS (GA4 + Clarity) — tikai pēc piekrišanas ────────────
+const GA_ID      = 'G-XXXXXXXXXX';   // TODO: nomainīt uz savu GA4 Measurement ID
+const CLARITY_ID = 'xxxxxxxxxx';      // TODO: nomainīt uz savu Clarity Project ID
+
+function loadAnalytics() {
+  if (window._analyticsLoaded) return;
+  window._analyticsLoaded = true;
+
+  // Google Analytics 4
+  const s = document.createElement('script');
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  s.async = true;
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', GA_ID, { anonymize_ip: true });
+
+  // Microsoft Clarity
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r); t.async=1; t.src='https://www.clarity.ms/tag/'+i;
+    y=l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t,y);
+  })(window,document,'clarity','script',CLARITY_ID);
+}
+
+// ── COOKIE CONSENT ────────────────────────────────────────────────
+function cookieAction(action) {
+  localStorage.setItem('cookieConsent', action);
+  document.getElementById('cookie-bar').classList.add('hidden');
+  if (action === 'accepted') loadAnalytics();
+}
+if (localStorage.getItem('cookieConsent')) {
+  document.getElementById('cookie-bar').classList.add('hidden');
+  if (localStorage.getItem('cookieConsent') === 'accepted') loadAnalytics();
+}
+
+// ── MODALS ────────────────────────────────────────────────────────
+function openModal(id) {
+  document.getElementById('modal-' + id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModalById(id) {
+  document.getElementById('modal-' + id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModal(e, id) {
+  if (e.target === e.currentTarget) closeModalById(id);
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => {
+      m.classList.remove('open'); document.body.style.overflow = '';
+    });
+  }
+});
+
+// ── INIT ──────────────────────────────────────────────────────────
+setLang(currentLang);
+</script>
+</body>
+</html>

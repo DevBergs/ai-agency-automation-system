@@ -1,0 +1,233 @@
+[
+  {
+    "id": "MO-01",
+    "file": "subtle_functional.md",
+    "name": "Subtle Functional",
+    "intensity": "low",
+    "performance_cost": "low",
+    "tech": "vanilla",
+    "patterns": ["fade-in", "micro-transitions", "hover-opacity", "slide-up"],
+    "best_styles": ["ST-01", "ST-22", "ST-04", "ST-13"],
+    "notes": "Rūpīgi, mērķtiecīgi — nekad netraucē saturam"
+  },
+  {
+    "id": "MO-02",
+    "file": "micro_interactions.md",
+    "name": "Micro Interactions",
+    "intensity": "low",
+    "performance_cost": "low",
+    "tech": "vanilla",
+    "patterns": ["button-pulse", "input-focus", "checkbox-animate", "tooltip-reveal"],
+    "best_styles": ["ST-01", "ST-11", "ST-12", "ST-06"],
+    "notes": "UI mikro feedback — pogas, ievades, hover stāvokļi"
+  },
+  {
+    "id": "MO-03",
+    "file": "scroll_reveal_v2.md",
+    "name": "Scroll Reveal V2",
+    "intensity": "low",
+    "performance_cost": "low",
+    "tech": "vanilla",
+    "patterns": ["intersection-observer", "stagger-reveal", "fade-slide-up", "count-up"],
+    "best_styles": ["ST-01", "ST-02", "ST-04", "ST-08"],
+    "notes": "IntersectionObserver — sekciju reveal ar stagger efektu"
+  },
+  {
+    "id": "MO-04",
+    "file": "ui_blink.md",
+    "name": "UI Blink",
+    "intensity": "low",
+    "performance_cost": "low",
+    "tech": "vanilla",
+    "patterns": ["cursor-blink", "loading-dots", "status-pulse", "terminal-type"],
+    "best_styles": ["ST-11", "ST-12", "ST-01"],
+    "notes": "Terminal/dashboard UI blink patterns — cursor + loading"
+  },
+  {
+    "id": "MO-05",
+    "file": "ambient_motion.md",
+    "name": "Ambient Motion",
+    "intensity": "medium",
+    "performance_cost": "low",
+    "tech": "vanilla",
+    "patterns": ["floating-elements", "parallax-subtle", "gradient-shift", "noise-overlay"],
+    "best_styles": ["ST-06", "ST-07", "ST-03", "ST-04"],
+    "notes": "Fona kustība kas neprasa uzmanību — atmosfēra"
+  },
+  {
+    "id": "MO-06",
+    "file": "depth_float.md",
+    "name": "Depth Float",
+    "intensity": "medium",
+    "performance_cost": "medium",
+    "tech": "vanilla",
+    "patterns": ["mouse-parallax", "depth-layers", "tilt-card", "shadow-depth"],
+    "best_styles": ["ST-02", "ST-06", "ST-17"],
+    "notes": "Mouse parallax ar depth layeriem — 3D bez WebGL"
+  },
+  {
+    "id": "MO-07",
+    "file": "blob_morph.md",
+    "name": "Blob Morph",
+    "intensity": "medium",
+    "performance_cost": "low",
+    "tech": "vanilla",
+    "patterns": ["svg-blob-morph", "blob-drift", "aurora-blobs", "clip-path-morph"],
+    "best_styles": ["ST-07", "ST-06", "ST-20"],
+    "notes": "SVG clip-path morph + CSS blob drift — organiskums"
+  },
+  {
+    "id": "MO-08",
+    "file": "scroll_transitions.md",
+    "name": "Scroll Transitions",
+    "intensity": "medium",
+    "performance_cost": "low",
+    "tech": "vanilla",
+    "patterns": ["scroll-progress", "section-pin", "horizontal-scroll", "scroll-color-change"],
+    "best_styles": ["ST-13", "ST-16", "ST-02"],
+    "notes": "Scroll-driven vizuālās pārejas — progress + color shift"
+  },
+  {
+    "id": "MO-09",
+    "file": "organic_fluidity.md",
+    "name": "Organic Fluidity",
+    "intensity": "medium",
+    "performance_cost": "medium",
+    "tech": "vanilla",
+    "patterns": ["fluid-shapes", "liquid-transition", "organic-hover", "wave-bg"],
+    "best_styles": ["ST-04", "ST-08", "ST-20"],
+    "notes": "Organiskas formas — maiga fluidity bez mehāniskuma"
+  },
+  {
+    "id": "MO-10",
+    "file": "clip_snaps.md",
+    "name": "Clip Snaps",
+    "intensity": "medium",
+    "performance_cost": "low",
+    "tech": "vanilla",
+    "patterns": ["clip-path-reveal", "clip-wipe", "mask-transition", "reveal-on-scroll"],
+    "best_styles": ["ST-05", "ST-16", "ST-22"],
+    "notes": "Clip-path reveal efekti — foto/video sekcijas atverot"
+  },
+  {
+    "id": "MO-11",
+    "file": "dramatic_editorial.md",
+    "name": "Dramatic Editorial",
+    "intensity": "high",
+    "performance_cost": "medium",
+    "tech": "vanilla",
+    "patterns": ["full-page-transition", "section-slam", "title-explode", "dramatic-reveal"],
+    "best_styles": ["ST-15", "ST-16", "ST-18"],
+    "notes": "Dramatiski pārejas — editorial žurnāla pieredze"
+  },
+  {
+    "id": "MO-12",
+    "file": "kinetic_typography.md",
+    "name": "Kinetic Typography",
+    "intensity": "high",
+    "performance_cost": "medium",
+    "tech": "vanilla",
+    "patterns": ["KT1", "KT2", "KT3", "KT4", "KT5", "KT6", "KT7"],
+    "best_styles": ["ST-18", "ST-15", "ST-02", "ST-21"],
+    "notes": "Tipogrāfija kā animācija — teksts IS vizuāls"
+  },
+  {
+    "id": "MO-13",
+    "file": "preloader_patterns.md",
+    "name": "Preloader Patterns",
+    "intensity": "high",
+    "performance_cost": "low",
+    "tech": "vanilla",
+    "patterns": ["percentage-counter", "logo-reveal", "curtain-wipe", "grid-reveal"],
+    "best_styles": ["ST-03", "ST-16", "ST-22", "ST-21"],
+    "notes": "Iekraušanas ekrāni — first impression pirms satura"
+  },
+  {
+    "id": "MO-14",
+    "file": "anime_js.md",
+    "name": "Anime.js Patterns",
+    "intensity": "high",
+    "performance_cost": "medium",
+    "tech": "anime_js",
+    "patterns": ["stagger-grid", "morph-path", "timeline-sequence", "spring-physics"],
+    "best_styles": ["ST-19", "ST-14", "ST-06"],
+    "notes": "Anime.js orchestrated animācijas — timeline sekvences"
+  },
+  {
+    "id": "MO-15",
+    "file": "physics_interactions.md",
+    "name": "Physics Interactions",
+    "intensity": "extreme",
+    "performance_cost": "high",
+    "tech": "matter_js",
+    "patterns": ["gravity-elements", "collision-text", "rope-physics", "particle-burst"],
+    "best_styles": ["ST-18", "ST-19", "ST-14"],
+    "notes": "Matter.js fizikas simulācija — elements krīt, saduras"
+  },
+  {
+    "id": "MO-16",
+    "file": "webgl_3d.md",
+    "name": "WebGL / 3D",
+    "intensity": "extreme",
+    "performance_cost": "high",
+    "tech": "webgl",
+    "patterns": ["three-js-scene", "particle-system", "shader-bg", "3d-product"],
+    "best_styles": ["ST-17", "ST-11", "ST-16"],
+    "notes": "WebGL / Three.js — 3D scēna kā primārais vizuāls"
+  },
+  {
+    "id": "MO-17",
+    "file": "section_patterns/scroll_reveal_sections.md",
+    "name": "SR1 — Sticky Scroll",
+    "intensity": "medium",
+    "performance_cost": "medium",
+    "tech": "vanilla",
+    "patterns": ["SR1"],
+    "best_styles": ["ST-01", "ST-11", "ST-16"],
+    "notes": "Sticky scroll — fiksēts vizuāls, mainās teksts blakus"
+  },
+  {
+    "id": "MO-18",
+    "file": "section_patterns/scroll_reveal_sections.md",
+    "name": "SR2 — Blur-Fade Stagger",
+    "intensity": "low",
+    "performance_cost": "low",
+    "tech": "vanilla",
+    "patterns": ["SR2"],
+    "best_styles": ["ST-01", "ST-04", "ST-07"],
+    "notes": "Blur-fade stagger reveal — features, benefits"
+  },
+  {
+    "id": "MO-19",
+    "file": "section_patterns/scroll_reveal_sections.md",
+    "name": "SR3 — Horizontal Process Scroll",
+    "intensity": "medium",
+    "performance_cost": "medium",
+    "tech": "vanilla",
+    "patterns": ["SR3"],
+    "best_styles": ["ST-02", "ST-21", "ST-01"],
+    "notes": "Horizontāls process scroll — soļu timeline"
+  },
+  {
+    "id": "MO-20",
+    "file": "section_patterns/scroll_reveal_sections.md",
+    "name": "SR4 — Large Text Progressive Reveal",
+    "intensity": "medium",
+    "performance_cost": "low",
+    "tech": "vanilla",
+    "patterns": ["SR4"],
+    "best_styles": ["ST-15", "ST-16", "ST-18"],
+    "notes": "Liels teksts pakāpeniski atklājas — manifests, story"
+  },
+  {
+    "id": "MO-21",
+    "file": "section_patterns/scroll_reveal_sections.md",
+    "name": "SR5 — Timeline Year Journey",
+    "intensity": "low",
+    "performance_cost": "low",
+    "tech": "vanilla",
+    "patterns": ["SR5"],
+    "best_styles": ["ST-01", "ST-02", "ST-22"],
+    "notes": "Gads pa gadam timeline — karjera, vēsture, journey"
+  }
+]

@@ -1,0 +1,118 @@
+{
+  "_comment": "AI_OS Design Entropy System — kontrolēta nejaušība dizaina izvēlē",
+  "_version": "1.0.0",
+
+  "repeat_limits": {
+    "hero_pattern":   3,
+    "layout":         4,
+    "motion_primary": 4,
+    "hover_style":    6,
+    "section_order":  3,
+    "color_system":   5
+  },
+
+  "section_order_entropy": {
+    "enabled": true,
+    "rule": "Optional sekcijas (proof, feature, support) mainās secībā starp projektiem",
+    "variants": [
+      ["hero", "narrative", "proof",    "feature", "conversion"],
+      ["hero", "narrative", "feature",  "proof",   "conversion", "support"],
+      ["hero", "proof",     "narrative","feature",  "conversion"],
+      ["hero", "narrative", "conversion_mid", "proof", "feature", "conversion"],
+      ["hero", "feature",   "narrative","proof",   "support",    "conversion"]
+    ]
+  },
+
+  "grid_density_entropy": {
+    "enabled": true,
+    "feature_section_variants": {
+      "F1": "3-col grid",
+      "F2": "2-col + large visual",
+      "F3": "bento asymmetric",
+      "F4": "horizontal scroll list",
+      "F5": "numbered vertical",
+      "F6": "editorial mosaic"
+    },
+    "rule": "Nedrīkst izmantot vienu un to pašu F[N] divās consecutive lapās"
+  },
+
+  "hero_entropy": {
+    "enabled": true,
+    "layout_variants": {
+      "HI-1": ["text_bottom_left", "text_bottom_right", "text_centered_bottom"],
+      "HI-2": ["dark_depth", "dark_neon", "dark_minimal"],
+      "HI-3": ["text_left_bleed", "text_right_bleed", "text_fullwidth"],
+      "HI-4": ["blob_centered", "blob_offset_left", "blob_offset_right"],
+      "HI-5": ["grid_left_meta", "grid_right_meta", "grid_centered"],
+      "HI-6": ["split_3d_right", "split_3d_left", "split_3d_fullwidth"]
+    },
+    "rule": "Katrā HI-[N] izvēlies atšķirīgu layout_variant no iepriekšējā projekta"
+  },
+
+  "motion_timing_entropy": {
+    "enabled": true,
+    "scroll_reveal": {
+      "delay_range_ms":    [0, 600],
+      "duration_range_ms": [400, 900],
+      "distance_range_px": [20, 60],
+      "directions":        ["up", "left", "right", "scale"],
+      "rule": "Katram projektam izvēlies atšķirīgu direction + duration kombināciju"
+    },
+    "stagger": {
+      "interval_range_ms": [60, 150],
+      "rule": "Stagger interval mainās ±30ms starp projektiem"
+    },
+    "presets": {
+      "minimal":   { "duration": 400, "distance": 20, "direction": "up",    "stagger": 60  },
+      "standard":  { "duration": 600, "distance": 36, "direction": "up",    "stagger": 80  },
+      "dramatic":  { "duration": 800, "distance": 50, "direction": "scale", "stagger": 100 },
+      "editorial": { "duration": 900, "distance": 40, "direction": "left",  "stagger": 120 }
+    }
+  },
+
+  "hover_entropy": {
+    "enabled": true,
+    "button_variants": {
+      "HV-B1": "fill_slide_right — fons ieslīd no kreisās",
+      "HV-B2": "border_expand — border izplešas uz āru",
+      "HV-B3": "text_shift_up — teksts pārbīdās uz augšu, zem tā otra kopija",
+      "HV-B4": "magnetic — poga seko kursoram ±8px",
+      "HV-B5": "background_noise — grain tekstūra aktivizējas"
+    },
+    "card_variants": {
+      "HV-C1": "lift_shadow — translateY(-4px) + shadow",
+      "HV-C2": "border_reveal — border animējas no 0 uz redzamu",
+      "HV-C3": "image_zoom — iekšējais attēls scale(1.05)",
+      "HV-C4": "content_slide — apraksts ieslīd no apakšas"
+    },
+    "image_variants": {
+      "HV-I1": "scale_soft — scale(1.03), ease-out",
+      "HV-I2": "tilt_3d — perspective tilt pēc kursora pozīcijas",
+      "HV-I3": "grayscale_reveal — grayscale(1) → color",
+      "HV-I4": "overlay_text — overlay ar tekstu fade-in"
+    },
+    "nav_variants": {
+      "HV-N1": "underline_slide — line ieslīd no kreisās",
+      "HV-N2": "dot_appear — punkts parādās pirms teksta",
+      "HV-N3": "text_weight — font-weight animācija 400→600",
+      "HV-N4": "background_pill — pill fons ap active linku"
+    },
+    "selection_rules": {
+      "minimal_saas":       { "button": "HV-B1", "card": "HV-C1", "image": "HV-I1", "nav": "HV-N1" },
+      "luxury_editorial":   { "button": "HV-B3", "card": "HV-C2", "image": "HV-I2", "nav": "HV-N2" },
+      "dark_tech":          { "button": "HV-B4", "card": "HV-C3", "image": "HV-I1", "nav": "HV-N3" },
+      "neo_brutalist":      { "button": "HV-B2", "card": "HV-C4", "image": "HV-I3", "nav": "HV-N1" },
+      "organic_brand":      { "button": "HV-B5", "card": "HV-C1", "image": "HV-I1", "nav": "HV-N4" },
+      "conversion_direct":  { "button": "HV-B1", "card": "HV-C1", "image": "HV-I1", "nav": "HV-N1" },
+      "system_dashboard":   { "button": "HV-B2", "card": "HV-C2", "image": "HV-I1", "nav": "HV-N3" },
+      "narrative_cinematic":{ "button": "HV-B3", "card": "HV-C2", "image": "HV-I2", "nav": "HV-N2" }
+    }
+  },
+
+  "style_dna_output": {
+    "enabled": true,
+    "format": "json",
+    "path": "library/design/style_dna/",
+    "fields": ["style", "layout_type", "hero_type", "grid_system", "motion_profile", "hover_profile", "color_profile", "typography_profile"]
+  }
+}

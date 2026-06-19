@@ -1,0 +1,41 @@
+{
+  "direction": "LUXURY",
+  "selected": [
+    {
+      "id": "sun-11",
+      "colors": [
+        "#B5828C",
+        "#E5989B",
+        "#FFB4A2",
+        "#FFCDB2"
+      ],
+      "mood": "mauve peach blush",
+      "section": "sunset",
+      "likes": 10959
+    },
+    {
+      "id": "drk-01",
+      "colors": [
+        "#D2C1B6",
+        "#456882",
+        "#234C6A",
+        "#1B3C53"
+      ],
+      "mood": "stone deep sea",
+      "section": "dark",
+      "likes": 5283
+    },
+    {
+      "id": "drk-02",
+      "colors": [
+        "#D3DAD9",
+        "#715A5A",
+        "#44444E",
+        "#37353E"
+      ],
+      "mood": "silver charcoal",
+      "section": "dark",
+      "likes": 5237
+    }
+  ]
+}

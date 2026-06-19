@@ -1,0 +1,27 @@
+{
+  "name": "ai-agency-automation-system",
+  "version": "1.0.0",
+  "description": "AI-driven pipeline that turns a client intake form into a priced proposal and a production-ready website build.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DevBergs/ai-agency-automation-system.git"
+  },
+  "keywords": ["automation", "ai-agents", "php", "nodejs"],
+  "author": "DevBergs",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/DevBergs/ai-agency-automation-system/issues"
+  },
+  "homepage": "https://github.com/DevBergs/ai-agency-automation-system#readme",
+  "dependencies": {
+    "puppeteer": "^24.37.5"
+  }
+}

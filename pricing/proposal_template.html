@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piedāvājums — {{PROJECT_NAME}}</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --dark:    #1D1D1F;
+    --text:    #3A3A3C;
+    --text-2:  #6E6E73;
+    --border:  #D2D2D7;
+    --bg:      #F5F5F7;
+    --blue:    #007AFF;
+    --green:   #34C759;
+    --font:    -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  body {
+    font-family: var(--font);
+    color: var(--dark);
+    background: #fff;
+    font-size: 10pt;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── PAGE BREAKS ─────────────────────────── */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    padding: 20mm 22mm;
+    page-break-after: always;
+    position: relative;
+  }
+  .page:last-child { page-break-after: avoid; }
+
+  /* ─── PAGE 1: COVER ───────────────────────── */
+  .cover {
+    background: var(--dark);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cover-top { padding-top: 20mm; }
+  .cover-label {
+    font-size: 9pt;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 32pt;
+  }
+  .cover-title {
+    font-size: 36pt;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 20pt;
+    max-width: 420pt;
+  }
+  .cover-subtitle {
+    font-size: 13pt;
+    color: rgba(255,255,255,0.65);
+    font-weight: 400;
+    max-width: 360pt;
+    line-height: 1.5;
+  }
+  .cover-meta {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 20pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .cover-client { }
+  .cover-client-label {
+    font-size: 8pt;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4pt;
+  }
+  .cover-client-name {
+    font-size: 14pt;
+    font-weight: 600;
+    color: white;
+  }
+  .cover-date {
+    font-size: 9pt;
+    color: rgba(255,255,255,0.45);
+    text-align: right;
+  }
+  .cover-brand {
+    font-size: 11pt;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: rgba(255,255,255,0.9);
+    margin-top: 6pt;
+  }
+
+  /* ─── SHARED ELEMENTS ─────────────────────── */
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16pt;
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: 28pt;
+  }
+  .page-header-title {
+    font-size: 9pt;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-2);
+  }
+  .page-header-project {
+    font-size: 9pt;
+    color: var(--text-2);
+  }
+  .page-number {
+    position: absolute;
+    bottom: 14mm;
+    right: 22mm;
+    font-size: 8pt;
+    color: var(--border);
+  }
+
+  h2 {
+    font-size: 20pt;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--dark);
+    margin-bottom: 20pt;
+  }
+  h3 {
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8pt;
+    margin-top: 20pt;
+  }
+  h3:first-of-type { margin-top: 0; }
+  p {
+    font-size: 10pt;
+    color: var(--text);
+    line-height: 1.65;
+    margin-bottom: 10pt;
+  }
+
+  /* ─── INFO GRID ───────────────────────────── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12pt;
+    margin-bottom: 24pt;
+  }
+  .info-card {
+    background: var(--bg);
+    border-radius: 8pt;
+    padding: 14pt;
+  }
+  .info-card-label {
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    margin-bottom: 5pt;
+  }
+  .info-card-value {
+    font-size: 11pt;
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  /* ─── SCOPE TABLE ─────────────────────────── */
+  .scope-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20pt;
+    font-size: 9.5pt;
+  }
+  .scope-table th {
+    text-align: left;
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    padding: 8pt 10pt;
+    border-bottom: 1px solid var(--border);
+  }
+  .scope-table td {
+    padding: 9pt 10pt;
+    border-bottom: 0.5px solid var(--bg);
+    color: var(--text);
+  }
+  .scope-table tr:last-child td { border-bottom: none; }
+  .scope-table .badge {
+    display: inline-block;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 2pt 7pt;
+    border-radius: 100pt;
+    background: rgba(0,122,255,0.1);
+    color: var(--blue);
+  }
+
+  /* ─── INCLUDE / EXCLUDE LISTS ─────────────── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16pt;
+    margin-bottom: 20pt;
+  }
+  .check-list { list-style: none; }
+  .check-list li {
+    font-size: 9.5pt;
+    color: var(--text);
+    padding: 5pt 0;
+    border-bottom: 0.5px solid var(--bg);
+    display: flex;
+    align-items: flex-start;
+    gap: 8pt;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list li::before {
+    content: "✓";
+    color: var(--green);
+    font-weight: 700;
+    font-size: 9pt;
+    flex-shrink: 0;
+    margin-top: 1pt;
+  }
+  .cross-list { list-style: none; }
+  .cross-list li {
+    font-size: 9.5pt;
+    color: var(--text-2);
+    padding: 5pt 0;
+    border-bottom: 0.5px solid var(--bg);
+    display: flex;
+    align-items: flex-start;
+    gap: 8pt;
+  }
+  .cross-list li:last-child { border-bottom: none; }
+  .cross-list li::before {
+    content: "—";
+    color: var(--border);
+    font-weight: 400;
+    flex-shrink: 0;
+  }
+  .col-label {
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    margin-bottom: 10pt;
+  }
+
+  /* ─── TECH STACK ──────────────────────────── */
+  .tech-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10pt 0;
+    border-bottom: 0.5px solid var(--bg);
+    font-size: 9.5pt;
+  }
+  .tech-row:last-child { border-bottom: none; }
+  .tech-label { font-weight: 600; color: var(--dark); }
+  .tech-value { color: var(--text); text-align: right; max-width: 60%; }
+
+  /* ─── PAGE 5: PRICING ─────────────────────── */
+  .price-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 9pt 12pt;
+    font-size: 9.5pt;
+    background: var(--bg);
+    border-radius: 6pt;
+    margin-bottom: 5pt;
+  }
+  .price-line-label { color: var(--text); }
+  .price-line-value { font-weight: 600; color: var(--dark); }
+  .price-divider {
+    height: 0.5px;
+    background: var(--border);
+    margin: 14pt 0;
+  }
+  .price-multiplier {
+    display: flex;
+    justify-content: space-between;
+    padding: 6pt 12pt;
+    font-size: 9pt;
+    color: var(--text-2);
+  }
+  .price-total-box {
+    background: var(--dark);
+    color: white;
+    border-radius: 10pt;
+    padding: 18pt 22pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 16pt 0;
+  }
+  .price-total-label {
+    font-size: 11pt;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .price-total-amount {
+    font-size: 26pt;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .payment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10pt;
+    margin-top: 14pt;
+  }
+  .payment-card {
+    border: 1px solid var(--border);
+    border-radius: 8pt;
+    padding: 14pt;
+  }
+  .payment-card-label {
+    font-size: 8pt;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    margin-bottom: 6pt;
+  }
+  .payment-card-amount {
+    font-size: 16pt;
+    font-weight: 700;
+    color: var(--dark);
+  }
+  .payment-card-note {
+    font-size: 8pt;
+    color: var(--text-2);
+    margin-top: 4pt;
+  }
+
+  /* ─── PAGE 6: TERMS ───────────────────────── */
+  .terms-row {
+    display: flex;
+    gap: 14pt;
+    padding: 10pt 0;
+    border-bottom: 0.5px solid var(--bg);
+    font-size: 9.5pt;
+  }
+  .terms-row:last-child { border-bottom: none; }
+  .terms-key {
+    font-weight: 600;
+    color: var(--dark);
+    min-width: 120pt;
+    flex-shrink: 0;
+  }
+  .terms-val { color: var(--text); }
+  .signature-area {
+    margin-top: 32pt;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32pt;
+  }
+  .signature-box {
+    border-top: 1px solid var(--dark);
+    padding-top: 10pt;
+  }
+  .signature-label {
+    font-size: 8pt;
+    color: var(--text-2);
+    margin-bottom: 4pt;
+  }
+  .signature-name {
+    font-size: 10pt;
+    font-weight: 600;
+    color: var(--dark);
+  }
+  .signature-date-line {
+    height: 28pt;
+  }
+  .validity-banner {
+    background: rgba(0,122,255,0.07);
+    border: 1px solid rgba(0,122,255,0.2);
+    border-radius: 8pt;
+    padding: 12pt 16pt;
+    display: flex;
+    align-items: center;
+    gap: 10pt;
+    margin: 20pt 0;
+    font-size: 9.5pt;
+    color: var(--blue);
+    font-weight: 500;
+  }
+
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ PAGE 1: COVER -->
+<div class="page cover">
+  <div class="cover-top">
+    <div class="cover-label">Tīmekļa projekta piedāvājums</div>
+    <div class="cover-title">{{PROJECT_NAME}}</div>
+    <div class="cover-subtitle">Blueprint-Driven Web System — no stratēģijas līdz gatavam produktam</div>
+  </div>
+  <div class="cover-meta">
+    <div class="cover-client">
+      <div class="cover-client-label">Klients</div>
+      <div class="cover-client-name">{{CLIENT_NAME}}</div>
+      <div class="cover-date" style="color:rgba(255,255,255,0.45); margin-top:6pt; font-size:9pt;">{{CLIENT_EMAIL}}</div>
+    </div>
+    <div style="text-align:right;">
+      <div class="cover-date">{{PROPOSAL_DATE}}</div>
+      <div class="cover-date" style="margin-top:3pt;">Derīgs līdz: {{VALIDITY_DATE}}</div>
+      <div class="cover-brand">AIOS Studio</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PAGE 2: OVERVIEW -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-title">Projekta pārskats</div>
+    <div class="page-header-project">{{PROJECT_NAME}}</div>
+  </div>
+  <h2>Par šo projektu</h2>
+
+  <p>{{EXECUTIVE_SUMMARY}}</p>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="info-card-label">Projekta tips</div>
+      <div class="info-card-value">{{PROJECT_TYPE}}</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Sarežģītības līmenis</div>
+      <div class="info-card-value">{{TIER}} ({{SCORE}} pts)</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Plānotais termiņš</div>
+      <div class="info-card-value">{{TIMELINE}}</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-label">Platforma</div>
+      <div class="info-card-value">{{PLATFORM}}</div>
+    </div>
+  </div>
+
+  <h3>Mērķis</h3>
+  <p>{{PROJECT_GOAL}}</p>
+
+  <h3>Mērķauditorija</h3>
+  <p>{{TARGET_PROFILE}}</p>
+
+  <div class="page-number">2</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PAGE 3: SCOPE -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-title">Darba apjoms</div>
+    <div class="page-header-project">{{PROJECT_NAME}}</div>
+  </div>
+  <h2>Kas tiks uzbūvēts</h2>
+
+  <div class="two-col">
+    <div>
+      <div class="col-label">Iekļauts</div>
+      <ul class="check-list">{{INCLUDED_ITEMS}}</ul>
+    </div>
+    <div>
+      <div class="col-label">Nav iekļauts</div>
+      <ul class="cross-list">{{EXCLUDED_ITEMS}}</ul>
+    </div>
+  </div>
+
+  <h3>Sarežģītības faktori</h3>
+  <table class="scope-table">
+    <thead>
+      <tr>
+        <th>Faktors</th>
+        <th>Statuss</th>
+        <th>Punkti</th>
+      </tr>
+    </thead>
+    <tbody>{{SCOPE_FACTORS_ROWS}}</tbody>
+  </table>
+
+  <div class="page-number">3</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PAGE 4: TECH -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-title">Tehniskais steks</div>
+    <div class="page-header-project">{{PROJECT_NAME}}</div>
+  </div>
+  <h2>Tehnoloģiju izvēle</h2>
+
+  <p>{{TECH_OVERVIEW}}</p>
+
+  <div class="tech-row"><span class="tech-label">Platforma</span><span class="tech-value">{{PLATFORM}}</span></div>
+  <div class="tech-row"><span class="tech-label">Hostings</span><span class="tech-value">{{HOSTING}}</span></div>
+  <div class="tech-row"><span class="tech-label">CMS / Admin panelis</span><span class="tech-value">{{CMS}}</span></div>
+  <div class="tech-row"><span class="tech-label">E-commerce risinājums</span><span class="tech-value">{{ECOMMERCE_TECH}}</span></div>
+  <div class="tech-row"><span class="tech-label">Maksājumu sistēmas</span><span class="tech-value">{{PAYMENT_METHODS}}</span></div>
+  <div class="tech-row"><span class="tech-label">SEO struktūra</span><span class="tech-value">{{SEO_SETUP}}</span></div>
+  <div class="tech-row"><span class="tech-label">Analytics</span><span class="tech-value">{{ANALYTICS}}</span></div>
+  <div class="tech-row"><span class="tech-label">Papildu integrācijas</span><span class="tech-value">{{INTEGRATIONS}}</span></div>
+
+  <div class="page-number">4</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PAGE 5: PRICING -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-title">Cenu aprēķins</div>
+    <div class="page-header-project">{{PROJECT_NAME}}</div>
+  </div>
+  <h2>Izmaksu sadalījums</h2>
+
+  <div class="price-line">
+    <span class="price-line-label">Bāzes cena ({{TIER}})</span>
+    <span class="price-line-value">{{BASE_PRICE}} €</span>
+  </div>
+  {{ADDON_LINES}}
+
+  <div class="price-divider"></div>
+
+  <div class="price-line" style="background: none; border: 0.5px solid var(--border);">
+    <span class="price-line-label">Starpresultāts</span>
+    <span class="price-line-value">{{SUBTOTAL}} €</span>
+  </div>
+
+  {{MULTIPLIER_LINES}}
+
+  <div class="price-total-box">
+    <span class="price-total-label">Kopējā summa</span>
+    <span class="price-total-amount">{{TOTAL}} €</span>
+  </div>
+
+  <div class="payment-grid">
+    <div class="payment-card">
+      <div class="payment-card-label">50% Avansā</div>
+      <div class="payment-card-amount">{{PAYMENT_ADVANCE}} €</div>
+      <div class="payment-card-note">Pirms darbu sākšanas</div>
+    </div>
+    <div class="payment-card">
+      <div class="payment-card-label">50% Pēc nodošanas</div>
+      <div class="payment-card-amount">{{PAYMENT_DELIVERY}} €</div>
+      <div class="payment-card-note">Pēc projekta nodošanas</div>
+    </div>
+  </div>
+
+  <div class="page-number">5</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ PAGE 6: TERMS -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-title">Noteikumi un paraksts</div>
+    <div class="page-header-project">{{PROJECT_NAME}}</div>
+  </div>
+  <h2>Sadarbības noteikumi</h2>
+
+  <div class="validity-banner">
+    ⏱ Piedāvājums derīgs 30 dienas — līdz {{VALIDITY_DATE}}
+  </div>
+
+  <div class="terms-row"><span class="terms-key">Projekta sākums</span><span class="terms-val">Pēc avansa saņemšanas un līguma parakstīšanas</span></div>
+  <div class="terms-row"><span class="terms-key">Labojumu skaits</span><span class="terms-val">2 revīzijas iekļautas, papildu 80 €/h</span></div>
+  <div class="terms-row"><span class="terms-key">Komunikācija</span><span class="terms-val">E-pasts un video zvani pēc nepieciešamības</span></div>
+  <div class="terms-row"><span class="terms-key">Atbalsts pēc nodošanas</span><span class="terms-val">30 dienas bezmaksas atbalsts</span></div>
+  <div class="terms-row"><span class="terms-key">Intelektuālais īpašums</span><span class="terms-val">Pāriet klientam pēc pilna apmaksas</span></div>
+  <div class="terms-row"><span class="terms-key">Konfidencialitāte</span><span class="terms-val">Visi projekta dati tiek glabāti konfidenciāli</span></div>
+
+  <div class="signature-area">
+    <div class="signature-box">
+      <div class="signature-label">Izpildītājs</div>
+      <div class="signature-date-line"></div>
+      <div class="signature-name">AIOS Studio</div>
+    </div>
+    <div class="signature-box">
+      <div class="signature-label">Klients</div>
+      <div class="signature-date-line"></div>
+      <div class="signature-name">{{CLIENT_NAME}}</div>
+    </div>
+  </div>
+
+  <div class="page-number">6</div>
+</div>
+
+</body>
+</html>

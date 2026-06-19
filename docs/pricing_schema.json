@@ -1,0 +1,49 @@
+{
+  "_version": "1.0",
+  "_note": "Example rate card — edit this file to change pricing. Claude only applies the formula, it never invents values.",
+  "_formula": "Total = (base_price + Σ addons) × design_multiplier × rush_multiplier × platform_multiplier",
+
+  "base_prices": {
+    "Basic":    500,
+    "Advanced": 900,
+    "Premium":  1500
+  },
+
+  "addons": {
+    "ecommerce_module":       400,
+    "blog_module":            150,
+    "multilingual_per_lang":  200,
+    "custom_animations":      150,
+    "integration_per_api":    100,
+    "content_writing":        150,
+    "seo_setup":              150,
+    "page_beyond_5":          80,
+    "user_account_system":    250,
+    "admin_panel_custom":     300
+  },
+
+  "multipliers": {
+    "design_luksusa_premium": 1.30,
+    "design_radoss":          1.15,
+    "rush_1_2_weeks":         1.25,
+    "rush_1_month":           1.10,
+    "platform_nextjs":        1.20,
+    "platform_shopify":       1.10,
+    "no_deadline_discount":   0.95
+  },
+
+  "scope_thresholds": {
+    "Basic":    { "min": 0, "max": 3 },
+    "Advanced": { "min": 4, "max": 6 },
+    "Premium":  { "min": 7, "max": 99 }
+  },
+
+  "payment_schedule": {
+    "advance_percent": 50,
+    "on_delivery_percent": 50
+  },
+
+  "proposal_validity_days": 30,
+  "included_revisions": 2,
+  "currency": "EUR"
+}

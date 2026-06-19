@@ -1,0 +1,66 @@
+{
+  "source": "screenshot — @thedesigntrip Grid Systems 2026-03-16",
+  "captured_at": "2026-03-16",
+  "style": "SWISS_GRID",
+  "style_variant": "Variant D (Swiss Print Coral)",
+  "layout_type": "editorial_grid",
+  "section_order": ["cover", "numbered_tiles", "grid_breakdown"],
+  "hero_type": {
+    "pattern": "H2",
+    "implementation": "HI-1",
+    "layout_variant": "text_left_dominant",
+    "media": "none"
+  },
+  "grid_system": {
+    "feature_pattern": "F3",
+    "density": "editorial",
+    "rhythm": "balanced"
+  },
+  "motion_profile": {
+    "primary": "subtle_functional",
+    "timing_preset": "minimal",
+    "scroll_direction": "up",
+    "has_preloader": false,
+    "has_custom_cursor": false
+  },
+  "hover_profile": {
+    "button": "HV-B1",
+    "card": "HV-C1",
+    "image": "HV-I1",
+    "nav": "HV-N1"
+  },
+  "color_profile": {
+    "mode": "light",
+    "bg_hex": "#F5F2ED",
+    "text_hex": "#1A1A1A",
+    "accent_hex": "#E8453C",
+    "accent_count": 1,
+    "color_system_ref": "minimal_punchy.md — Variant D"
+  },
+  "typography_profile": {
+    "heading_font": "Helvetica Neue / system sans-serif",
+    "body_font": "Helvetica Neue / system sans-serif",
+    "heading_style": "sans",
+    "size_scale": "editorial",
+    "tracking": "tight"
+  },
+  "unique_elements": [
+    "Lieli numerācijas skaitļi (01–06) kā hierarhijas elements",
+    "Nevienlīdzīgi tile izmēri — lielākie tile dominē vizuāli",
+    "Teksts un attēls kā vienādas grid vienības (Swiss princips)",
+    "Horizontālas separatora līnijas starp sadaļām",
+    "Minimāla krāsu izmantošana — akcents tikai numeram un border"
+  ],
+  "grid_knowledge": {
+    "types_shown": ["radial", "modular", "column", "hierarchical", "baseline", "axial"],
+    "library_ref": "library/design/grid_systems/layout_grids.md"
+  },
+  "library_additions": {
+    "new_style": null,
+    "new_layout": null,
+    "new_section_patterns": [],
+    "new_motion_patterns": [],
+    "new_color_system": "minimal_punchy.md — Variant D: Swiss Print Coral",
+    "new_category": "library/design/grid_systems/layout_grids.md"
+  }
+}

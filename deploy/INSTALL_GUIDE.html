@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIOS DEVELOP — Uzstādīšanas ceļvedis</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ── Reset & base ───────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #FFFFFF;
+    --text:     #0A0A0A;
+    --text-2:   #555555;
+    --text-3:   #999999;
+    --border:   #E5E5E5;
+    --surface:  #F8F8F8;
+    --brand:    #1A1A2E;
+    --mono:     'JetBrains Mono', 'Courier New', monospace;
+    --sans:     'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 40px 80px;
+  }
+
+  /* ── Cover ──────────────────────────────────────────────────── */
+  .cover {
+    border-bottom: 2px solid var(--text);
+    padding-bottom: 40px;
+    margin-bottom: 48px;
+  }
+  .cover-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 16px;
+  }
+  .cover-title {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+  .cover-sub {
+    font-size: 15px;
+    color: var(--text-2);
+    margin-bottom: 28px;
+    max-width: 480px;
+    line-height: 1.5;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 24px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-3);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── TOC ────────────────────────────────────────────────────── */
+  .toc {
+    border: 1px solid var(--border);
+    padding: 24px 28px;
+    margin-bottom: 48px;
+    background: var(--surface);
+  }
+  .toc-title {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 14px;
+  }
+  .toc ol {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .toc li {
+    font-size: 13px;
+    color: var(--text-2);
+  }
+  .toc li strong { color: var(--text); font-weight: 600; }
+
+  /* ── Section ────────────────────────────────────────────────── */
+  .section {
+    margin-bottom: 48px;
+    page-break-inside: avoid;
+  }
+  .section-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    background: var(--text);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 0;
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .section-desc {
+    font-size: 12px;
+    color: var(--text-2);
+    margin-top: 2px;
+  }
+
+  /* ── Steps ──────────────────────────────────────────────────── */
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-n {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-3);
+    width: 20px;
+    flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .step-body { flex: 1; }
+  .step-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .step-detail {
+    font-size: 12px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+
+  /* ── Code blocks ────────────────────────────────────────────── */
+  pre, code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+  }
+  pre {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--text);
+    padding: 14px 16px;
+    margin: 10px 0;
+    line-height: 1.7;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  code {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1px 5px;
+    font-size: 11px;
+    color: var(--text);
+  }
+
+  /* ── Callout ────────────────────────────────────────────────── */
+  .callout {
+    border-left: 3px solid var(--border);
+    padding: 10px 14px;
+    margin: 12px 0;
+    font-size: 12px;
+    color: var(--text-2);
+    background: var(--surface);
+    line-height: 1.5;
+  }
+  .callout.warn { border-color: #C47B00; background: rgba(196,123,0,0.05); }
+  .callout.tip  { border-color: #2D8A50; background: rgba(45,138,80,0.05); color: var(--text); }
+  .callout strong { color: var(--text); }
+
+  /* ── Flow diagram ───────────────────────────────────────────── */
+  .flow {
+    border: 1px solid var(--border);
+    margin: 16px 0;
+  }
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .flow-row:last-child { border-bottom: none; }
+  .flow-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-3);
+    width: 36px;
+    padding: 12px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+    flex-shrink: 0;
+    background: var(--surface);
+  }
+  .flow-content { padding: 12px 14px; flex: 1; }
+  .flow-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .flow-detail { font-size: 11px; color: var(--text-2); line-height: 1.4; }
+  .flow-actor {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    width: 64px;
+    padding: 12px 10px;
+    border-left: 1px solid var(--border);
+    text-align: center;
+    flex-shrink: 0;
+    background: var(--surface);
+  }
+  .flow-actor.you { color: var(--text); background: #F0F0F0; }
+
+  /* ── Divider ────────────────────────────────────────────────── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 40px 0;
+    color: var(--text-3);
+    font-size: 9px;
+    font-family: var(--mono);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── Credentials table ──────────────────────────────────────── */
+  .creds {
+    border: 1px solid var(--border);
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+  }
+  .creds th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .creds td {
+    padding: 10px 12px;
+    font-size: 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .creds tr:last-child td { border-bottom: none; }
+  .creds td:first-child { font-family: var(--mono); font-size: 11px; font-weight: 600; width: 200px; }
+  .creds td.fill { color: var(--text-3); font-style: italic; }
+
+  /* ── Print ──────────────────────────────────────────────────── */
+  @media print {
+    body { padding: 0; max-width: 100%; font-size: 11.5px; }
+    .section { page-break-inside: avoid; }
+    .cover { page-break-after: always; }
+    a { text-decoration: none; color: inherit; }
+    pre { font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── Cover ─────────────────────────────────────────────────── -->
+<div class="cover">
+  <div class="cover-eyebrow">Uzstādīšanas ceļvedis · v4.53</div>
+  <h1 class="cover-title">AIOS DEVELOP</h1>
+  <p class="cover-sub">Pilna uzstādīšana — no lokālā servera līdz darba e-pastam. Aptver lokālo izstrādi, admin paneļa piekļuvi un produkcionu uz servera.</p>
+  <div class="cover-meta">
+    <span>Versija v4.53</span>
+    <span>2026-03-16</span>
+    <span>aios.lv</span>
+  </div>
+</div>
+
+<!-- ── TOC ───────────────────────────────────────────────────── -->
+<div class="toc">
+  <div class="toc-title">Saturs</div>
+  <ol>
+    <li><strong>Sistēmas prasības</strong> — Node.js, Claude Code</li>
+    <li><strong>Lokālā palaišana</strong> — server.js, pirmais palaišanas tests</li>
+    <li><strong>Admin panelis</strong> — piekļuve, PIN, sadaļas</li>
+    <li><strong>E-pasta konfigurācija</strong> — EmailJS uzstādīšana</li>
+    <li><strong>Pilnā darba plūsma</strong> — no klienta anketas līdz saņemtajam e-pastam</li>
+    <li><strong>Deploy uz servera</strong> — cPanel, MySQL, failu augšupielāde</li>
+    <li><strong>Pārbaude pēc deploy</strong> — testa komandas</li>
+    <li><strong>Ātro komandu karte</strong> — visbiežāk lietotās komandas</li>
+  </ol>
+</div>
+
+<!-- ── 1. Prasības ───────────────────────────────────────────── -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-num">01</div>
+    <div>
+      <div class="section-title">Sistēmas prasības</div>
+      <div class="section-desc">Kas jāinstalē pirms darba sākšanas</div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">1.1</div>
+      <div class="step-body">
+        <div class="step-label">Node.js 18 vai jaunāks</div>
+        <div class="step-detail">Pārbaudīt: <code>node -v</code> → jāredz <code>v18.x.x</code> vai augstāk.<br>
+        Lejupielādēt: <strong>nodejs.org/en/download</strong> → LTS versija.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">1.2</div>
+      <div class="step-body">
+        <div class="step-label">Claude Code (CLI)</div>
+        <div class="step-detail">Projekta AI dzinējs. Instalēt terminālī:<br>
+        <code>npm install -g @anthropic-ai/claude-code</code><br>
+        Palaist: <code>claude</code> → pieteikties ar Anthropic kontu.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">1.3</div>
+      <div class="step-body">
+        <div class="step-label">Projekta faili</div>
+        <div class="step-detail">
+          Faili atrodas: <code>~/Documents/Web/AI_OS_2.0/</code><br>
+          Projektu mapes tiks automātiski izveidotas: <code>~/Documents/Web/[projekta-nosaukums]/</code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <strong>npm nav vajadzīgs</strong> — server.js strādā ar tīru Node.js, bez npm install.
+    Izņēmums: PDF ģenerēšana (<code>pricing/generate_pdf.js</code>) — sk. sekciju 2.3.
+  </div>
+</div>
+
+<!-- ── 2. Lokālā palaišana ───────────────────────────────────── -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-num">02</div>
+    <div>
+      <div class="section-title">Lokālā palaišana</div>
+      <div class="section-desc">Kā palaist serveri un verificēt darbību</div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">2.1</div>
+      <div class="step-body">
+        <div class="step-label">Palaist serveri</div>
+        <div class="step-detail">Atvērt termināli projekta mapē un izpildīt:</div>
+        <pre>cd ~/Documents/Web/AI_OS_2.0/app
+node server.js</pre>
+        <div class="step-detail">Veiksmīga palaišana rādīs:</div>
+        <pre>  ────────────────────────────────────────────
+  AIOS  —  Blueprint Engine
+  ────────────────────────────────────────────
+  ✦  http://localhost:3000
+  ✦  Projects → ~/Documents/Web/
+  ────────────────────────────────────────────</pre>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">2.2</div>
+      <div class="step-body">
+        <div class="step-label">Verificēt darbību pārlūkā</div>
+        <div class="step-detail">Atvērt pārlūkā šīs adreses — visām jāatbild ar saturu:</div>
+        <pre>http://localhost:3000/app/anketa.html   ← klienta anketa
+http://localhost:3000/app/guide.html    ← izveides ceļvedis
+http://localhost:3000/app/admin.html    ← admin panelis</pre>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">2.3</div>
+      <div class="step-body">
+        <div class="step-label">PDF ģenerēšana (nepieciešams npm install)</div>
+        <div class="step-detail">Tikai pirmo reizi — ja vēlies ģenerēt PDF priekšlikumus:</div>
+        <pre>cd ~/Documents/Web/AI_OS_2.0/pricing
+npm install</pre>
+        <div class="step-detail">Pēc tam PDF ģenerējas automātiski ar <code>/PROPOSAL</code> komandu Claude Code.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <strong>Serveris jāpalaiž katru reizi</strong> kad strādā ar projektiem. Var izmantot <code>node server.js &amp;</code>
+    vai termināļa <em>background tab</em>, lai tas netraucē Claude Code darbu.
+  </div>
+</div>
+
+<!-- ── 3. Admin panelis ──────────────────────────────────────── -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-num">03</div>
+    <div>
+      <div class="section-title">Admin panelis</div>
+      <div class="section-desc">Projektu pārvaldība, pielikumi un lapas statistika</div>
+    </div>
+  </div>
+
+  <table class="creds">
+    <thead><tr><th>Parametrs</th><th>Vērtība</th></tr></thead>
+    <tbody>
+      <tr><td>URL</td><td><code>http://localhost:3000/app/admin.html</code></td></tr>
+      <tr><td>PIN</td><td><code>aios2026</code></td></tr>
+      <tr><td>Pieejamība</td><td>Tikai lokāli (serverim jādarbojas)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">Tab 1</div>
+      <div class="step-body">
+        <div class="step-label">Projekti</div>
+        <div class="step-detail">Visi iesniegtie projekti — slug, klients, tips, datums, cena.
+        Pogas: <strong>Mape</strong> (atver Finder), <strong>Cursor</strong> (atver redaktorā), <strong>PDF</strong>, <strong>JSON</strong>.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">Tab 2</div>
+      <div class="step-body">
+        <div class="step-label">Pielikumi</div>
+        <div class="step-detail">Augšupielādētie faili no anketām — glabājas <code>~/Documents/Web/.uploads/</code>.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">Tab 3</div>
+      <div class="step-body">
+        <div class="step-label">Statistika</div>
+        <div class="step-detail">
+          Lapas apmeklējumu funnel — guide.html sekciju skatījumi + anketas soļu aizpilde.<br>
+          Krāsas: <strong style="color:#2D8A50">zaļš</strong> &gt;70% saglabāšanās ·
+          <strong style="color:#B07000">dzintars</strong> 40–70% ·
+          <strong style="color:#C0392B">sarkans</strong> &lt;40% drop-off.
+        </div>
+      </div>
+    </div>
+  </table>
+
+  <div class="callout">
+    <strong>PIN maiņa:</strong> Atvērt <code>app/admin.html</code>, atrast rindu <code>const ADMIN_PIN = 'aios2026';</code>
+    un nomainīt uz savu PIN.
+  </div>
+</div>
+
+<!-- ── 4. E-pasts ────────────────────────────────────────────── -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-num">04</div>
+    <div>
+      <div class="section-title">E-pasta konfigurācija</div>
+      <div class="section-desc">EmailJS — anketas iesniegšana nosūta blueprint uz tavu e-pastu</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Kas ir EmailJS:</strong> Bezmaksas pakalpojums, kas ļauj sūtīt e-pastus tieši no pārlūka JavaScript —
+    bez servera. Izmantojam kā fallback kad produkcionu serveris nav pieejams vai pie publiskā deploy.
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">4.1</div>
+      <div class="step-body">
+        <div class="step-label">Reģistrēties EmailJS</div>
+        <div class="step-detail">
+          <strong>emailjs.com</strong> → Free plan → reģistrēties ar darba e-pastu.
+          Bezmaksas: 200 e-pasti/mēnesī.
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">4.2</div>
+      <div class="step-body">
+        <div class="step-label">Pievienot e-pasta servisu</div>
+        <div class="step-detail">
+          Email Services → <strong>Add New Service</strong> → Gmail vai cits →
+          autorizēt ar savu Google kontu → saglabāt <strong>Service ID</strong>.<br>
+          Paraugs: <code>service_abc123</code>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">4.3</div>
+      <div class="step-body">
+        <div class="step-label">Izveidot e-pasta veidni (Template)</div>
+        <div class="step-detail">
+          Email Templates → <strong>Create New Template</strong>. Ieteicamā veidne:
+        </div>
+        <pre>Subject: Jauns projekts: {{slug}}
+
+No:      {{from_name}}
+Projekts: {{slug}}
+Klients:  {{client}}
+Veids:    {{project_type}}
+
+Blueprint JSON (pilns):
+{{blueprint_json}}
+
+---
+Nosūtīts: {{submission_time}}</pre>
+        <div class="step-detail">Saglabāt <strong>Template ID</strong>. Paraugs: <code>template_xyz789</code></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">4.4</div>
+      <div class="step-body">
+        <div class="step-label">Iegūt Public Key</div>
+        <div class="step-detail">
+          Account → <strong>API Keys</strong> → kopēt <strong>Public Key</strong>.<br>
+          Paraugs: <code>user_ABCD1234efgh5678</code>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">4.5</div>
+      <div class="step-body">
+        <div class="step-label">Ievadīt config.js</div>
+        <div class="step-detail">Atvērt <code>app/config.js</code> un papildināt:</div>
+        <pre>const EMAILJS_SERVICE_ID  = 'service_abc123';   // ← tavs Service ID
+const EMAILJS_TEMPLATE_ID = 'template_xyz789';  // ← tavs Template ID
+const EMAILJS_PUBLIC_KEY  = 'user_ABCD1234...'; // ← tavs Public Key
+const ADMIN_EMAIL         = 'aivis@aios.lv';    // ← tava e-pasta adrese</pre>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">4.6</div>
+      <div class="step-body">
+        <div class="step-label">Testēt e-pastu</div>
+        <div class="step-detail">
+          1. Atvērt <code>http://localhost:3000/app/anketa.html</code><br>
+          2. Aizpildīt anketu ar testa datiem (slug: <code>test-123</code>)<br>
+          3. Iesniegt → <strong>pārlūka konsole F12</strong> → jāredz: <code>EmailJS: OK</code><br>
+          4. Pārbaudīt e-pastu — jāsaņem ziņa ar blueprint JSON
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 5. Pilnā plūsma ───────────────────────────────────────── -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-num">05</div>
+    <div>
+      <div class="section-title">Pilnā darba plūsma</div>
+      <div class="section-desc">No klienta pirmā apmeklējuma līdz gatavam projektam</div>
+    </div>
+  </div>
+
+  <div class="flow">
+    <div class="flow-row">
+      <div class="flow-num">01</div>
+      <div class="flow-content">
+        <div class="flow-label">Klients atver guide.html</div>
+        <div class="flow-detail">Izlasa ceļvedi, saprot katra jautājuma nozīmi</div>
+      </div>
+      <div class="flow-actor">Klients</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-num">02</div>
+      <div class="flow-content">
+        <div class="flow-label">Aizpilda anketa.html</div>
+        <div class="flow-detail">8 soļi, tikai chip-select klikšķi — ~5 min</div>
+      </div>
+      <div class="flow-actor">Klients</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-num">03</div>
+      <div class="flow-content">
+        <div class="flow-label">Iesniedz Blueprint</div>
+        <div class="flow-detail">
+          <strong>Lokāli:</strong> POST /api/extract → blueprint.json saglabājas <code>~/Documents/Web/[slug]/</code><br>
+          <strong>Produkcionu:</strong> POST /api/form.php → MySQL + e-pasts tev
+        </div>
+      </div>
+      <div class="flow-actor">Sistēma</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-num">04</div>
+      <div class="flow-content">
+        <div class="flow-label">Tu saņem e-pastu</div>
+        <div class="flow-detail">
+          Temats: "Jauns projekts: [slug]" — satur blueprint JSON<br>
+          <strong>Produkcionu:</strong> phpMyAdmin → <code>SELECT blueprint FROM aios_projects WHERE slug='[slug]';</code>
+        </div>
+      </div>
+      <div class="flow-actor you">Tu</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-num">05</div>
+      <div class="flow-content">
+        <div class="flow-label">Palaid Claude Code</div>
+        <div class="flow-detail">
+          Terminālī: <code>claude</code> → <code>/BOOT</code> (ielādē projektu) →<br>
+          <code>/F1</code> → <code>/F2</code> → <code>/F3</code> → <code>/F4</code> → <code>/F5</code> →<br>
+          <code>/PRICE</code> → <code>/PROPOSAL</code> → <code>/FINAL</code> → <code>/HANDOFF</code>
+        </div>
+      </div>
+      <div class="flow-actor you">Tu</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-num">06</div>
+      <div class="flow-content">
+        <div class="flow-label">PDF priekšlikums gatavs</div>
+        <div class="flow-detail">
+          Lokāli: <code>~/Documents/Web/[slug]/[slug]-proposal.pdf</code><br>
+          Admin: <strong>Projekti</strong> → <strong>PDF</strong> poga → atveras Finder
+        </div>
+      </div>
+      <div class="flow-actor you">Tu</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-num">07</div>
+      <div class="flow-content">
+        <div class="flow-label">Nosūti priekšlikumu klientam</div>
+        <div class="flow-detail">
+          <strong>Opcija A:</strong> Pievienot PDF e-pastā un nosūtīt manuāli<br>
+          <strong>Opcija B (produkcionu):</strong> Augšupielādēt PDF uz serveri →
+          klientam saite <code>aios.lv/api/pdf.php?slug=[slug]</code>
+        </div>
+      </div>
+      <div class="flow-actor you">Tu</div>
+    </div>
+    <div class="flow-row">
+      <div class="flow-num">08</div>
+      <div class="flow-content">
+        <div class="flow-label">Klients saņem un apstiprina</div>
+        <div class="flow-detail">Apstiprināšana → <code>/FINAL</code> → sāk izstrādi</div>
+      </div>
+      <div class="flow-actor">Klients</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 6. Deploy ─────────────────────────────────────────────── -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-num">06</div>
+    <div>
+      <div class="section-title">Deploy uz servera</div>
+      <div class="section-desc">Produkcijas uzstādīšana cPanel hostingā</div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-n">6.1</div>
+      <div class="step-body">
+        <div class="step-label">MySQL datubāze (cPanel)</div>
+        <div class="step-detail">
+          cPanel → <strong>MySQL Databases</strong> → izveidot <code>karlsber_aios</code> →
+          izveidot lietotāju → ALL PRIVILEGES.<br>
+          Tad <strong>phpMyAdmin</strong> → SQL → izpildīt tabulas CREATE (sk. DEPLOY.md).
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">6.2</div>
+      <div class="step-body">
+        <div class="step-label">Izmainīt config.js pirms augšupielādes</div>
+        <div class="step-detail">Lokāli config.js ir <code>'local'</code> — pirms deploy nomainīt uz <code>'production'</code>:</div>
+        <pre>// LOKĀLI (noklusējums):
+const ENV = 'local';       // → anketa sūta uz /api/extract (Node.js)
+
+// PIRMS DEPLOY nomainīt uz:
+const ENV = 'production';  // → anketa sūta uz /api/form.php (PHP/MySQL)</pre>
+        <div class="step-detail">
+          <strong>Pēc deploy atcerēties atgriezt atpakaļ</strong> uz <code>'local'</code>
+          — citādi lokālā testēšana nedarbosies.
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">6.3</div>
+      <div class="step-body">
+        <div class="step-label">Aizpildīt PHP failus</div>
+        <div class="step-detail">
+          <code>deploy/api/db.php</code> → ievadīt DB_NAME, DB_USER, DB_PASS<br>
+          <code>deploy/api/form.php</code> → ievadīt ADMIN_EMAIL<br>
+          <code>deploy/api/upload-pdf.php</code> → ievadīt UPLOAD_SECRET (unikāla virkne)
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-n">6.4</div>
+      <div class="step-body">
+        <div class="step-label">Augšupielādēt failus (cPanel File Manager)</div>
+        <div class="step-detail">Pilns saraksts DEPLOY.md → sadaļa "Failu saraksts".<br>
+        Failu tiesības: PHP → <strong>644</strong>, mapes → <strong>755</strong>.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <strong>NEAUGŠUPIELĀDĒT:</strong> <code>admin.html</code>, <code>track.js</code>, <code>server.js</code>
+    — šie ir tikai lokālam lietojumam.
+  </div>
+</div>
+
+<!-- ── 7. Pārbaude ───────────────────────────────────────────── -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-num">07</div>
+    <div>
+      <div class="section-title">Pārbaude pēc deploy</div>
+      <div class="section-desc">Testa komandas — izpildīt terminālī</div>
+    </div>
+  </div>
+
+  <pre># 1. Forma saņem un saglabā blueprint
+curl -X POST https://www.aios.lv/api/form.php \
+  -H 'Content-Type: application/json' \
+  -d '{"PROJECT_META":{"slug":"test-123","name":"Test"}}'
+# Paredzamā atbilde: {"success":true,"slug":"test-123",...}
+
+# 2. PDF vēl nav — 404 atbilde
+curl https://www.aios.lv/api/pdf.php?slug=test-123
+# Paredzamā atbilde: {"error":"PDF nav pieejams",...}
+
+# 3. Augšupielādēt PDF (pēc /PROPOSAL)
+curl -X POST https://www.aios.lv/api/upload-pdf.php \
+  -F slug=test-123 \
+  -F secret=TAVA_UPLOAD_SECRET \
+  -F file=@~/Documents/Web/test-123/test-123-proposal.pdf
+# Paredzamā atbilde: {"success":true,...}
+
+# 4. PDF pieejams
+open https://www.aios.lv/api/pdf.php?slug=test-123</pre>
+</div>
+
+<div class="divider">Ātrā uzziņa</div>
+
+<!-- ── 8. Komandu karte ──────────────────────────────────────── -->
+<div class="section">
+  <div class="section-head">
+    <div class="section-num">08</div>
+    <div>
+      <div class="section-title">Ātro komandu karte</div>
+      <div class="section-desc">Visbiežāk lietotās darbības</div>
+    </div>
+  </div>
+
+  <table class="creds">
+    <thead><tr><th>Darbība</th><th>Komanda / adrese</th></tr></thead>
+    <tbody>
+      <tr><td>Palaist serveri</td><td><code>cd ~/Documents/Web/AI_OS_2.0/app &amp;&amp; node server.js</code></td></tr>
+      <tr><td>Atvērt anketu</td><td><code>http://localhost:3000/app/anketa.html</code></td></tr>
+      <tr><td>Atvērt admin</td><td><code>http://localhost:3000/app/admin.html</code> · PIN: <code>aios2026</code></td></tr>
+      <tr><td>Atvērt Claude Code</td><td>Terminālī projekta mapē: <code>claude</code></td></tr>
+      <tr><td>Ielādēt projektu</td><td>Claude: <code>/BOOT</code></td></tr>
+      <tr><td>Pilna pipeline</td><td>Claude: <code>/AUTO</code></td></tr>
+      <tr><td>Ģenerēt PDF</td><td>Claude: <code>/PROPOSAL</code></td></tr>
+      <tr><td>Augšupielādēt PDF</td><td><code>curl -X POST …/api/upload-pdf.php</code> (sk. sekt. 7)</td></tr>
+      <tr><td>Skatīt projektu DB</td><td>phpMyAdmin → <code>SELECT slug, created_at FROM aios_projects;</code></td></tr>
+      <tr><td>Mainīt admin PIN</td><td><code>app/admin.html</code> → <code>const ADMIN_PIN = '...';</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ── Footer ────────────────────────────────────────────────── -->
+<div style="border-top: 1px solid var(--border); padding-top: 20px; margin-top: 48px; display: flex; justify-content: space-between; align-items: center;">
+  <span style="font-family: var(--mono); font-size: 10px; color: var(--text-3); letter-spacing: 0.08em; text-transform: uppercase;">AIOS DEVELOP · aios.lv</span>
+  <span style="font-family: var(--mono); font-size: 10px; color: var(--text-3);">v4.53 · 2026-03-16</span>
+</div>
+
+</body>
+</html>

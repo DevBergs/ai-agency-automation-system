@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIOS — Logo Concepts</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
+      background: #F5F5F7;
+      color: #1D1D1F;
+      min-height: 100vh;
+      padding: 72px 48px 120px;
+    }
+
+    .header {
+      margin-bottom: 80px;
+    }
+    .header-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6E6E73;
+      margin-bottom: 10px;
+    }
+    .header-title {
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: #1D1D1F;
+      margin-bottom: 6px;
+    }
+    .header-sub {
+      font-size: 17px;
+      color: #6E6E73;
+      font-weight: 400;
+    }
+
+    .section { margin-bottom: 80px; }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #D2D2D7;
+    }
+    .section-name {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1D1D1F;
+    }
+    .section-desc {
+      font-size: 13px;
+      color: #6E6E73;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 320px;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 140px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .card.dark {
+      background: #1D1D1F;
+    }
+    .card.sizes-card {
+      padding: 32px 36px;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      flex: 1;
+    }
+
+    .card-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #AEAEB2;
+      margin-top: 28px;
+    }
+    .card.dark .card-label { color: #48484A; }
+
+    .sizes-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 28px;
+      flex: 1;
+    }
+    .size-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .size-label {
+      font-size: 10px;
+      color: #AEAEB2;
+      font-weight: 500;
+    }
+
+    .wordmark-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .wm-card {
+      background: white;
+      border-radius: 18px;
+      padding: 36px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 20px rgba(0,0,0,0.06);
+      min-height: 120px;
+    }
+    .wm-card.dark { background: #1D1D1F; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <p class="header-eyebrow">Brand Identity</p>
+  <h1 class="header-title">AIOS</h1>
+  <p class="header-sub">AI + OS · Logo mark concepts · Light &amp; Dark</p>
+</div>
+
+<!-- ─── CONCEPT A: Triangle Peak ─────────────────────────── -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-name">Concept A · Izvēlētais</span>
+    <span class="section-desc">Trijstūris 24px — mazs marks, dominē wordmark</span>
+  </div>
+  <div class="row">
+    <!-- Light — 24px triangle -->
+    <div class="card">
+      <div class="logo-wrap">
+        <!-- Triangle height: 24px, centered vertically in 40px container -->
+        <svg width="148" height="40" viewBox="0 0 148 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Mark: 24px tall triangle, vertically centered (top=8, bottom=32) -->
+          <polygon points="14,8 26,32 2,32" fill="#1D1D1F"/>
+          <!-- Wordmark: aligned to baseline -->
+          <text x="36" y="28" font-family="'JetBrains Mono','Courier New',monospace"
+                font-size="22" font-weight="600" letter-spacing="0.06em" fill="#1D1D1F">AIOS</text>
+        </svg>
+      </div>
+      <div class="card-label">Light · 24px mark</div>
+    </div>
+    <!-- Dark -->
+    <div class="card dark">
+      <div class="logo-wrap">
+        <svg width="148" height="40" viewBox="0 0 148 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="14,8 26,32 2,32" fill="#FFFFFF"/>
+          <text x="36" y="28" font-family="'JetBrains Mono','Courier New',monospace"
+                font-size="22" font-weight="600" letter-spacing="0.06em" fill="#FFFFFF">AIOS</text>
+        </svg>
+      </div>
+      <div class="card-label">Dark · 24px mark</div>
+    </div>
+    <!-- Sizes -->
+    <div class="card sizes-card">
+      <div class="sizes-row">
+        <div class="size-item">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none"><polygon points="12,1 23,23 1,23" fill="#1D1D1F"/></svg>
+          <span class="size-label">64</span>
+        </div>
+        <div class="size-item">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><polygon points="12,1 23,23 1,23" fill="#1D1D1F"/></svg>
+          <span class="size-label">40</span>
+        </div>
+        <div class="size-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><polygon points="12,1 23,23 1,23" fill="#1D1D1F"/></svg>
+          <span class="size-label">24</span>
+        </div>
+        <div class="size-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><polygon points="12,1 23,23 1,23" fill="#1D1D1F"/></svg>
+          <span class="size-label">16</span>
+        </div>
+      </div>
+      <div class="card-label">Icon sizes</div>
+    </div>
+  </div>
+
+  <!-- Hero lielums -->
+  <div style="margin-top:12px; background:white; border-radius:18px; padding:56px 48px; box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 20px rgba(0,0,0,0.06);">
+    <svg width="240" height="56" viewBox="0 0 240 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="19,10 35,46 3,46" fill="#1D1D1F"/>
+      <text x="48" y="40" font-family="'JetBrains Mono','Courier New',monospace"
+            font-size="34" font-weight="600" letter-spacing="0.06em" fill="#1D1D1F">AIOS</text>
+    </svg>
+    <p style="margin-top:20px; font-size:11px; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:#AEAEB2;">Hero izmērs · navigācija / header</p>
+  </div>
+
+  <!-- Dark hero -->
+  <div style="margin-top:12px; background:#1D1D1F; border-radius:18px; padding:56px 48px;">
+    <svg width="240" height="56" viewBox="0 0 240 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="19,10 35,46 3,46" fill="#FFFFFF"/>
+      <text x="48" y="40" font-family="'JetBrains Mono','Courier New',monospace"
+            font-size="34" font-weight="600" letter-spacing="0.06em" fill="#FFFFFF">AIOS</text>
+    </svg>
+    <p style="margin-top:20px; font-size:11px; font-weight:500; letter-spacing:0.06em; text-transform:uppercase; color:#48484A;">Dark hero · tumšs fons</p>
+  </div>
+</div>
+
+<!-- ─── CONCEPT B: A inside O ─────────────────────────────── -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-name">Concept B</span>
+    <span class="section-desc">A iekš O apļa — AIOS burtu apvienojums, OS/sistēmas sajūta</span>
+  </div>
+  <div class="row">
+    <div class="card">
+      <div class="logo-wrap">
+        <svg width="152" height="44" viewBox="0 0 152 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="19" stroke="#1D1D1F" stroke-width="2.5"/>
+          <path d="M22 10 L31 33 M22 10 L13 33" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="15.5" y1="27" x2="28.5" y2="27" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round"/>
+          <text x="52" y="30" font-family="'JetBrains Mono','Courier New',monospace"
+                font-size="24" font-weight="600" letter-spacing="0.06em" fill="#1D1D1F">AIOS</text>
+        </svg>
+      </div>
+      <div class="card-label">Light</div>
+    </div>
+    <div class="card dark">
+      <div class="logo-wrap">
+        <svg width="152" height="44" viewBox="0 0 152 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="19" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M22 10 L31 33 M22 10 L13 33" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="15.5" y1="27" x2="28.5" y2="27" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          <text x="52" y="30" font-family="'JetBrains Mono','Courier New',monospace"
+                font-size="24" font-weight="600" letter-spacing="0.06em" fill="#FFFFFF">AIOS</text>
+        </svg>
+      </div>
+      <div class="card-label">Dark</div>
+    </div>
+    <div class="card sizes-card">
+      <div class="sizes-row">
+        <div class="size-item">
+          <svg width="64" height="64" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="19" stroke="#1D1D1F" stroke-width="2.5"/>
+            <path d="M22 10 L31 33 M22 10 L13 33" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="15.5" y1="27" x2="28.5" y2="27" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="size-label">64</span>
+        </div>
+        <div class="size-item">
+          <svg width="40" height="40" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="19" stroke="#1D1D1F" stroke-width="2.5"/>
+            <path d="M22 10 L31 33 M22 10 L13 33" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="15.5" y1="27" x2="28.5" y2="27" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="size-label">40</span>
+        </div>
+        <div class="size-item">
+          <svg width="24" height="24" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="19" stroke="#1D1D1F" stroke-width="3"/>
+            <path d="M22 10 L31 33 M22 10 L13 33" stroke="#1D1D1F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="15.5" y1="27" x2="28.5" y2="27" stroke="#1D1D1F" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <span class="size-label">24</span>
+        </div>
+      </div>
+      <div class="card-label">Icon sizes</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CONCEPT C: Four Squares ───────────────────────────── -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-name">Concept C</span>
+    <span class="section-desc">4 kvadrāti — A·I·O·S kā sistēmas moduļi, OS/platformas sajūta</span>
+  </div>
+  <div class="row">
+    <div class="card">
+      <div class="logo-wrap">
+        <svg width="148" height="44" viewBox="0 0 148 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="17" height="17" rx="3.5" fill="#1D1D1F"/>
+          <rect x="23" y="2" width="17" height="17" rx="3.5" fill="#1D1D1F"/>
+          <rect x="2" y="23" width="17" height="17" rx="3.5" fill="#1D1D1F"/>
+          <rect x="23" y="23" width="17" height="17" rx="3.5" fill="#1D1D1F" opacity="0.35"/>
+          <text x="52" y="30" font-family="'JetBrains Mono','Courier New',monospace"
+                font-size="24" font-weight="600" letter-spacing="0.06em" fill="#1D1D1F">AIOS</text>
+        </svg>
+      </div>
+      <div class="card-label">Light — 4. modulis izgaist → "process ongoing"</div>
+    </div>
+    <div class="card dark">
+      <div class="logo-wrap">
+        <svg width="148" height="44" viewBox="0 0 148 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="17" height="17" rx="3.5" fill="#FFFFFF"/>
+          <rect x="23" y="2" width="17" height="17" rx="3.5" fill="#FFFFFF"/>
+          <rect x="2" y="23" width="17" height="17" rx="3.5" fill="#FFFFFF"/>
+          <rect x="23" y="23" width="17" height="17" rx="3.5" fill="#FFFFFF" opacity="0.3"/>
+          <text x="52" y="30" font-family="'JetBrains Mono','Courier New',monospace"
+                font-size="24" font-weight="600" letter-spacing="0.06em" fill="#FFFFFF">AIOS</text>
+        </svg>
+      </div>
+      <div class="card-label">Dark</div>
+    </div>
+    <div class="card sizes-card">
+      <div class="sizes-row">
+        <div class="size-item">
+          <svg width="64" height="64" viewBox="0 0 42 42" fill="none">
+            <rect x="2" y="2" width="17" height="17" rx="3" fill="#1D1D1F"/>
+            <rect x="23" y="2" width="17" height="17" rx="3" fill="#1D1D1F"/>
+            <rect x="2" y="23" width="17" height="17" rx="3" fill="#1D1D1F"/>
+            <rect x="23" y="23" width="17" height="17" rx="3" fill="#1D1D1F" opacity="0.35"/>
+          </svg>
+          <span class="size-label">64</span>
+        </div>
+        <div class="size-item">
+          <svg width="40" height="40" viewBox="0 0 42 42" fill="none">
+            <rect x="2" y="2" width="17" height="17" rx="3" fill="#1D1D1F"/>
+            <rect x="23" y="2" width="17" height="17" rx="3" fill="#1D1D1F"/>
+            <rect x="2" y="23" width="17" height="17" rx="3" fill="#1D1D1F"/>
+            <rect x="23" y="23" width="17" height="17" rx="3" fill="#1D1D1F" opacity="0.35"/>
+          </svg>
+          <span class="size-label">40</span>
+        </div>
+        <div class="size-item">
+          <svg width="24" height="24" viewBox="0 0 42 42" fill="none">
+            <rect x="2" y="2" width="17" height="17" rx="3" fill="#1D1D1F"/>
+            <rect x="23" y="2" width="17" height="17" rx="3" fill="#1D1D1F"/>
+            <rect x="2" y="23" width="17" height="17" rx="3" fill="#1D1D1F"/>
+            <rect x="23" y="23" width="17" height="17" rx="3" fill="#1D1D1F" opacity="0.35"/>
+          </svg>
+          <span class="size-label">24</span>
+        </div>
+      </div>
+      <div class="card-label">Icon sizes</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── CONCEPT D: Wordmark only ──────────────────────────── -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-name">Concept D</span>
+    <span class="section-desc">Tīrs Wordmark — uppercase un lowercase varianti</span>
+  </div>
+  <div class="wordmark-row">
+    <div class="wm-card">
+      <svg width="120" height="44" viewBox="0 0 120 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="32" font-family="'JetBrains Mono','Courier New',monospace"
+              font-size="36" font-weight="600" letter-spacing="0.06em" fill="#1D1D1F">AIOS</text>
+      </svg>
+    </div>
+    <div class="wm-card">
+      <svg width="120" height="44" viewBox="0 0 120 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="32" font-family="'JetBrains Mono','Courier New',monospace"
+              font-size="36" font-weight="600" letter-spacing="0.06em" fill="#1D1D1F">AIOS</text>
+      </svg>
+    </div>
+    <div class="wm-card dark">
+      <svg width="120" height="44" viewBox="0 0 120 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="32" font-family="'JetBrains Mono','Courier New',monospace"
+              font-size="36" font-weight="600" letter-spacing="0.06em" fill="#FFFFFF">AIOS</text>
+      </svg>
+    </div>
+    <div class="wm-card dark">
+      <svg width="120" height="44" viewBox="0 0 120 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="32" font-family="'JetBrains Mono','Courier New',monospace"
+              font-size="36" font-weight="600" letter-spacing="0.06em" fill="#FFFFFF">AIOS</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

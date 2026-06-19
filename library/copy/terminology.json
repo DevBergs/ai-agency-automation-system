@@ -1,0 +1,181 @@
+{
+  "_meta": {
+    "version": "1.1",
+    "description": "Obligātie termini latviešu valodā. Ja termins eksistē šeit — OBLIGĀTI lieto šo formu.",
+    "usage": "F3.5 VALIDATOR un LANG-CHECK lasa šo failu pirms pārbaudes.",
+    "principle": "Skaidrs apraksts > reti dzirdēts jaunvārds. Ja latvisks termins skan mākslīgi, lieto skaidrojošu frāzi."
+  },
+
+  "web_tech": {
+    "mājaslapa": {
+      "correct": "mājaslapa",
+      "wrong": ["majas lapa", "mājas lapa", "website", "lapa", "sajts"],
+      "note": "Raksta kopā — viens vārds"
+    },
+    "tīmekļa izstrāde": {
+      "correct": "tīmekļa izstrāde",
+      "wrong": ["web izstrāde", "webizstrāde", "web development"],
+      "alt_ok": ["tīmekļa vietnes izstrāde"]
+    },
+    "e-veikals": {
+      "correct": "e-veikals",
+      "wrong": ["online veikals", "onlain veikals", "web shop"],
+      "alt_ok": ["tiešsaistes veikals", "interneta veikals"]
+    },
+    "mobilā versija": {
+      "correct": "mobilā versija",
+      "wrong": ["mobile versija", "mob. versija"],
+      "alt_ok": ["mobilajām ierīcēm"]
+    },
+    "veidlapa": {
+      "correct": "veidlapa",
+      "wrong": ["forma", "form", "pieprasījuma forma"],
+      "note": "Kontaktformu sauc par 'kontaktveidlapu' vai 'pieprasījuma veidlapu'"
+    },
+    "satura pārvaldība": {
+      "correct": "satura pārvaldība",
+      "wrong": ["content management", "CMS pārvaldība"],
+      "alt_ok": ["satura pārvaldības sistēma"]
+    },
+    "meklētājprogrammu optimizācija": {
+      "correct": "meklētājprogrammu optimizācija",
+      "wrong": ["SEO optimizācija", "google optimizācija"],
+      "alt_ok": ["SEO" , "redzamība meklētājos"],
+      "note": "Klienta tekstos izvairīties no 'SEO' kā izolēta termina"
+    },
+    "ātruma rādītāji": {
+      "correct": "ātruma rādītāji",
+      "wrong": ["performance", "ātrums", "page speed"],
+      "alt_ok": ["lapas ielādes ātrums", "veiktspēja"]
+    },
+    "drošība": {
+      "correct": "drošība",
+      "wrong": ["security", "sekjūritijs"],
+      "alt_ok": ["datu drošība", "kiberdrošība"]
+    },
+    "lietotāja pieredze": {
+      "correct": "lietotāja pieredze",
+      "wrong": ["user experience", "UX", "lietotāju experience"],
+      "note": "UX pieņemams tehniskos dokumentos, bet klienta tekstos — latviski"
+    },
+    "hosting": {
+      "correct": "mitināšana",
+      "wrong": ["hostings", "hosting"],
+      "alt_ok": ["tīmekļa mitināšana", "servera mitināšana", "savs serveris"],
+      "note": "Klienta dokumentos — 'mitināšana'. Iekšējos — 'hosting' pieņemams."
+    },
+    "self-hosted": {
+      "correct": "savā serverī mitināta",
+      "wrong": ["pašhosted", "self-hosted", "pašmitināts"],
+      "alt_ok": ["savs serveris", "patstāvīgi mitināta"],
+      "note": "PRINCIPS: skaidrs apraksts > jaunvārds. 'Savs serveris' vai 'savā serverī mitināta' — dabīgāk nekā 'pašmitināts'."
+    },
+    "deploy": {
+      "correct": "ieviešana",
+      "wrong": ["deploy", "deplojošana"],
+      "alt_ok": ["palaišana", "uzstādīšana"],
+      "note": "Klienta dokumentos — 'ieviešana' vai 'palaišana'. Iekšējos — 'deploy' pieņemams."
+    },
+    "dashboard": {
+      "correct": "vadības panelis",
+      "wrong": ["dashboard", "dašbords"],
+      "alt_ok": ["portāls", "panelis"],
+      "note": "Admina kontekstā — 'vadības panelis'. Biedra kontekstā — 'portāls'."
+    },
+    "datubāze": {
+      "correct": "datubāze",
+      "wrong": ["datu bāze", "database"],
+      "note": "Viens vārds — nekad divi."
+    }
+  },
+
+  "business": {
+    "uzņēmums": {
+      "correct": "uzņēmums",
+      "wrong": ["kompānija", "firma", "company"],
+      "note": "Kompānija un firma ir pieņemamas sarunvalodā, bet formālos tekstos — uzņēmums"
+    },
+    "klients": {
+      "correct": "klients",
+      "wrong": ["pasūtītājs", "customer", "users"],
+      "alt_ok": ["sadarbības partneris"]
+    },
+    "pakalpojumi": {
+      "correct": "pakalpojumi",
+      "wrong": ["servisi", "services"],
+      "alt_ok": ["risinājumi"]
+    },
+    "piedāvājums": {
+      "correct": "piedāvājums",
+      "wrong": ["offer", "proposal", "oferts"],
+      "alt_ok": ["komercpiedāvājums"]
+    },
+    "izstrāde": {
+      "correct": "izstrāde",
+      "wrong": ["development", "dev", "programmēšana"],
+      "alt_ok": ["tehniskā ieviešana"]
+    },
+    "ieviešana": {
+      "correct": "ieviešana",
+      "wrong": ["implementācija", "implementation"],
+      "alt_ok": ["izstrāde un ieviešana"]
+    },
+    "atbalsts": {
+      "correct": "atbalsts",
+      "wrong": ["support", "supportes"],
+      "alt_ok": ["tehniskais atbalsts", "klientu atbalsts"]
+    },
+    "uzturēšana": {
+      "correct": "uzturēšana",
+      "wrong": ["maintenance", "uzturēšanas darbi"],
+      "alt_ok": ["tehniskā uzturēšana"]
+    },
+    "termiņš": {
+      "correct": "termiņš",
+      "wrong": ["dedlajs", "deadline", "termin"],
+      "alt_ok": ["piegādes termiņš", "izstrādes termiņš"]
+    },
+    "rēķins": {
+      "correct": "rēķins",
+      "wrong": ["invoice", "bills"],
+      "alt_ok": ["maksājuma rēķins"]
+    }
+  },
+
+  "proposal_specific": {
+    "Darba apjoms": {
+      "correct": "Darba apjoms",
+      "wrong": ["Scope of Work", "SOW", "Apjoms"],
+      "note": "PDF piedāvājumos izmanto 'Darba apjoms'"
+    },
+    "Projekta vadība": {
+      "correct": "Projekta vadība",
+      "wrong": ["Project Management", "PM"],
+      "note": "Pilns nosaukums klienta dokumentos"
+    },
+    "Gala nodošana": {
+      "correct": "Gala nodošana",
+      "wrong": ["Delivery", "Handoff", "Nodošana"],
+      "alt_ok": ["Projekta nodošana"]
+    },
+    "Izmaksas": {
+      "correct": "Izmaksas",
+      "wrong": ["Cena", "Costs", "Maksa"],
+      "alt_ok": ["Kopējās izmaksas", "Projekta izmaksas"]
+    }
+  },
+
+  "forbidden_anglicisms": [
+    "ok", "deadline", "feedback", "update", "upgrade", "online", "offline",
+    "content", "layout", "design" , "brand", "launch", "release", "deploy",
+    "features", "bug", "fix", "cache", "backup", "plugin", "widget",
+    "dashboard", "login", "account", "profile", "settings", "support"
+  ],
+
+  "forbidden_buzzwords": [
+    "inovatīvs", "revolucionārs", "pasaulē vadošais", "unikāls",
+    "holistisks", "stratēģisks", "dinamisks", "optimāls", "efektīvs",
+    "profesionāls" , "augstas kvalitātes", "visaptverošs", "plašs klāsts",
+    "modernākais", "ekosistēma", "synerģija"
+  ]
+}

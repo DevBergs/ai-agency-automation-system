@@ -1,0 +1,45 @@
+{
+  "_comment": "Hero blueprint (H1-H7) → implementāciju (HI-XX) kartēšana. H = abstraktais tips, HI = konkrētais copy-paste hero.",
+  "H1": {
+    "name": "Centered Text",
+    "description": "Virsraksts centrā, teksts + CTA centrēts",
+    "implementations": ["HI-8", "HI-4"],
+    "best_styles": ["ST-01", "ST-07", "ST-13", "ST-20"]
+  },
+  "H2": {
+    "name": "Split",
+    "description": "Teksts kreisajā, vizuāls labajā",
+    "implementations": ["HI-10", "HI-2"],
+    "best_styles": ["ST-06", "ST-01", "ST-09", "ST-08"]
+  },
+  "H3": {
+    "name": "Fullbleed Photo",
+    "description": "Foto/video aizpilda visu hero platumu",
+    "implementations": ["HI-7", "HI-9"],
+    "best_styles": ["ST-03", "ST-05", "ST-10", "ST-16"]
+  },
+  "H4": {
+    "name": "Editorial Type",
+    "description": "Tipogrāfija kā primārais vizuāls",
+    "implementations": ["HI-1", "HI-3", "HI-5"],
+    "best_styles": ["ST-02", "ST-18", "ST-21", "ST-15"]
+  },
+  "H5": {
+    "name": "Code / Data Visual",
+    "description": "Animēts kods, terminal vai live data kā hero vizuāls",
+    "implementations": [],
+    "best_styles": ["ST-11", "ST-12"]
+  },
+  "H6": {
+    "name": "Minimal Statement",
+    "description": "Tikai virsraksts + CTA — maksimāls whitespace",
+    "implementations": ["HI-6"],
+    "best_styles": ["ST-22", "ST-01", "ST-17"]
+  },
+  "H7": {
+    "name": "Asymmetric Split Slider",
+    "description": "Asimetrisks sadalījums ar slider vai scroll reveal",
+    "implementations": [],
+    "best_styles": ["ST-02", "ST-19", "ST-21"]
+  }
+}

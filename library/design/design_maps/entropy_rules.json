@@ -1,0 +1,24 @@
+{
+  "_comment": "Kontrolē dizaina atkārtošanos pēdējos N projektos. Engine lasa .design-history.json un izvairās no šiem limitiem.",
+  "hero_repeat_limit": 3,
+  "layout_repeat_limit": 4,
+  "style_repeat_limit": 2,
+  "motion_repeat_limit": 4,
+  "hover_repeat_limit": 6,
+  "mood_repeat_limit": 3,
+  "specialist_repeat_limit": 3,
+  "performance_budget_default": "medium",
+  "performance_budgets": {
+    "low":    { "exclude_motion_cost": ["high"], "exclude_hover_device": ["desktop"] },
+    "medium": { "exclude_motion_cost": [], "exclude_hover_device": [] },
+    "high":   { "exclude_motion_cost": [], "exclude_hover_device": [] }
+  },
+  "device_context_default": "all",
+  "device_contexts": {
+    "all":     { "allowed_hover_devices": ["all", "desktop"] },
+    "mobile":  { "allowed_hover_devices": ["all"] },
+    "desktop": { "allowed_hover_devices": ["all", "desktop"] }
+  },
+  "force_variety_after": 3,
+  "notes": "force_variety_after — ja viens stils/layout parādās 3+ reizes pēdējos 10 projektos, engine to izslēdz pat ja tas ir best match"
+}

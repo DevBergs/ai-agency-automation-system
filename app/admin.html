@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — AIOS DEVELOP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background: var(--bg); }
+
+    /* ── PIN gate ──────────────────────────────────────────────── */
+    #pin-gate {
+      position: fixed; inset: 0;
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 100;
+    }
+    .pin-box {
+      width: 320px;
+      border: 1px solid var(--border);
+      padding: 40px 32px;
+    }
+    .pin-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 24px;
+    }
+    .pin-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .pin-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.2em;
+      padding: 12px 14px;
+      outline: none;
+      box-sizing: border-box;
+      margin-bottom: 12px;
+    }
+    .pin-input:focus { border-color: var(--text-2); }
+    .pin-error {
+      font-size: 12px;
+      color: #C0392B;
+      margin-bottom: 12px;
+      min-height: 16px;
+      font-family: var(--font-mono);
+    }
+    .pin-btn {
+      width: 100%;
+      background: var(--text);
+      color: white;
+      border: none;
+      border-radius: 0;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 13px;
+      cursor: pointer;
+    }
+    .pin-btn:hover { opacity: 0.85; }
+
+    /* ── Admin layout ──────────────────────────────────────────── */
+    #admin-app { min-height: 100dvh; display: flex; flex-direction: column; }
+
+    #admin-content {
+      flex: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 32px 80px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .admin-page-title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      font-family: var(--font-mono);
+      margin-bottom: 32px;
+    }
+
+    /* ── Tabs ──────────────────────────────────────────────────── */
+    .admin-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+      gap: 0;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 18px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      cursor: pointer;
+      margin-bottom: -1px;
+    }
+    .tab-btn:hover { color: var(--text-2); }
+    .tab-btn.active { color: var(--text); border-bottom-color: var(--text); }
+
+    /* ── Stats bar ─────────────────────────────────────────────── */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .stat-cell {
+      padding: 20px 18px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-val {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      font-family: var(--font-mono);
+    }
+
+    /* ── Table ─────────────────────────────────────────────────── */
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+    }
+    .admin-table th {
+      text-align: left;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      font-family: var(--font-mono);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .admin-table td {
+      padding: 12px 12px;
+      font-size: 13px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border-2);
+      vertical-align: middle;
+    }
+    .admin-table tr:last-child td { border-bottom: none; }
+    .admin-table tr:hover td { background: var(--s1); }
+
+    .td-mono {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .td-dim { color: var(--text-3); font-size: 11px; }
+
+    .type-tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      padding: 2px 5px;
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      margin-right: 3px;
+    }
+
+    .price-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .price-tier {
+      font-size: 9px;
+      font-family: var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      display: block;
+    }
+
+    .action-row { display: flex; gap: 6px; }
+    .action-btn {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text-2);
+      cursor: pointer;
+      border-radius: 0;
+    }
+    .action-btn:hover { border-color: var(--text-2); color: var(--text); }
+    .action-btn.primary { background: var(--text); color: white; border-color: var(--text); }
+    .action-btn.primary:hover { opacity: 0.85; }
+
+    /* ── Empty state ───────────────────────────────────────────── */
+    .empty-state {
+      padding: 60px 0;
+      text-align: center;
+      color: var(--text-3);
+      font-size: 13px;
+      border: 1px solid var(--border);
+    }
+    .empty-state strong { display: block; font-size: 16px; color: var(--text-2); margin-bottom: 6px; font-weight: 600; }
+
+    /* ── Loading ───────────────────────────────────────────────── */
+    .loading-row td {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-3);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── File size ─────────────────────────────────────────────── */
+    .file-size { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); }
+
+    /* ── Analytics ─────────────────────────────────────────────── */
+    .funnel-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    .funnel-card {
+      border: 1px solid var(--border);
+    }
+    .funnel-head {
+      padding: 14px 16px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .funnel-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-2);
+    }
+    .funnel-base {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-3);
+    }
+    .funnel-rows { padding: 8px 0; }
+    .funnel-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 16px;
+      position: relative;
+    }
+    .funnel-step-id {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-3);
+      width: 28px;
+      flex-shrink: 0;
+    }
+    .funnel-label {
+      font-size: 12px;
+      color: var(--text-2);
+      width: 90px;
+      flex-shrink: 0;
+    }
+    .funnel-bar-wrap {
+      flex: 1;
+      height: 6px;
+      background: var(--border-2);
+      position: relative;
+    }
+    .funnel-bar {
+      height: 100%;
+      transition: width 0.6s ease;
+    }
+    .funnel-bar.green  { background: #2D8A50; }
+    .funnel-bar.amber  { background: #B07000; }
+    .funnel-bar.red    { background: #C0392B; }
+    .funnel-bar.zero   { background: var(--border); }
+    .funnel-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-3);
+      width: 32px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .funnel-pct {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      width: 36px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .funnel-pct.green { color: #2D8A50; }
+    .funnel-pct.amber { color: #B07000; }
+    .funnel-pct.red   { color: #C0392B; }
+    .funnel-pct.zero  { color: var(--text-3); }
+
+    .funnel-cta-row {
+      border-top: 1px solid var(--border);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .funnel-cta-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+    .funnel-cta-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .analytics-overview {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 700px) {
+      .funnel-wrap { grid-template-columns: 1fr; }
+      .analytics-overview { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 700px) {
+      #admin-content { padding: 24px 16px 60px; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .stat-cell:nth-child(2) { border-right: none; }
+      .action-row { flex-wrap: wrap; }
+      .admin-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; flex-wrap: nowrap; }
+      .tab-btn { flex-shrink: 0; padding: 10px 14px; font-size: 10px; }
+      .admin-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    }
+  </style>
+</head>
+<body>
+<div id="pin-gate">
+  <div class="pin-box">
+    <div class="pin-label">AIOS DEVELOP</div>
+    <div class="pin-title">Admin panelis</div>
+    <input type="password" class="pin-input" id="pin-input" placeholder="PIN" maxlength="20" autocomplete="off">
+    <div class="pin-error" id="pin-error"></div>
+    <button class="pin-btn" onclick="checkPin()">Ienākt</button>
+  </div>
+</div>
+
+<div id="admin-app" style="display:none">
+
+  <!-- Header -->
+  <header id="app-header">
+    <div class="app-header-inner">
+      <a href="/app/" class="header-logo">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="gTri" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#C0C0C8"/>
+              <stop offset="55%" stop-color="#8E8E93"/>
+              <stop offset="100%" stop-color="#2C2C2E"/>
+            </linearGradient>
+          </defs>
+          <polygon points="12,1 23,23 1,23" fill="url(#gTri)"/>
+        </svg>
+        <span class="header-wm">AIOS DEVELOP</span>
+      </a>
+      <div class="header-center">
+        <span class="header-label">Admin</span>
+      </div>
+      <div class="header-right">
+        <button class="header-home" onclick="logout()" style="cursor:pointer;background:none;border:none;font:inherit;">Iziet</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main id="admin-content">
+    <div class="admin-page-title">Kontrolpanelis</div>
+
+    <!-- Stats -->
+    <div class="stats-bar" id="stats-bar">
+      <div class="stat-cell">
+        <div class="stat-val" id="stat-projects">—</div>
+        <div class="stat-label">Projekti</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-val" id="stat-uploads">—</div>
+        <div class="stat-label">Pielikumi</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-val" id="stat-total">—</div>
+        <div class="stat-label">Kopā €</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-val" id="stat-last">—</div>
+        <div class="stat-label">Pēdējais</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="admin-tabs">
+      <button class="tab-btn active" onclick="showTab('projects', this)">Projekti</button>
+      <button class="tab-btn" onclick="showTab('uploads', this)">Pielikumi</button>
+      <button class="tab-btn" onclick="showTab('analytics', this)">Statistika</button>
+    </div>
+
+    <!-- Projects tab -->
+    <div id="tab-projects">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Projekts</th>
+            <th>Tips</th>
+            <th>Datums</th>
+            <th>Cena</th>
+            <th>Darbības</th>
+          </tr>
+        </thead>
+        <tbody id="projects-tbody">
+          <tr class="loading-row"><td colspan="5">IELĀDĒ...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Analytics tab -->
+    <div id="tab-analytics" style="display:none">
+      <div class="analytics-overview" id="analytics-overview">
+        <div class="stat-cell"><div class="stat-val" id="an-sessions">—</div><div class="stat-label">Sesijas kopā</div></div>
+        <div class="stat-cell"><div class="stat-val" id="an-week">—</div><div class="stat-label">7 dienas</div></div>
+        <div class="stat-cell"><div class="stat-val" id="an-submits">—</div><div class="stat-label">Iesniegts</div></div>
+        <div class="stat-cell"><div class="stat-val" id="an-conv">—</div><div class="stat-label">Konversija</div></div>
+      </div>
+
+      <div class="funnel-wrap">
+        <!-- Guide funnel -->
+        <div class="funnel-card">
+          <div class="funnel-head">
+            <span class="funnel-title">Guide — sekciju atvēršana</span>
+            <span class="funnel-base" id="guide-base-label"></span>
+          </div>
+          <div class="funnel-rows" id="guide-funnel-rows"></div>
+          <div class="funnel-cta-row">
+            <span class="funnel-cta-label">CTA klikšķi</span>
+            <span class="funnel-cta-val" id="guide-cta-val">—</span>
+          </div>
+        </div>
+
+        <!-- Anketa funnel -->
+        <div class="funnel-card">
+          <div class="funnel-head">
+            <span class="funnel-title">Anketa — soļu aizpilde</span>
+            <span class="funnel-base" id="anketa-base-label"></span>
+          </div>
+          <div class="funnel-rows" id="anketa-funnel-rows"></div>
+          <div class="funnel-cta-row">
+            <span class="funnel-cta-label">Iesniegtas anketas</span>
+            <span class="funnel-cta-val" id="anketa-submit-val">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="analytics-empty" style="display:none">
+        <div class="empty-state"><strong>Nav datu</strong>Statistika parādīsies pēc pirmajiem apmeklējumiem</div>
+      </div>
+    </div>
+
+    <!-- Uploads tab -->
+    <div id="tab-uploads" style="display:none">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Fails</th>
+            <th>Izmērs</th>
+            <th>Datums</th>
+            <th>Darbības</th>
+          </tr>
+        </thead>
+        <tbody id="uploads-tbody">
+          <tr class="loading-row"><td colspan="4">IELĀDĒ...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+</div>
+
+<script>
+  // ── PIN ────────────────────────────────────────────────────────
+  const ADMIN_PIN = 'aios2026';
+  const SESSION_KEY = 'aios_admin_session';
+
+  function checkPin() {
+    const val = document.getElementById('pin-input').value.trim();
+    if (val === ADMIN_PIN) {
+      sessionStorage.setItem(SESSION_KEY, '1');
+      enterAdmin();
+    } else {
+      document.getElementById('pin-error').textContent = 'Nepareizs PIN';
+      document.getElementById('pin-input').value = '';
+      document.getElementById('pin-input').focus();
+    }
+  }
+
+  function logout() {
+    sessionStorage.removeItem(SESSION_KEY);
+    location.reload();
+  }
+
+  function enterAdmin() {
+    document.getElementById('pin-gate').style.display = 'none';
+    document.getElementById('admin-app').style.display = 'flex';
+    loadData();
+  }
+
+  // ── Init ───────────────────────────────────────────────────────
+  document.getElementById('pin-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') checkPin();
+    document.getElementById('pin-error').textContent = '';
+  });
+
+  if (sessionStorage.getItem(SESSION_KEY)) enterAdmin();
+
+  // ── Tabs ───────────────────────────────────────────────────────
+  function showTab(name, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-projects').style.display  = name === 'projects'  ? '' : 'none';
+    document.getElementById('tab-uploads').style.display   = name === 'uploads'   ? '' : 'none';
+    document.getElementById('tab-analytics').style.display = name === 'analytics' ? '' : 'none';
+    if (name === 'analytics') loadAnalytics();
+  }
+
+  // ── Load data ──────────────────────────────────────────────────
+  async function loadData() {
+    const [pr, up] = await Promise.all([
+      fetch('/api/admin/projects').then(r => r.json()).catch(() => ({ projects: [] })),
+      fetch('/api/admin/uploads').then(r => r.json()).catch(() => ({ uploads: [] })),
+    ]);
+    renderProjects(pr.projects || []);
+    renderUploads(up.uploads || []);
+    renderStats(pr.projects || [], up.uploads || []);
+  }
+
+  // ── Stats ──────────────────────────────────────────────────────
+  function renderStats(projects, uploads) {
+    document.getElementById('stat-projects').textContent = projects.length;
+    document.getElementById('stat-uploads').textContent  = uploads.length;
+
+    const totals = projects.map(p => p.total).filter(Boolean);
+    const sum = totals.reduce((a, b) => a + b, 0);
+    document.getElementById('stat-total').textContent = sum > 0 ? sum.toLocaleString('lv-LV') : '—';
+
+    const latest = projects[0];
+    if (latest) {
+      const d = new Date(latest.date);
+      document.getElementById('stat-last').textContent = `${d.getDate()}.${String(d.getMonth()+1).padStart(2,'0')}`;
+    } else {
+      document.getElementById('stat-last').textContent = '—';
+    }
+  }
+
+  // ── Projects ───────────────────────────────────────────────────
+  function renderProjects(projects) {
+    const tbody = document.getElementById('projects-tbody');
+    if (!projects.length) {
+      tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><strong>Nav projektu</strong>Iesniedz pirmo anketu</div></td></tr>`;
+      return;
+    }
+    tbody.innerHTML = projects.map(p => {
+      const d    = new Date(p.date);
+      const date = `${d.getDate()}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
+      const types = (Array.isArray(p.type) ? p.type : [p.type]).filter(Boolean)
+        .map(t => `<span class="type-tag">${t}</span>`).join('');
+      const price = p.total
+        ? `<span class="price-val">${p.total.toLocaleString('lv-LV')} €</span><span class="price-tier">${p.tier || ''}</span>`
+        : `<span class="td-dim">—</span>`;
+
+      return `<tr>
+        <td>
+          <div class="td-mono">${p.slug}</div>
+          ${p.client ? `<div class="td-dim">${esc(p.client)}</div>` : ''}
+        </td>
+        <td>${types || '<span class="td-dim">—</span>'}</td>
+        <td><span class="td-dim">${date}</span></td>
+        <td>${price}</td>
+        <td>
+          <div class="action-row">
+            <button class="action-btn primary" onclick="openFolder('${esc(p.folderPath)}')">Mape</button>
+            <button class="action-btn" onclick="openCursor('${esc(p.folderPath)}')">Cursor</button>
+            <button class="action-btn" onclick="openFile('${esc(p.pdfPath)}')">PDF</button>
+            <button class="action-btn" onclick="openFile('${esc(p.bpPath)}')">JSON</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  // ── Uploads ────────────────────────────────────────────────────
+  function renderUploads(uploads) {
+    const tbody = document.getElementById('uploads-tbody');
+    if (!uploads.length) {
+      tbody.innerHTML = `<tr><td colspan="4"><div class="empty-state"><strong>Nav pielikumu</strong>Pielikumi parādīsies šeit pēc anketas iesniegšanas</div></td></tr>`;
+      return;
+    }
+    tbody.innerHTML = uploads.map(u => {
+      const d    = new Date(u.date);
+      const date = `${d.getDate()}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+      const size = u.size > 1024*1024
+        ? `${(u.size / 1024 / 1024).toFixed(1)} MB`
+        : `${Math.round(u.size / 1024)} KB`;
+
+      return `<tr>
+        <td><span class="td-mono">${esc(u.name)}</span></td>
+        <td><span class="file-size">${size}</span></td>
+        <td><span class="td-dim">${date}</span></td>
+        <td>
+          <div class="action-row">
+            <button class="action-btn primary" onclick="openFile('${esc(u.filePath)}')">Atvērt</button>
+          </div>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  // ── API calls ──────────────────────────────────────────────────
+  function openFolder(fp) {
+    fetch('/api/open-folder', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ folderPath: fp }) });
+  }
+  function openCursor(fp) {
+    fetch('/api/open-cursor', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ folderPath: fp }) });
+  }
+  function openFile(fp) {
+    fetch('/api/open-file', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ filePath: fp }) });
+  }
+
+  // ── Analytics ──────────────────────────────────────────────────
+  async function loadAnalytics() {
+    const data = await fetch('/api/admin/analytics').then(r => r.json()).catch(() => null);
+    if (!data?.success) {
+      document.getElementById('analytics-empty').style.display = '';
+      return;
+    }
+
+    // Overview
+    const ov = data.overview;
+    document.getElementById('an-sessions').textContent = ov.totalSessions || '0';
+    document.getElementById('an-week').textContent     = ov.sessionsWeek  || '0';
+    document.getElementById('an-submits').textContent  = ov.totalSubmits  || '0';
+    const conv = ov.totalSessions > 0 ? Math.round(ov.totalSubmits / ov.totalSessions * 100) : 0;
+    document.getElementById('an-conv').textContent = conv + '%';
+
+    // Guide funnel
+    renderFunnel('guide-funnel-rows', data.guide.funnel, data.guide.base);
+    document.getElementById('guide-base-label').textContent =
+      data.guide.base ? `${data.guide.base} apmeklējumi` : '';
+    const ctaPct = data.guide.base > 0
+      ? Math.round(data.guide.cta / data.guide.base * 100) + '%'
+      : data.guide.cta || '0';
+    document.getElementById('guide-cta-val').textContent = `${data.guide.cta || 0}  (${ctaPct})`;
+
+    // Anketa funnel
+    renderFunnel('anketa-funnel-rows', data.anketa.funnel, data.anketa.base);
+    document.getElementById('anketa-base-label').textContent =
+      data.anketa.base ? `${data.anketa.base} apmeklējumi` : '';
+    const subPct = data.anketa.base > 0
+      ? Math.round(data.anketa.submit / data.anketa.base * 100) + '%'
+      : data.anketa.submit || '0';
+    document.getElementById('anketa-submit-val').textContent = `${data.anketa.submit || 0}  (${subPct})`;
+
+    // Hide empty state
+    document.getElementById('analytics-empty').style.display = 'none';
+  }
+
+  function renderFunnel(containerId, rows, base) {
+    const el = document.getElementById(containerId);
+    if (!rows?.length) { el.innerHTML = '<div style="padding:16px;text-align:center;color:var(--text-3);font-size:12px;">Nav datu</div>'; return; }
+
+    el.innerHTML = rows.map(row => {
+      const n    = row.sessions || 0;
+      const pct  = base > 0 ? Math.round(n / base * 100) : 0;
+      const cls  = pct >= 70 ? 'green' : pct >= 40 ? 'amber' : pct > 0 ? 'red' : 'zero';
+      return `
+        <div class="funnel-row">
+          <span class="funnel-step-id">${esc(row.id)}</span>
+          <span class="funnel-label">${esc(row.label)}</span>
+          <div class="funnel-bar-wrap">
+            <div class="funnel-bar ${cls}" style="width:${pct}%"></div>
+          </div>
+          <span class="funnel-count">${n}</span>
+          <span class="funnel-pct ${cls}">${pct}%</span>
+        </div>`;
+    }).join('');
+  }
+
+  // ── Utils ──────────────────────────────────────────────────────
+  function esc(s) {
+    return String(s).replace(/'/g, "\\'").replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+</script>
+<script src="config.js"></script>
+</body>
+</html>

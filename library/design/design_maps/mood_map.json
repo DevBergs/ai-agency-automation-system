@@ -1,0 +1,83 @@
+{
+  "_comment": "Design mood — slānis starp style un pattern. Palīdz variēt viena stila ietvaros un šķērs-stilos.",
+  "moods": {
+    "calm": {
+      "description": "Mierīgs, uzticams, skaidrs — minimāla motion, plašs whitespace",
+      "motion_cost_max": "low",
+      "density_preference": ["minimal", "balanced"],
+      "section_rhythm": "slow",
+      "best_styles": ["ST-01", "ST-22", "ST-04", "ST-07"],
+      "avoid_hover": ["HV-T1", "HV-M1", "HV-CU1"],
+      "preferred_motion": ["MO-01", "MO-03", "MO-18"]
+    },
+    "editorial": {
+      "description": "Redakcijas tonis — tipogrāfija dominē, foto kā saturs",
+      "motion_cost_max": "medium",
+      "density_preference": ["editorial"],
+      "section_rhythm": "varied",
+      "best_styles": ["ST-02", "ST-05", "ST-15", "ST-21"],
+      "avoid_hover": ["HV-M1"],
+      "preferred_motion": ["MO-12", "MO-10", "MO-11"]
+    },
+    "bold": {
+      "description": "Drosmīgs, konfrontējoš — lielas formas, kontrasts, statement",
+      "motion_cost_max": "high",
+      "density_preference": ["balanced", "editorial"],
+      "section_rhythm": "punchy",
+      "best_styles": ["ST-18", "ST-19", "ST-08", "ST-10"],
+      "avoid_hover": [],
+      "preferred_motion": ["MO-11", "MO-12", "MO-15"]
+    },
+    "technical": {
+      "description": "Datu orientēts, precīzs — grid, monospace, metriku fokuss",
+      "motion_cost_max": "medium",
+      "density_preference": ["balanced", "rich"],
+      "section_rhythm": "systematic",
+      "best_styles": ["ST-11", "ST-12", "ST-21"],
+      "avoid_hover": ["HV-G3", "HV-M1"],
+      "preferred_motion": ["MO-04", "MO-01", "MO-03"]
+    },
+    "playful": {
+      "description": "Dzīvespriecīgs, radošs — krāsas, blob, kustība",
+      "motion_cost_max": "high",
+      "density_preference": ["balanced", "rich"],
+      "section_rhythm": "energetic",
+      "best_styles": ["ST-06", "ST-14", "ST-19", "ST-07"],
+      "avoid_hover": [],
+      "preferred_motion": ["MO-07", "MO-09", "MO-14"]
+    },
+    "luxury": {
+      "description": "Augstklases — lēna kustība, tukšums, elegance",
+      "motion_cost_max": "medium",
+      "density_preference": ["minimal", "editorial"],
+      "section_rhythm": "slow",
+      "best_styles": ["ST-03", "ST-16", "ST-22"],
+      "avoid_hover": ["HV-C3", "HV-S2"],
+      "preferred_motion": ["MO-13", "MO-11", "MO-10"]
+    }
+  },
+  "style_to_mood": {
+    "ST-01": "calm",
+    "ST-02": "editorial",
+    "ST-03": "luxury",
+    "ST-04": "calm",
+    "ST-05": "editorial",
+    "ST-06": "playful",
+    "ST-07": "calm",
+    "ST-08": "bold",
+    "ST-09": "bold",
+    "ST-10": "bold",
+    "ST-11": "technical",
+    "ST-12": "technical",
+    "ST-13": "calm",
+    "ST-14": "playful",
+    "ST-15": "editorial",
+    "ST-16": "luxury",
+    "ST-17": "technical",
+    "ST-18": "bold",
+    "ST-19": "bold",
+    "ST-20": "calm",
+    "ST-21": "technical",
+    "ST-22": "editorial"
+  }
+}

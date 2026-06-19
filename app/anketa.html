@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projekta anketa — AIOS.LV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ─── HEADER ───────────────────────────────────────────────── -->
+  <header id="app-header">
+    <div class="app-header-inner">
+
+      <!-- Logo LEFT — tāpat kā galvenajā lapā -->
+      <a href="/" class="header-logo" data-href-home>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="hTri" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#C0C0C8"/>
+              <stop offset="55%" stop-color="#8E8E93"/>
+              <stop offset="100%" stop-color="#2C2C2E"/>
+            </linearGradient>
+          </defs>
+          <polygon points="12,1 23,23 1,23" fill="url(#hTri)"/>
+        </svg>
+        <span class="header-wm">AIOS DEVELOP</span>
+      </a>
+
+      <!-- Centrs: lapas nosaukums + solis -->
+      <div class="header-center">
+        <span class="header-label" data-i18n="app_title">Projekta anketa</span>
+        <span id="step-label" class="header-step"></span>
+      </div>
+
+      <!-- Labā: valodu izvēle + Galvenā -->
+      <div class="header-right">
+        <div class="lang-wrap">
+          <button class="lang-btn active" data-lang="lv" onclick="setLangApp('lv')">LV</button>
+          <button class="lang-btn" data-lang="en" onclick="setLangApp('en')">EN</button>
+        </div>
+        <a href="/" class="header-home" data-href-home data-i18n="nav_home">Galvenā</a>
+      </div>
+
+    </div>
+
+    <!-- Progress bar -->
+    <div id="progress-track">
+      <div id="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- ─── MAIN CONTENT ──────────────────────────────────────────── -->
+  <div id="viewport">
+    <nav id="sidebar-nav" aria-label="Sadaļu navigācija"></nav>
+    <div id="section-wrap"></div>
+  </div>
+
+  <!-- ─── BOTTOM NAV ────────────────────────────────────────────── -->
+  <div id="nav-bar">
+    <div class="nav-bar-inner">
+      <button id="btn-back" class="btn-ghost" onclick="goBack()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span data-i18n="btn_back">Atpakaļ</span>
+      </button>
+      <div id="step-counter"></div>
+      <button id="btn-next" class="btn-primary" onclick="goNext()">
+        <span data-i18n="btn_next">Turpināt</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────────── -->
+  <footer id="app-footer">
+    <div class="app-footer-inner">
+      <span class="footer-copy">© 2026 AIOS DEVELOP · <span data-i18n="footer_rights">Visas tiesības aizsargātas</span></span>
+      <div class="footer-links">
+        <a href="/#faq" data-href-faq data-i18n="footer_faq">FAQ</a>
+        <a href="#" onclick="openModal('terms');return false;" data-i18n="footer_terms">Lietošanas noteikumi</a>
+        <a href="#" onclick="openModal('privacy');return false;" data-i18n="footer_privacy">Privātuma politika</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── SUCCESS OVERLAY ───────────────────────────────────────── -->
+  <div id="success-overlay" class="hidden">
+    <div class="success-card">
+      <div class="success-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="16" fill="#34C759"/>
+          <path d="M9 16.5L13.5 21L23 11" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 class="success-title" data-i18n="success_title">Anketa nosūtīta!</h2>
+      <p class="success-subtitle" id="success-subtitle" data-i18n="success_sub">Paldies! Sazināsimies tuvākajā laikā.</p>
+      <div class="success-path hidden" id="success-path"></div>
+      <div id="success-price" class="hidden"></div>
+      <div id="success-file-actions" class="hidden">
+        <button id="btn-open-pdf" class="btn-secondary" onclick="openPdf()" disabled>
+          <span id="pdf-btn-text">⏳ Ģenerē PDF...</span>
+        </button>
+        <button class="btn-ghost-sm" onclick="openFolder()">📁 Atvērt mapi</button>
+      </div>
+      <div class="success-actions">
+        <a href="/" class="btn-secondary" data-href-home style="text-decoration:none;justify-content:center;" data-i18n="success_back">← Atpakaļ uz galveno</a>
+        <button class="btn-ghost-sm" onclick="startNew()" data-i18n="success_again">Iesniegt vēl vienu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODALS ────────────────────────────────────────────────── -->
+  <div class="modal-overlay" id="modal-terms" onclick="if(event.target===this)closeModal('terms')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('terms')">✕</button>
+      <h2>Lietošanas noteikumi</h2>
+      <div class="modal-body">
+        <h3>1. Vispārīgi noteikumi</h3>
+        <p>Izmantojot šo vietni un aizpildot projekta anketu, jūs piekrītat šiem noteikumiem.</p>
+        <h3>2. Pakalpojumu apraksts</h3>
+        <p>Anketas aizpildīšana nav juridiski saistošs pakalpojumu pasūtījums — tā kalpo kā sākotnējais kontakts un projekta izpēte.</p>
+        <h3>3. Intelektuālais īpašums</h3>
+        <p>Vietnes dizains, teksti un grafika ir autortiesību aizsargāti. To izmantošana bez atļaujas ir aizliegta.</p>
+        <h3>4. Atbildības ierobežojums</h3>
+        <p>Pakalpojumu sniedzējs nav atbildīgs par netiešiem zaudējumiem, kas saistīti ar pakalpojumu izmantošanu.</p>
+        <h3>5. Piemērojamie tiesību akti</h3>
+        <p>Noteikumiem piemērojami Latvijas Republikas tiesību akti. Strīdi risināmi Latvijas tiesās.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-privacy" onclick="if(event.target===this)closeModal('privacy')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('privacy')">✕</button>
+      <h2>Privātuma politika</h2>
+      <div class="modal-body">
+        <h3>1. Datu pārzinis</h3>
+        <p>[Vārds Uzvārds / Uzņēmums], e-pasts: info@example.com</p>
+        <h3>2. Kādi dati tiek vākti</h3>
+        <p>Aizpildot projekta anketu, mēs vācam: vārdu, e-pasta adresi, tālruņa numuru un projekta aprakstu.</p>
+        <h3>3. Apstrādes nolūks</h3>
+        <p>Dati tiek izmantoti projekta piedāvājuma sagatavošanai. Dati netiek nodoti trešajām pusēm.</p>
+        <h3>4. Datu glabāšana</h3>
+        <p>Dati tiek glabāti ne ilgāk kā 3 gadus pēc pēdējā kontakta.</p>
+        <h3>5. Jūsu tiesības</h3>
+        <p>Jums ir tiesības piekļūt saviem datiem, tos labot vai dzēst. Sazinieties: info@example.com</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Anti-spam honeypot -->
+  <input id="_hp" name="website" type="text" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;pointer-events:none;">
+
+  <!-- Config + Analytics -->
+  <script src="config.js"></script>
+  <script src="track.js"></script>
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // ── ANALYTICS — izmanto landing.html sīkdatņu piekrišanu ──────
+    (function() {
+      const GA_ID      = 'G-XXXXXXXXXX'; // TODO: nomainīt uz savu GA4 Measurement ID
+      const CLARITY_ID = 'xxxxxxxxxx';   // TODO: nomainīt uz savu Clarity Project ID
+      if (localStorage.getItem('cookieConsent') !== 'accepted') return;
+      // GA4
+      var s = document.createElement('script');
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      s.async = true; document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){ window.dataLayer.push(arguments); };
+      window.gtag('js', new Date()); window.gtag('config', GA_ID, { anonymize_ip: true });
+      // Clarity
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r); t.async=1; t.src='https://www.clarity.ms/tag/'+i;
+        y=l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t,y);
+      })(window,document,'clarity','script',CLARITY_ID);
+    })();
+
+    function openModal(id) {
+      document.getElementById('modal-' + id).classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      document.getElementById('modal-' + id).classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        const guideOverlay = document.getElementById('guide-overlay');
+        if (guideOverlay && guideOverlay.classList.contains('open')) {
+          closeGuideOverlay(); return;
+        }
+        document.querySelectorAll('.modal-overlay.open').forEach(m => {
+          m.classList.remove('open'); document.body.style.overflow = '';
+        });
+      }
+    });
+
+    // ── LV / EN — anketas UI tulkojums ────────────────────────────
+    const APP_T = {
+      lv: {
+        app_title:'Projekta anketa', nav_home:'Galvenā',
+        btn_back:'Atpakaļ', btn_next:'Turpināt',
+        success_title:'Anketa nosūtīta!',
+        success_sub:'Paldies! Sazināsimies tuvākajā laikā.',
+        success_back:'← Atpakaļ uz galveno', success_again:'Iesniegt vēl vienu',
+        footer_rights:'Visas tiesības aizsargātas',
+        footer_faq:'FAQ', footer_terms:'Lietošanas noteikumi', footer_privacy:'Privātuma politika'
+      },
+      en: {
+        app_title:'Project questionnaire', nav_home:'Home',
+        btn_back:'Back', btn_next:'Continue',
+        success_title:'Questionnaire sent!',
+        success_sub:'Thank you! We will be in touch shortly.',
+        success_back:'← Back to homepage', success_again:'Submit another',
+        footer_rights:'All rights reserved',
+        footer_faq:'FAQ', footer_terms:'Terms of use', footer_privacy:'Privacy policy'
+      }
+    };
+    function setLangApp(lang) {
+      localStorage.setItem('lang', lang);
+      const t = APP_T[lang] || APP_T.lv;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+      document.documentElement.lang = lang;
+      // Re-render dynamic content with new language
+      if (typeof renderSidebar === 'function') renderSidebar();
+      if (typeof renderSection === 'function') renderSection('refresh');
+      if (typeof renderNavButtons === 'function') renderNavButtons();
+    }
+    (function() {
+      const lang = localStorage.getItem('lang') || 'lv';
+      setLangApp(lang);
+    })();
+  </script>
+
+  <!-- ─── GUIDE OVERLAY ──────────────────────────────────────── -->
+  <div id="guide-overlay" onclick="if(event.target===this)closeGuideOverlay()">
+    <div id="guide-frame-wrap">
+      <button id="guide-overlay-close" onclick="closeGuideOverlay()" title="Close / Aizvērt">✕</button>
+      <iframe id="guide-frame" src="" title="Guide / Ceļvedis"></iframe>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gTri" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C0C0C8"/>
+      <stop offset="55%" stop-color="#8E8E93"/>
+      <stop offset="100%" stop-color="#2C2C2E"/>
+    </linearGradient>
+  </defs>
+  <polygon points="12,1 23,23 1,23" fill="url(#gTri)"/>
+</svg>

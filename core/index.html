@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aivis Karlsbergs | Sporta &amp; Pasākumu Fotogrāfs Latvijā</title>
+  <meta name="description" content="Aivis Karlsbergs — profesionāls sporta un pasākumu fotogrāfs no Latvijas. MTB, BMX, hokejs, portreti. Sazinies par sadarbību.">
+  <link rel="canonical" href="https://karlsbergs.lv/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aivis Karlsbergs | Sporta &amp; Pasākumu Fotogrāfs">
+  <meta property="og:description" content="Sporta dinamika. Pasākumu emocijas. Foto no Latvijas.">
+  <meta property="og:image" content="https://karlsbergs.lv/images/Portfolio/Sports/dh/jpg/Fotografs-Aivis-Karlsbergs-Sports-24.JPG">
+  <meta property="og:url" content="https://karlsbergs.lv/">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aivis Karlsbergs","jobTitle":"Fotogrāfs","url":"https://karlsbergs.lv","email":"cau@karlsbergs.lv","telephone":"+37126533400","address":{"@type":"PostalAddress","addressCountry":"LV"}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&display=swap">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="config.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <style>
+    .pricing__tabs{display:flex;gap:0;margin-bottom:28px;border-bottom:2px solid #ccc}
+    .pricing__tab{padding:12px 28px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#555;background:#e8e4de;border:1px solid #ccc;border-bottom:3px solid transparent;margin-bottom:-2px;cursor:pointer;transition:all .2s}
+    .pricing__tab:hover{background:#ddd;color:#222}
+    .pricing__tab.active{background:#fff;color:#1C1C1E;border-bottom-color:#3D5C3A;font-weight:800}
+    input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:#bbb;border-radius:4px;outline:none;cursor:pointer}
+    input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#3D5C3A;border:2px solid #fff;box-shadow:0 0 0 1px #3D5C3A;cursor:pointer}
+    input[type="range"]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#3D5C3A;border:2px solid #fff;cursor:pointer}
+    input[type="range"]::-moz-range-track{height:4px;background:#bbb;border-radius:4px}
+    @media(max-width:600px){
+      .pricing__tabs{flex-direction:column;border-bottom:none;gap:6px;margin-bottom:20px}
+      .pricing__tab{width:100%;text-align:left;padding:14px 16px;border:1px solid #ccc;border-bottom:1px solid #ccc !important;margin-bottom:0}
+      .pricing__tab.active{border-left:3px solid #3D5C3A;background:#f5f5f3}
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor__dot" id="cursorDot"></div>
+<div class="cursor__ring" id="cursorRing"></div>
+
+<!-- ═══ NAV ════════════════════════════════════════════════════════════════ -->
+<nav class="nav" id="nav" role="navigation" aria-label="Galvenā navigācija">
+  <a href="#hero" class="nav__logo" aria-label="Sākums">AK</a>
+  <ul class="nav__links" role="list">
+    <li><a href="#portfolio">Darbi</a></li>
+    <li><a href="#pricing">Cenas</a></li>
+    <li><a href="#booking">Rezervēt</a></li>
+    <li><a href="#about">Par mani</a></li>
+    <li><a href="#contact">Kontakti</a></li>
+    <li>
+      <a href="https://www.instagram.com/aivis.karlsbergs/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+    </li>
+  </ul>
+  <button class="nav__burger" id="navBurger" aria-label="Izvēlne" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav__mobile" id="navMobile" aria-hidden="true">
+  <ul role="list">
+    <li><a href="#portfolio">Darbi</a></li>
+    <li><a href="#pricing">Cenas</a></li>
+    <li><a href="#booking">Rezervēt</a></li>
+    <li><a href="#about">Par mani</a></li>
+    <li><a href="#contact">Kontakti</a></li>
+    <li><a href="https://www.instagram.com/aivis.karlsbergs/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+  </ul>
+</div>
+
+<!-- ═══ HERO ═══════════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero__grain" aria-hidden="true"></div>
+  <div class="hero__gradient" aria-hidden="true"></div>
+  <img class="hero__bg" src="../images/Portfolio/Sports/dh/jpg/Fotografs-Aivis-Karlsbergs-Sports-24.JPG"
+       alt="Downhill MTB sacensību brīdis — Aivis Karlsbergs sporta fotogrāfija"
+       loading="eager" fetchpriority="high" width="1920" height="1080">
+  <div class="hero__content">
+    <p class="hero__pretag">Aivis Karlsbergs · Fotogrāfs · Latvija</p>
+    <h1 class="hero__h1">Sporta &amp; pasākumu<br>fotogrāfija</h1>
+    <p class="hero__tagline">Sporta dinamika. Pasākumu emocijas.</p>
+    <div class="hero__cta">
+      <a href="#portfolio" class="hero__link">Skatīt darbus <span class="hero__link-arrow">↓</span></a>
+      <a href="#booking" class="hero__link-sec">Rezervēt sesiju →</a>
+    </div>
+  </div>
+  <div class="hero__scroll" aria-hidden="true">
+    <div class="scroll-line"><div class="scroll-dot"></div></div>
+  </div>
+</section>
+
+<!-- ═══ S2 PORTFOLIO ════════════════════════════════════════════════════════ -->
+<section class="portfolio" id="portfolio">
+
+  <div class="pf-bento container">
+    <!-- Rinda 1–2: hero (2×2) + tall (1×2) + 2 regulāri -->
+    <div class="pf-b pf-b--hero"><img src="images/Portfolio/Sports/dh/jpg/Fotografs-Aivis-Karlsbergs-Sports-24.JPG" alt="Downhill MTB" loading="eager"></div>
+    <div class="pf-b pf-b--tall"><img src="images/Portfolio/Sports/dh/jpg/Fotografs-Aivis-Karlsbergs-Sports-9.JPG" alt="DH Race" loading="lazy"></div>
+    <div class="pf-b"><img src="images/Portfolio/Sports/dh/jpg/Fotografs-Aivis-Karlsbergs-Sports-1.JPG" alt="Downhill MTB" loading="lazy"></div>
+    <div class="pf-b"><img src="images/Portfolio/Sports/dh/jpg/Fotografs-Aivis-Karlsbergs-Sports-5.JPG" alt="DH Forest" loading="lazy"></div>
+    <!-- Rinda 3: wide + 2 regulāri -->
+    <div class="pf-b pf-b--wide"><img src="images/Portfolio/Sports/dh/jpg/Fotografs-Aivis-Karlsbergs-Sports-3.JPG" alt="DH Sacensības" loading="lazy"></div>
+    <div class="pf-b"><img src="images/Portfolio/Sports/bernu-hokejs/Aivis-Karlsbergs-Hokejs-1.jpg" alt="Hokejs" loading="lazy"></div>
+    <div class="pf-b"><img src="images/Portfolio/Sports/pieauguso-hokejs/jpg/Fotografs-Aivis-Karlsbergs-Sports-1.JPG" alt="Pro hokejs" loading="lazy"></div>
+    <!-- Rinda 4–5: tall (1×2) + 3 regulāri + wide -->
+    <div class="pf-b pf-b--tall"><img src="images/Portfolio/Sports/dh/jpg/Fotografs-Aivis-Karlsbergs-Sports-19.JPG" alt="DH Action" loading="lazy"></div>
+    <div class="pf-b"><img src="images/Portfolio/Sports/dh/jpg/Fotografs-Aivis-Karlsbergs-Sports-11.JPG" alt="DH Speed" loading="lazy"></div>
+    <div class="pf-b"><img src="images/Portfolio/Sports/bmx/jpg/Fotografs-Aivis-Karlsbergs-Sports-1.JPG" alt="BMX" loading="lazy"></div>
+    <div class="pf-b"><img src="images/Portfolio/Sports/dh/jpg/Fotografs-Aivis-Karlsbergs-Sports-16.JPG" alt="DH Sacensības" loading="lazy"></div>
+    <div class="pf-b pf-b--wide"><img src="images/Portfolio/Sports/dh/jpg/Fotografs-Aivis-Karlsbergs-Sports-7.JPG" alt="DH Brauciens" loading="lazy"></div>
+  </div>
+
+  <!-- Apakšā: pāreja uz pilno galeriju -->
+  <div class="pf-gallery-foot container">
+    <p class="pf-gallery-foot__count">80+ darbi</p>
+    <a href="portfolio.html" class="pf-gallery-foot__link">Skatīt visu galeriju →</a>
+  </div>
+
+</section>
+
+<!-- ═══ S3 CENAS ════════════════════════════════════════════════════════════ -->
+<section class="pricing section section--alt" id="pricing">
+  <div class="section__num" aria-hidden="true">03</div>
+  <div class="container">
+    <div class="section__head">
+      <p class="section__label">Cenas</p>
+      <h2 class="section__title">Cenas pa stundām</h2>
+      <p class="section__sub">Ilgāka sesija = zemāka stundas cena. Rīta un vakara laiki ar atlaidi. <strong>Cenas norādītas bez PVN.</strong></p>
+    </div>
+
+    <div class="pricing__tabs" role="tablist">
+      <button class="pricing__tab active" role="tab" aria-selected="true" data-tab="photo">Foto / Video</button>
+      <button class="pricing__tab" role="tab" aria-selected="false" data-tab="drone">Aerofoto / Aerovideo</button>
+    </div>
+
+    <div class="pricing__panel" id="panel-photo">
+    <div class="pricing__grid">
+
+      <!-- 1h — bāzes likme -->
+      <div class="pkg-card" data-id="pkg-1h">
+        <div class="pkg-card__top">
+          <div class="pkg-card__hours">1<span>h</span></div>
+          <div class="pkg-card__price-wrap">
+            <span class="pkg-card__price">€90</span>
+            <span class="pkg-card__per">/ sesija</span>
+          </div>
+        </div>
+        <div class="pkg-card__rate">€90 / stundā</div>
+        <ul class="pkg-card__benefits">
+          <li>30–50 apstrādātas fotogrāfijas</li>
+          <li>RAW faili pēc pieprasījuma</li>
+          <li>Tiešsaistes galerija</li>
+          <li>Piegāde 5 darba dienās</li>
+        </ul>
+        <button class="pkg-card__btn" data-id="pkg-1h">Izvēlēties →</button>
+      </div>
+
+      <!-- 2h — populārākā -->
+      <div class="pkg-card pkg-card--popular" data-id="pkg-2h">
+        <div class="pkg-card__badge">Populārākā</div>
+        <div class="pkg-card__save">Ietaupi €20 vs 2×stundas</div>
+        <div class="pkg-card__top">
+          <div class="pkg-card__hours">2<span>h</span></div>
+          <div class="pkg-card__price-wrap">
+            <span class="pkg-card__price">€160</span>
+            <span class="pkg-card__per">/ sesija</span>
+          </div>
+        </div>
+        <div class="pkg-card__rate">€80 / stundā</div>
+        <ul class="pkg-card__benefits">
+          <li>80–120 apstrādātas fotogrāfijas</li>
+          <li>RAW faili iekļauti</li>
+          <li>Tiešsaistes galerija</li>
+          <li>Piegāde 7 darba dienās</li>
+          <li>1 papildu rediģēta fotogrāfija</li>
+        </ul>
+        <button class="pkg-card__btn" data-id="pkg-2h">Izvēlēties →</button>
+      </div>
+
+      <!-- 4h -->
+      <div class="pkg-card" data-id="pkg-4h">
+        <div class="pkg-card__save">Ietaupi €80 vs stundas likme</div>
+        <div class="pkg-card__top">
+          <div class="pkg-card__hours">4<span>h</span></div>
+          <div class="pkg-card__price-wrap">
+            <span class="pkg-card__price">€280</span>
+            <span class="pkg-card__per">/ sesija</span>
+          </div>
+        </div>
+        <div class="pkg-card__rate">€70 / stundā</div>
+        <ul class="pkg-card__benefits">
+          <li>200–300 apstrādātas fotogrāfijas</li>
+          <li>RAW faili iekļauti</li>
+          <li>Galerija + privāts albums</li>
+          <li>Piegāde 10 darba dienās</li>
+          <li>3 papildu rediģētas fotogrāfijas</li>
+        </ul>
+        <button class="pkg-card__btn" data-id="pkg-4h">Izvēlēties →</button>
+      </div>
+
+      <!-- 8h -->
+      <div class="pkg-card" data-id="pkg-8h">
+        <div class="pkg-card__save">Ietaupi €240 vs stundas likme</div>
+        <div class="pkg-card__top">
+          <div class="pkg-card__hours">8<span>h</span></div>
+          <div class="pkg-card__price-wrap">
+            <span class="pkg-card__price">€480</span>
+            <span class="pkg-card__per">/ sesija</span>
+          </div>
+        </div>
+        <div class="pkg-card__rate">€60 / stundā — Pilna diena</div>
+        <ul class="pkg-card__benefits">
+          <li>400+ apstrādātas fotogrāfijas</li>
+          <li>RAW faili iekļauti</li>
+          <li>Galerija + privāts albums</li>
+          <li>Piegāde 14 darba dienās</li>
+          <li>5 papildu rediģētas fotogrāfijas</li>
+          <li>Bezmaksas konsultācija pirms sesijas</li>
+        </ul>
+        <button class="pkg-card__btn" data-id="pkg-8h">Izvēlēties →</button>
+      </div>
+
+    </div>
+
+    <p class="pricing__note">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      09:00 un 19:00 laika slots → papildu 10% atlaide · Rezervācija &gt;30 dienas iepriekš → papildu 5%
+    </p>
+    </div><!-- /panel-photo -->
+
+    <!-- ── AEROFOTO / AEROVIDEO PANELIS ─────────────────────────────────── -->
+    <div class="pricing__panel" id="panel-drone" hidden>
+      <div class="drone-calc">
+
+        <!-- Kreisā: slaideri + izvēles -->
+        <div>
+          <div class="drone-block">
+            <p class="drone-block__label">Attālums no Ozolniekiem</p>
+            <div class="drone-slider-wrap">
+              <div class="drone-slider-info">
+                <div class="drone-val"><span id="drDistVal">30</span> km</div>
+              </div>
+              <input type="range" id="drDist" min="0" max="200" value="30" step="5">
+            </div>
+          </div>
+
+          <div class="drone-block">
+            <p class="drone-block__label">Lidojuma laiks</p>
+            <div class="drone-slider-wrap">
+              <div class="drone-slider-info">
+                <div class="drone-val"><span id="drTimeVal">2</span> h</div>
+              </div>
+              <input type="range" id="drTime" min="0.5" max="8" value="2" step="0.5">
+            </div>
+          </div>
+
+
+          <p class="drone-note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>Orientējoša cena. Precīzu piedāvājumu sagatavošu pēc pieprasījuma.</span>
+          </p>
+        </div>
+
+        <!-- Labā: rezultāts -->
+        <div class="drone-result">
+          <p class="drone-result__ttl">Aprēķins</p>
+          <div class="drone-row"><span>Attālums</span><span id="drDistLine">30 km</span><span id="drDistAmt">€10.50</span></div>
+          <div class="drone-row"><span>Lidojuma laiks</span><span id="drTimeLine">2 h</span><span id="drTimeAmt">€60.00</span></div>
+          <div class="drone-row drone-row--total"><span>Kopā</span><strong id="drTotal">€181</strong></div>
+          <a href="#contact" class="btn btn--primary drone-cta">Pieprasīt piedāvājumu →</a>
+          <p class="drone-cta-note">Orientējošā cena · Precīzu piedāvājumu sagatavošu pēc pieprasījuma</p>
+        </div>
+
+      </div>
+    </div><!-- /panel-drone -->
+
+  </div>
+</section>
+
+<!-- ═══ S4 REZERVĒT ═════════════════════════════════════════════════════════ -->
+<section class="booking section" id="booking">
+  <div class="section__num" aria-hidden="true">04</div>
+  <div class="container">
+    <div class="section__head">
+      <p class="section__label">Rezervācija</p>
+      <h2 class="section__title">Rezervēt sesiju</h2>
+      <p class="section__sub">Rēķins PDF formātā tiks ģenerēts automātiski.</p>
+    </div>
+
+    <div class="booking__layout">
+
+      <!-- Kreisā -->
+      <div class="booking__left">
+
+        <div class="bk-block">
+          <p class="bk-label">Pakotne</p>
+          <div class="bk-pkg-grid" id="bkPkgGrid">
+            <div class="bk-pkg" data-id="pkg-1h"><div class="bk-pkg__h">1h</div><div class="bk-pkg__p">€90</div></div>
+            <div class="bk-pkg" data-id="pkg-2h"><div class="bk-pkg__h">2h</div><div class="bk-pkg__p">€160</div></div>
+            <div class="bk-pkg" data-id="pkg-4h"><div class="bk-pkg__h">4h</div><div class="bk-pkg__p">€280</div></div>
+            <div class="bk-pkg" data-id="pkg-8h"><div class="bk-pkg__h">8h</div><div class="bk-pkg__p">€480</div></div>
+          </div>
+        </div>
+
+        <div class="bk-block">
+          <p class="bk-label">Datums</p>
+          <div class="bk-cal" id="bkCal">
+            <div class="bk-cal__hdr">
+              <button class="bk-cal__nav" id="calPrev" aria-label="Iepriekšējais mēnesis">←</button>
+              <span class="bk-cal__month" id="calMonth"></span>
+              <button class="bk-cal__nav" id="calNext" aria-label="Nākamais mēnesis">→</button>
+            </div>
+            <div class="bk-cal__wdays"><span>P</span><span>O</span><span>T</span><span>C</span><span>P</span><span>S</span><span>S</span></div>
+            <div class="bk-cal__grid" id="calGrid"></div>
+          </div>
+        </div>
+
+        <div class="bk-block" id="timeSlotsBlock" style="display:none">
+          <p class="bk-label">Laiks <span class="bk-discount-hint" id="discountHint"></span></p>
+          <div class="bk-slots" id="bkSlots"></div>
+          <div class="bk-custom-time">
+            <label for="customTime">Vai norādi savu vēlamo laiku:</label>
+            <input type="text" id="customTime" placeholder="piem. 08:30 vai 14:00" autocomplete="off">
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Labā -->
+      <div class="booking__right">
+
+        <form class="bk-form" id="bkForm" novalidate>
+
+          <!-- Personas tips -->
+          <div class="bk-person-toggle">
+            <button type="button" class="bk-person-btn active" data-type="private">Privātpersona</button>
+            <button type="button" class="bk-person-btn" data-type="legal">Juridiska persona</button>
+          </div>
+
+          <div class="form-grp">
+            <label for="bkName" id="bkNameLabel">Vārds, Uzvārds *</label>
+            <input type="text" id="bkName" name="name" placeholder="Jānis Bērziņš" required autocomplete="name">
+          </div>
+          <div class="form-grp">
+            <label for="bkEmail">E-pasts *</label>
+            <input type="email" id="bkEmail" name="email" placeholder="janis@example.com" required autocomplete="email">
+          </div>
+          <div class="form-grp">
+            <label for="bkPhone">Telefons</label>
+            <input type="tel" id="bkPhone" name="phone" placeholder="+371 2X XXX XXX" autocomplete="tel">
+          </div>
+
+          <!-- Juridiskās personas lauki -->
+          <div id="bkLegalFields" style="display:none">
+            <div class="form-grp">
+              <label for="bkCompany">Uzņēmuma nosaukums *</label>
+              <input type="text" id="bkCompany" name="company" placeholder="SIA Piemērs">
+            </div>
+            <div class="form-grp">
+              <label for="bkRegNr">Reģistrācijas Nr.</label>
+              <input type="text" id="bkRegNr" name="reg_nr" placeholder="40001234567">
+            </div>
+            <div class="form-grp">
+              <label for="bkVatNr">PVN reģ. Nr.</label>
+              <input type="text" id="bkVatNr" name="vat_nr" placeholder="LV40001234567">
+            </div>
+            <div class="form-grp">
+              <label for="bkCompanyAddr">Juridiskā adrese</label>
+              <input type="text" id="bkCompanyAddr" name="company_addr" placeholder="Brīvības iela 1, Rīga, LV-1001">
+            </div>
+          </div>
+          <div class="form-grp">
+            <label for="bkType">Pasākuma veids *</label>
+            <select id="bkType" name="type" required>
+              <option value="">Izvēlēties...</option>
+              <option>Downhill / MTB</option>
+              <option>BMX</option>
+              <option>Hokejs</option>
+              <option>Korporatīvs pasākums</option>
+              <option>Privāts pasākums</option>
+              <option>Portrets</option>
+              <option>Cits</option>
+            </select>
+          </div>
+          <div class="form-grp">
+            <label for="bkLocation">Norises vieta</label>
+            <input type="text" id="bkLocation" name="location" placeholder="Pils iela 1, Rīga">
+          </div>
+          <div class="form-grp">
+            <label for="bkNotes">Piezīmes</label>
+            <textarea id="bkNotes" name="notes" placeholder="Papildus informācija..." rows="3"></textarea>
+          </div>
+        </form>
+
+        <div class="bk-summary" id="bkSummary">
+          <p class="bk-summary__ttl">Kopsavilkums</p>
+          <div class="bk-row"><span>Pakotne</span><span id="sumPkg">—</span></div>
+          <div class="bk-row"><span>Datums</span><span id="sumDate">—</span></div>
+          <div class="bk-row"><span>Laiks</span><span id="sumTime">—</span></div>
+          <div class="bk-row" id="sumSavingsRow" style="display:none">
+            <span>Ietaupi vs stundas likmi</span><span id="sumSavings" class="bk-green">—</span>
+          </div>
+          <div class="bk-row" id="sumDiscountRow" style="display:none">
+            <span>Laika atlaide</span><span id="sumDiscount" class="bk-green">—</span>
+          </div>
+          <div class="bk-row bk-row--total">
+            <span>Kopā</span><strong id="sumTotal">€0</strong>
+          </div>
+          <button class="btn btn--primary bk-submit" id="bkSubmit">Nosūtīt &amp; iegūt rēķinu PDF</button>
+          <p class="bk-submit-note">Rēķins lejuplādējas automātiski · Atbildu 24h laikā</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ S5 PAR MANI ══════════════════════════════════════════════════════════ -->
+<section class="about section" id="about">
+  <div class="section__num" aria-hidden="true">05</div>
+  <div class="container">
+    <div class="about__grid">
+
+      <div class="about__left">
+        <div class="about__photo-wrap">
+          <div class="about__monogram" aria-hidden="true">AK</div>
+          <img class="about__photo"
+               src="../images/Profila/KarlsbergsFoto-3.jpg"
+               alt="Aivis Karlsbergs — fotogrāfs"
+               loading="lazy" width="500" height="620" draggable="false">
+        </div>
+      </div>
+
+      <div class="about__right">
+        <p class="section__label">Par mani</p>
+        <h2 class="about__h2">Aiz katras<br>fotogrāfijas</h2>
+        <p class="about__lead">Fotogrāfs no Latvijas ar aizraušanos iemūžināt to, ko acs redz — bet prāts aizmirst.</p>
+        <p class="about__body">Specializējos sporta un pasākumu fotogrāfijā, kur katrs kadrs notiek vienu reizi. No downhill MTB sacensībām Gaiziņkalnā līdz hokeja spēlēm un pasākumiem — mana kamera ir tur, kur notiek darbība.</p>
+        <p class="about__body">Nevis tikai dokumentēju — veidoju vizuālos stāstus, kurus var sajust.</p>
+
+        <div class="about__chips">
+          <span class="chip">Sporta fotogrāfija</span>
+          <span class="chip">Pasākumu fotogrāfija</span>
+          <span class="chip">Portreti</span>
+          <span class="chip">Daba</span>
+        </div>
+
+        <div class="about__links">
+          <a href="https://www.instagram.com/aivis.karlsbergs/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a href="https://www.facebook.com/profile.php?id=61557845725654" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+        </div>
+
+        <a href="#booking" class="about__cta">Ir projekts prātā? Sazināties →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ S6 KONTAKTS ══════════════════════════════════════════════════════════ -->
+<section class="contact section section--dark" id="contact">
+  <div class="section__num section__num--light" aria-hidden="true">06</div>
+  <div class="container">
+    <div class="contact__grid">
+
+      <div class="contact__left">
+        <p class="section__label section__label--light">Kontakts</p>
+        <h2 class="contact__h2">Sazināsimies</h2>
+        <p class="contact__lead">Ir sporta pasākums, kas jādokumentē? Portrets vai korporatīvs projekts? Droši raksti.</p>
+        <ul class="contact__info" role="list">
+          <li><a href="mailto:cau@karlsbergs.lv">cau@karlsbergs.lv</a></li>
+          <li><a href="tel:+37126533400">+371 265 33 400</a></li>
+          <li>Latvija</li>
+        </ul>
+      </div>
+
+      <div class="contact__right">
+        <form class="contact-form" id="contactForm" novalidate>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <div class="form-grp">
+            <label for="cfName">Vārds vai uzņēmums</label>
+            <input type="text" id="cfName" name="name" placeholder="Jānis Bērziņš" required autocomplete="name">
+          </div>
+          <div class="form-grp">
+            <label for="cfEmail">E-pasta adrese</label>
+            <input type="email" id="cfEmail" name="email" placeholder="janis@example.com" required autocomplete="email">
+          </div>
+          <div class="form-grp">
+            <label for="cfService">Pakalpojums</label>
+            <select id="cfService" name="service">
+              <option value="">Izvēlies pakalpojumu...</option>
+              <option>Sporta fotogrāfija</option>
+              <option>Pasākumu fotogrāfija</option>
+              <option>Portrets</option>
+              <option>Cits</option>
+            </select>
+          </div>
+          <div class="form-grp">
+            <label for="cfMessage">Pastāsti par projektu</label>
+            <textarea id="cfMessage" name="message" placeholder="Apraksti savu ideju..." rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--accent" id="cfSubmit">Nosūtīt ziņu</button>
+          <p class="form-status" id="cfStatus" aria-live="polite"></p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__col">
+      <p class="footer__brand-tag">Profesionāls fotogrāfs no Latvijas.</p>
+      <a href="mailto:cau@karlsbergs.lv" class="footer__email">cau@karlsbergs.lv</a>
+    </div>
+    <nav class="footer__col" aria-label="Footer nav">
+      <a href="#portfolio">Darbi</a>
+      <a href="#pricing">Cenas</a>
+      <a href="#booking">Rezervēt</a>
+      <a href="#about">Par mani</a>
+      <a href="#contact">Kontakti</a>
+    </nav>
+    <div class="footer__col">
+      <ul role="list">
+        <li>Sporta fotogrāfija</li>
+        <li>Pasākumu fotogrāfija</li>
+        <li>Portreti</li>
+        <li>Dabas fotogrāfija</li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <a href="https://www.instagram.com/aivis.karlsbergs/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      <a href="https://www.facebook.com/profile.php?id=61557845725654" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+    </div>
+  </div>
+  <div class="footer__wordmark" aria-hidden="true">KARLSBERGS</div>
+  <div class="footer__bottom">
+    <p>&copy; <span id="footerYear"></span> Aivis Karlsbergs. Visas tiesības aizsargātas.</p>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+
+<script type="module">
+  import { animate, scroll, cubicBezier } from 'https://cdn.jsdelivr.net/npm/motion@11.11.16/+esm';
+
+  const spacer   = document.querySelector('.pf-scroll-spacer');
+  const layers   = document.querySelectorAll('.pf-scroll-layer');
+  const noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (spacer && layers.length && !noMotion) {
+
+    const scaleEasings = [
+      cubicBezier(0.42, 0, 0.58, 1),
+      cubicBezier(0.76, 0, 0.24, 1),
+      cubicBezier(0.87, 0, 0.13, 1),
+    ];
+
+    layers.forEach((layer, i) => {
+      scroll(
+        animate(layer, { opacity: [0, 0, 1] }, {
+          offset: [0, 0.45, 1],
+          easing: cubicBezier(0.61, 1, 0.88, 1),
+        }),
+        { target: spacer, offset: ['start start', `${1 - i * 0.05} end`] }
+      );
+      scroll(
+        animate(layer, { scale: [0.7, 0.7, 1] }, {
+          offset: [0, 0.25, 1],
+          easing: scaleEasings[i],
+        }),
+        { target: spacer, offset: ['start start', `${1 - i * 0.05} end`] }
+      );
+    });
+
+  }
+</script>
+</body>
+</html>

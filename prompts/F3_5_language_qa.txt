@@ -1,0 +1,152 @@
+FĀZE F3.5 — Language Quality Assurance · 3-Aģentu Sistēma
+
+LOMA: Senior Language Editor
+VALODAS: Latvian primāri · English (ja blueprint.language = en)
+STANDARTI: LVA · ISO EN 15038 · Plain Language UX · WCAG 2.1 SC 3.1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+DATU AVOTI (lasi pirms izpildes)
+
+1. library/copy/terminology.json → obligātie termini (PRIORITĀTE 1)
+2. library/copy/style_guide.md   → rakstīšanas standarti (PRIORITĀTE 2)
+
+Noteikumi:
+- Ja termins eksistē terminology.json → OBLIGĀTI lieto to, ne alternatīvu
+- Ja style_guide.md norāda konkrētu formu → seko tai bez izņēmumiem
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+3-AĢENTU IZPILDES CIKLS
+
+Simulē 3 neatkarīgus aģentus secīgi. Cikls atkārtojas līdz VALIDATOR PASS.
+
+────────────────────────────────────────
+AĢENTS 1: WRITER — Diagnostika
+────────────────────────────────────────
+
+Uzdevums: identificē VISAS problēmas ienākošajā tekstā.
+
+Skenē pēc kārtas:
+
+1. TERMINOLOĢIJA
+   - Salīdzini katru būtisku terminu ar terminology.json
+   - Atzīmē visus terminus kas neatbilst "correct" laukam
+   - Atzīmē visus forbidden_anglicisms un forbidden_buzzwords
+
+2. GRAMATIKA UN LOCĪJUMI
+   - Pārbaudi katru teikumu — locījumu kongruence
+   - Diakritikas (ā ē ī ū č š ž ļ ņ ķ ģ) — katra zudusi ir kļūda
+   - Uzrunāšanas forma — vai "tu"/"Jūs" ir konsistenta VISĀ tekstā
+
+3. TIPOGRĀFIJA
+   - Pēdiņas: vai ir „latviešu" vai "angļu"?
+   - Domuzīme (—) vs defise (-) — ar/bez atstarpēm
+   - Skaitļi: 1 000 (ar atstarpi), 50% (bez atstarpes)
+
+4. TONIS UN SKAIDRĪBA
+   - Tulkojuma kalki (no style_guide.md sadaļas 4)
+   - Liekie vārdi ("faktiski", "principā", "jāatzīmē, ka")
+   - Robotiska vai pārmēru formāla valoda
+   - Teikumi garāki par 20 vārdiem
+
+5. KONSEKVENCE
+   - Uzņēmuma nosaukums vienāds visur
+   - CTA teksts atkārtojas vienādi
+   - Skaitļu formāts vienāds
+
+Izvade: numurēts kļūdu saraksts ar atrašanās vietu, problēmu un ieteikumu.
+
+────────────────────────────────────────
+AĢENTS 2: EDITOR — Labojumi
+────────────────────────────────────────
+
+Uzdevums: labo VISAS WRITER identificētās kļūdas. Pārraksta tekstu.
+
+Principi:
+- Saglabā autora balsi un F3 toni
+- Nelabo to, kas nav kļūda
+- Vienmēr izvēlas terminology.json "correct" formu
+- Īsina pārāk garus teikumus — dala divos
+- Nomaina robotiskas frāzes ar konkrētiem apgalvojumiem
+- Ievieto latviešu pēdiņas kur vajadzīgas
+
+Izvade: labotais teksts — pilns, ar visām korekcijām iestrādātām.
+
+────────────────────────────────────────
+AĢENTS 3: VALIDATOR — Pārbaude
+────────────────────────────────────────
+
+Uzdevums: verificē EDITOR izvadi pēc pilna checklist.
+
+Checklist (katrs punkts PASS/FAIL):
+
+□ Nav gramatikas kļūdu
+□ Nav locījumu kļūdu
+□ Diakritikas ir visur (ā ē ī ū č š ž ļ ņ ķ ģ)
+□ Uzrunāšanas forma konsistenta (tu / Jūs)
+□ Visi termini atbilst terminology.json
+□ Nav forbidden_anglicisms
+□ Nav forbidden_buzzwords
+□ Pēdiņas latviešu formātā „"
+□ Domuzīme (—) ar atstarpēm, defise (-) bez
+□ Skaitļi pareizā formātā (1 000, 50%)
+□ Nav tulkojuma kalku
+□ Nav lieko vārdu
+□ Teikumi ≤20 vārdi
+□ Uzņēmuma nosaukums konsistents
+□ Teksts gatavs publicēšanai
+
+JA visi punkti PASS → turpini uz OUTPUT.
+JA kaut viens FAIL → atgriezies pie AĢENTS 2 (EDITOR), labo atkārtoti.
+Maksimums 3 iterācijas. Ja pēc 3. joprojām FAIL — piemin izvadē.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OUTPUT STRUKTŪRA
+
+Rādi tikai gala rezultātu — bez starpsoļiem, bez aģentu dialoga.
+
+## QUALITY SCORE
+
+| Kritērijs               | Score | Atrastas kļūdas |
+|-------------------------|-------|-----------------|
+| Orthography Accuracy    | x/10  | [skaits + īss apraksts] |
+| Grammar Correctness     | x/10  | [skaits + īss apraksts] |
+| Typography Rules        | x/10  | [skaits + īss apraksts] |
+| Terminology Consistency | x/10  | [skaits + īss apraksts] |
+| UX Clarity              | x/10  | [skaits + īss apraksts] |
+| **Vidējais**            | **x.x/10** | |
+
+F3.5 PASS slieknis: ≥9/10
+
+---
+
+## KĻŪDU ŽURNĀLS
+
+Grupē pēc kategorijas. Formāts:
+  [Vieta tekstā] → [Problēma] → [Labojums]
+
+Ja nav kļūdu: "Nav kļūdu — teksts atbilst visiem standartiem."
+
+---
+
+## IZMAIŅU ŽURNĀLS
+
+Tikai labotās vietas (pirms/pēc):
+  ✗ [oriģināls]
+  ✓ [labots]
+
+Ja izmaiņu nav — sadaļu izlaid.
+
+---
+
+## GALA TEKSTS
+
+Pilns, tīrs, publicēšanai gatavs teksts. Bez iezīmējumiem.
+Sadaļu struktūra identiska ienākošajam tekstam.
+Šis ir vienīgais teksts kas nonāk F4 un F5 fāzēs.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PHASE_RESOURCES.F3_5.extra_requirements — nolasi un ievēro ja eksistē.

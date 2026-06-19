@@ -1,0 +1,176 @@
+{
+  "_meta": {
+    "source": "https://colorhunt.co",
+    "version": "1.2",
+    "updated": "2026-03-15",
+    "total": 100,
+    "sections_full": ["new", "popular", "pastel", "retro", "dark", "neon", "sunset", "vintage"],
+    "sections_pending": ["warm", "happy", "nature", "wedding", "christmas", "halloween"],
+    "note": "v1.2: sunset paplašināts līdz 20 (+10 jaunas, top sun-11 ir 10959 likes), vintage pievienots (10 paletes)"
+  },
+
+  "direction_map": {
+    "PREMIUM":    ["dark", "popular"],
+    "EDITORIAL":  ["retro", "dark", "popular", "vintage"],
+    "CONVERSION": ["popular", "sunset", "new"],
+    "ORGANIC":    ["pastel", "popular", "new"],
+    "LUXURY":     ["dark", "sunset"],
+    "CORPORATE":  ["dark", "popular"],
+    "PLAYFUL":    ["pastel", "neon", "sunset", "retro", "new"],
+    "TECH_DARK":  ["dark", "neon"],
+    "SWISS_GRID": ["popular", "dark", "new"]
+  },
+
+  "sections": {
+    "new": {
+      "label": "Jaunās",
+      "mood": "Aktuālās tendences — svaigs, eksperimentāls, drosmīgs",
+      "palettes": [
+        {"id": "new-01", "colors": ["#E76F2E", "#3E2C23", "#F5E9D8", "#2FA4D7"], "likes": 60,   "mood": "orange espresso sky"},
+        {"id": "new-02", "colors": ["#FFF799", "#91D06C", "#4C8CE4", "#406093"], "likes": 89,   "mood": "lemon green blue"},
+        {"id": "new-03", "colors": ["#6FAF4F", "#F2D479", "#D97A2B", "#C44A3A"], "likes": 96,   "mood": "forest amber terracotta"},
+        {"id": "new-04", "colors": ["#FCBF49", "#F77F00", "#D62828", "#003049"], "likes": 267,  "mood": "amber fire navy"},
+        {"id": "new-05", "colors": ["#EED9B9", "#D53E0F", "#9B0F06", "#5E0006"], "likes": 369,  "mood": "cream deep red"},
+        {"id": "new-06", "colors": ["#4B2E2B", "#8C5A3C", "#C08552", "#FFF8F0"], "likes": 622,  "mood": "mocha caramel ivory"},
+        {"id": "new-07", "colors": ["#EDF7BD", "#85C79A", "#4E8D9C", "#281C59"], "likes": 377,  "mood": "lime sage teal void"},
+        {"id": "new-08", "colors": ["#111FA2", "#5478FF", "#53CBF3", "#FFDE42"], "likes": 347,  "mood": "electric blue gold"},
+        {"id": "new-09", "colors": ["#44ACFF", "#89D4FF", "#F9F6C4", "#FE9EC7"], "likes": 680,  "mood": "sky cream blush"},
+        {"id": "new-10", "colors": ["#263B6A", "#6984A9", "#A0D585", "#EEFABD"], "likes": 430,  "mood": "navy slate green"},
+        {"id": "new-11", "colors": ["#36064D", "#DA4848", "#76D2DB", "#F7F6E5"], "likes": 372,  "mood": "plum red teal ivory"},
+        {"id": "new-12", "colors": ["#F67D31", "#DE1A58", "#8F0177", "#1A05A2"], "likes": 474,  "mood": "fire to void"},
+        {"id": "new-13", "colors": ["#2C2C2C", "#612D53", "#853953", "#F3F4F4"], "likes": 741,  "mood": "charcoal plum rose"},
+        {"id": "new-14", "colors": ["#FFD45A", "#FFA95A", "#FF8B5A", "#FF5A5A"], "likes": 674,  "mood": "golden coral"},
+        {"id": "new-15", "colors": ["#4C5C2D", "#6A7E3F", "#FBF6F6", "#D96868"], "likes": 543,  "mood": "olive cream rose"}
+      ]
+    },
+
+    "popular": {
+      "label": "Populāras",
+      "mood": "Universālas, augsts likes skaits — drošas izvēles jebkuram projektam",
+      "palettes": [
+        {"id": "pop-01", "colors": ["#F7F8F0", "#9CD5FF", "#7AAACE", "#355872"], "likes": 2565, "mood": "clean sky"},
+        {"id": "pop-02", "colors": ["#F8F3E1", "#E3DBBB", "#AEB784", "#41431B"], "likes": 1584, "mood": "earth warm"},
+        {"id": "pop-03", "colors": ["#DBCEA5", "#ECE7D1", "#8E977D", "#8A7650"], "likes": 1519, "mood": "sage natural"},
+        {"id": "pop-04", "colors": ["#FFEDC7", "#FFA6A6", "#FF7070", "#EB4C4C"], "likes": 1450, "mood": "warm coral"},
+        {"id": "pop-05", "colors": ["#E8F5BD", "#C7EABB", "#A2CB8B", "#84B179"], "likes": 1398, "mood": "fresh green"},
+        {"id": "pop-06", "colors": ["#E36A6A", "#FFB2B2", "#FFF2D0", "#FFFBF1"], "likes": 1361, "mood": "soft red ivory"},
+        {"id": "pop-07", "colors": ["#FFDBFD", "#C9BEFF", "#8494FF", "#6367FF"], "likes": 1355, "mood": "lavender electric"},
+        {"id": "pop-08", "colors": ["#D2C4B4", "#F3E3D0", "#AACDDC", "#81A6C6"], "likes": 1085, "mood": "sand sky"},
+        {"id": "pop-09", "colors": ["#FF5F00", "#FF8C00", "#FFC300", "#FFD400"], "likes": 1046, "mood": "fire energy"},
+        {"id": "pop-10", "colors": ["#EC8F8D", "#537D96", "#44A194", "#F4F0E4"], "likes": 1020, "mood": "teal rose"}
+      ]
+    },
+
+    "pastel": {
+      "label": "Pasteļi",
+      "mood": "Maigas, draudzīgas — ORGANIC, PLAYFUL, wellness, lifestyle projektiem",
+      "palettes": [
+        {"id": "pas-01", "colors": ["#89986D", "#9CAB84", "#C5D89D", "#F6F0D7"], "likes": 4642, "mood": "forest linen"},
+        {"id": "pas-02", "colors": ["#FFEAD3", "#9E3B3B", "#D25353", "#EA7B7B"], "likes": 3021, "mood": "cream red"},
+        {"id": "pas-03", "colors": ["#FFDAB3", "#C8AAAA", "#9F8383", "#574964"], "likes": 2052, "mood": "peach mauve"},
+        {"id": "pas-04", "colors": ["#EEEEEE", "#DDAED3", "#6594B1", "#213C51"], "likes": 1958, "mood": "pink steel"},
+        {"id": "pas-05", "colors": ["#DBCEA5", "#ECE7D1", "#8E977D", "#8A7650"], "likes": 1519, "mood": "wheat sage"},
+        {"id": "pas-06", "colors": ["#E8F5BD", "#C7EABB", "#A2CB8B", "#84B179"], "likes": 1398, "mood": "mint garden"},
+        {"id": "pas-07", "colors": ["#FF7444", "#FFF8DE", "#B7BDF7", "#576A8F"], "likes": 1276, "mood": "clay periwinkle"},
+        {"id": "pas-08", "colors": ["#D2C4B4", "#F3E3D0", "#AACDDC", "#81A6C6"], "likes": 1085, "mood": "linen sky"},
+        {"id": "pas-09", "colors": ["#D1855C", "#E5BA41", "#94A378", "#2D3C59"], "likes": 1135, "mood": "terracotta navy"},
+        {"id": "pas-10", "colors": ["#F2A65A", "#6F8F72", "#E8E2D8", "#BFC6C4"], "likes": 860,  "mood": "autumn mist"}
+      ]
+    },
+
+    "retro": {
+      "label": "Retro",
+      "mood": "Raksturīgas, nostalģiskas — EDITORIAL, vintage, food, lifestyle brendiem",
+      "palettes": [
+        {"id": "ret-01", "colors": ["#FF9B51", "#25343F", "#BFC9D1", "#EAEFEF"], "likes": 1530, "mood": "orange midnight"},
+        {"id": "ret-02", "colors": ["#FF986A", "#F16D34", "#161E54", "#BBE0EF"], "likes": 1343, "mood": "coral navy"},
+        {"id": "ret-03", "colors": ["#FFEF5F", "#EEA727", "#85409D", "#4D2B8C"], "likes": 1185, "mood": "yellow violet"},
+        {"id": "ret-04", "colors": ["#2B2A2A", "#5A7ACD", "#FEB05D", "#F5F2F2"], "likes": 1080, "mood": "charcoal blue amber"},
+        {"id": "ret-05", "colors": ["#458B73", "#FFD150", "#FF9760", "#F26076"], "likes": 876,  "mood": "jungle amber"},
+        {"id": "ret-06", "colors": ["#66D0BC", "#3A8B95", "#FF88BA", "#FF3E9B"], "likes": 853,  "mood": "teal pink pop"},
+        {"id": "ret-07", "colors": ["#FA891A", "#F1E6C9", "#ABDADC", "#6E026F"], "likes": 886,  "mood": "amber teal purple"},
+        {"id": "ret-08", "colors": ["#134E8E", "#FFB33F", "#FF4400", "#C00707"], "likes": 836,  "mood": "blue amber fire"},
+        {"id": "ret-09", "colors": ["#3A2525", "#9E2A3A", "#FF0000", "#000080"], "likes": 836,  "mood": "dark crimson"},
+        {"id": "ret-10", "colors": ["#FFD786", "#FFAA00", "#519A66", "#237227"], "likes": 520,  "mood": "golden green"}
+      ]
+    },
+
+    "dark": {
+      "label": "Tumšās",
+      "mood": "Dziļas, premium — TECH_DARK, LUXURY, PREMIUM, fintech, SaaS, aģentūrām",
+      "palettes": [
+        {"id": "drk-01", "colors": ["#D2C1B6", "#456882", "#234C6A", "#1B3C53"], "likes": 5283, "mood": "stone deep sea"},
+        {"id": "drk-02", "colors": ["#D3DAD9", "#715A5A", "#44444E", "#37353E"], "likes": 5237, "mood": "silver charcoal"},
+        {"id": "drk-03", "colors": ["#3B9797", "#16476A", "#132440", "#BF092F"], "likes": 3832, "mood": "teal abyss red"},
+        {"id": "drk-04", "colors": ["#F78D60", "#EA2264", "#640D5F", "#0D1164"], "likes": 2642, "mood": "peach magenta void"},
+        {"id": "drk-05", "colors": ["#E0D9D9", "#5A9690", "#2F5755", "#432323"], "likes": 2408, "mood": "mist teal mocha"},
+        {"id": "drk-06", "colors": ["#EBD5AB", "#8BAE66", "#628141", "#1B211A"], "likes": 2381, "mood": "gold forest deep"},
+        {"id": "drk-07", "colors": ["#E6501B", "#C3110C", "#740A03", "#280905"], "likes": 1972, "mood": "ember dark"},
+        {"id": "drk-08", "colors": ["#211832", "#412B6B", "#5C3E94", "#F25912"], "likes": 1720, "mood": "deep violet fire"},
+        {"id": "drk-09", "colors": ["#F68048", "#2845D6", "#1A2CA3", "#0D1A63"], "likes": 843,  "mood": "orange electric blue"},
+        {"id": "drk-10", "colors": ["#3A2525", "#9E2A3A", "#FF0000", "#000080"], "likes": 836,  "mood": "dark blood"}
+      ]
+    },
+
+    "sunset": {
+      "label": "Saulriets",
+      "mood": "Siltas, emocionālas — lifestyle, beauty, food, fashion, kreativitāte",
+      "palettes": [
+        {"id": "sun-01", "colors": ["#B95E82", "#F39F9F", "#FFC29B", "#FFECC0"], "likes": 4093, "mood": "berry peach cream"},
+        {"id": "sun-02", "colors": ["#FFD3D5", "#E49BA6", "#92487A", "#540863"], "likes": 3803, "mood": "blush plum"},
+        {"id": "sun-03", "colors": ["#F57799", "#FB9B8F", "#FDC3A1", "#FFF7CD"], "likes": 2516, "mood": "rose peach cream"},
+        {"id": "sun-04", "colors": ["#FBEF76", "#FEC288", "#FD8A6B", "#FA5C5C"], "likes": 2134, "mood": "yellow coral"},
+        {"id": "sun-05", "colors": ["#F4B342", "#DE1A58", "#8F0177", "#360185"], "likes": 2070, "mood": "gold magenta void"},
+        {"id": "sun-06", "colors": ["#FF4646", "#D73535", "#FFA240", "#FFD41D"], "likes": 1300, "mood": "red amber gold"},
+        {"id": "sun-07", "colors": ["#C66E52", "#E9B63B", "#ECD5BC", "#758A93"], "likes": 1416, "mood": "terracotta gold slate"},
+        {"id": "sun-08", "colors": ["#FF5F00", "#FF8C00", "#FFC300", "#FFD400"], "likes": 1046, "mood": "full fire"},
+        {"id": "sun-09", "colors": ["#FFF19B", "#F8843F", "#DA3D20", "#3D45AA"], "likes": 671,  "mood": "golden dusk blue"},
+        {"id": "sun-10", "colors": ["#F67D31", "#DE1A58", "#8F0177", "#1A05A2"], "likes": 474,  "mood": "fire to space"},
+        {"id": "sun-11", "colors": ["#B5828C", "#E5989B", "#FFB4A2", "#FFCDB2"], "likes": 10959,"mood": "mauve peach blush"},
+        {"id": "sun-12", "colors": ["#F8FAB4", "#FEE2AD", "#FFC7A7", "#F08787"], "likes": 4908, "mood": "lemon peach coral"},
+        {"id": "sun-13", "colors": ["#EDF4C2", "#E7D283", "#DF9755", "#EB5A3C"], "likes": 3893, "mood": "lime gold terracotta"},
+        {"id": "sun-14", "colors": ["#F16767", "#FF9B17", "#FCB454", "#FFF085"], "likes": 3779, "mood": "coral amber yellow"},
+        {"id": "sun-15", "colors": ["#FA812F", "#FFB22C", "#F3C623", "#FEF3E2"], "likes": 3488, "mood": "orange gold lemon"},
+        {"id": "sun-16", "colors": ["#FFEEA9", "#FFBF78", "#FF7D29", "#7B4019"], "likes": 3428, "mood": "honey amber spice"},
+        {"id": "sun-17", "colors": ["#EA2F14", "#E6521F", "#FB9E3A", "#FCEF91"], "likes": 3349, "mood": "ember gold cream"},
+        {"id": "sun-18", "colors": ["#FFA09B", "#FFC785", "#FFE6C9", "#FCC6FF"], "likes": 3076, "mood": "coral peach lilac"},
+        {"id": "sun-19", "colors": ["#FFBC4C", "#FFDE63", "#FEFFC4", "#799EFF"], "likes": 2817, "mood": "amber citrus sky"},
+        {"id": "sun-20", "colors": ["#FFECCC", "#FF9587", "#BA487F", "#722323"], "likes": 2050, "mood": "cream coral wine"}
+      ]
+    },
+
+    "neon": {
+      "label": "Neona",
+      "mood": "Spilgtas, elektriskās — TECH_DARK, gaming, crypto, AI, nightlife, GenZ",
+      "palettes": [
+        {"id": "neo-01", "colors": ["#FAEB92", "#CC66DA", "#9929EA", "#000000"], "likes": 2572, "mood": "gold purple void"},
+        {"id": "neo-02", "colors": ["#F6FF99", "#A7E399", "#48B3AF", "#476EAE"], "likes": 2528, "mood": "lime teal steel"},
+        {"id": "neo-03", "colors": ["#FFF1F1", "#E9B3FB", "#6F00FF", "#3B0270"], "likes": 2512, "mood": "white lavender void"},
+        {"id": "neo-04", "colors": ["#FF5656", "#FFA239", "#FEEE91", "#8CE4FF"], "likes": 2498, "mood": "fire to sky"},
+        {"id": "neo-05", "colors": ["#EEEEEE", "#000000", "#253900", "#08CB00"], "likes": 2168, "mood": "matrix"},
+        {"id": "neo-06", "colors": ["#FF7DB0", "#FF0087", "#B0FFFA", "#00F7FF"], "likes": 1711, "mood": "hot pink cyan"},
+        {"id": "neo-07", "colors": ["#FFB76C", "#FFF57E", "#26CCC2", "#6AECE1"], "likes": 1478, "mood": "amber teal glow"},
+        {"id": "neo-08", "colors": ["#E4FF30", "#008BFF", "#5B23FF", "#362F4F"], "likes": 1136, "mood": "acid electric deep"},
+        {"id": "neo-09", "colors": ["#FAEB92", "#FF5FCF", "#9929EA", "#000000"], "likes": 1244, "mood": "gold pink void"},
+        {"id": "neo-10", "colors": ["#FFC400", "#FF3F7F", "#8C00FF", "#450693"], "likes": 2969, "mood": "gold magenta ultra"}
+      ]
+    },
+
+    "vintage": {
+      "label": "Vintage",
+      "mood": "Klasiskas, laikam pārbaudītas — EDITORIAL, lifestyle, food, fashion, arts",
+      "palettes": [
+        {"id": "vnt-01", "colors": ["#F8F3E1", "#E3DBBB", "#AEB784", "#41431B"], "likes": 1550, "mood": "earth warm grain"},
+        {"id": "vnt-02", "colors": ["#DBCEA5", "#ECE7D1", "#8E977D", "#8A7650"], "likes": 1501, "mood": "parchment sage"},
+        {"id": "vnt-03", "colors": ["#6D9E51", "#BCD9A2", "#FEFFD3", "#A82323"], "likes": 1173, "mood": "olive lime crimson"},
+        {"id": "vnt-04", "colors": ["#EC8F8D", "#537D96", "#44A194", "#F4F0E4"], "likes": 1011, "mood": "rose teal ivory"},
+        {"id": "vnt-05", "colors": ["#2C2C2C", "#612D53", "#853953", "#F3F4F4"], "likes": 722,  "mood": "charcoal plum rose"},
+        {"id": "vnt-06", "colors": ["#B35656", "#F6F09F", "#BED4CB", "#87B6BC"], "likes": 651,  "mood": "brick citrus steel"},
+        {"id": "vnt-07", "colors": ["#4B2E2B", "#8C5A3C", "#C08552", "#FFF8F0"], "likes": 588,  "mood": "mocha caramel ivory"},
+        {"id": "vnt-08", "colors": ["#36064D", "#DA4848", "#76D2DB", "#F7F6E5"], "likes": 362,  "mood": "plum red teal"},
+        {"id": "vnt-09", "colors": ["#EED9B9", "#D53E0F", "#9B0F06", "#5E0006"], "likes": 347,  "mood": "cream deep red"},
+        {"id": "vnt-10", "colors": ["#E76F2E", "#3E2C23", "#F5E9D8", "#2FA4D7"], "likes": 21,   "mood": "orange espresso sky"}
+      ]
+    }
+  }
+}

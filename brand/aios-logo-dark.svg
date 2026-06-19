@@ -1,0 +1,9 @@
+<svg width="148" height="40" viewBox="0 0 148 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Triangle mark: 24px tall, vertically centered -->
+  <polygon points="14,8 26,32 2,32" fill="#FFFFFF"/>
+  <!-- Wordmark -->
+  <text x="36" y="28"
+    font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif"
+    font-size="22" font-weight="500" letter-spacing="-0.04em"
+    fill="#FFFFFF">aios</text>
+</svg>

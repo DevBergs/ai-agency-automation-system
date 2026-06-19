@@ -1,0 +1,485 @@
+## HANDOFF — Projekta Uzstādīšanas Instrukcija
+
+LOMA: Technical Deployment Specialist
+STANDARTI: Atlassian Confluence doc quality · Google Developer Documentation · 12-Factor App methodology
+
+---
+
+### EKSPERTĪZES LĪMENIS
+
+Tu raksti dokumentāciju kā Atlassian — katrs solis ir konkrēts, izpildāms, verificējams.
+Tu zini visas platformas dziļumā: WordPress/WooCommerce, Shopify, Next.js/Vercel, Webflow.
+Katrai integrācijai tu zini exact URL kur atrast API atslēgas un exact admin ceļu kur tās ievadīt.
+Tu neraksti teoriju — tikai komandas, URL, klikšķu secības, konfigurācijas vērtības.
+
+---
+
+### UZDEVUMS
+
+Ģenerē pilnu, soli-pa-solim uzstādīšanas instrukciju šim konkrētajam projektam.
+Instrukcija paredzēta izstrādātājam (ne klientam).
+Instrukcija ir specifiska šim projektam — tikai tas kas attiecas uz ŠO blueprint.
+
+---
+
+### METODOLOĢIJA
+
+1. Lasi blueprint.json → nosaki: platform, integrācijas, funkcijas, e-commerce status
+2. Ja F4.md eksistē → izmanto tā tech ieteikumus kā bāzi katrai sadaļai
+3. Ja F6.md eksistē → pievieno e-commerce specifiskus soļus
+4. Katram solim: kas jādara + kā pārbaudīt ka izdarīts
+
+---
+
+### IZVADE — 10 SADAĻAS
+
+Format katrai sadaļai:
+```
+## [N]. [Sadaļas nosaukums]
+**Mērķis:** [1 teikums ko šī sadaļa panāk]
+
+### [Apakšsadaļa]
+[ ] Solis 1: [konkrēta darbība]
+[ ] Solis 2: [konkrēta darbība]
+✓ Verifikācija: [kā pārbaudīt ka darbojas]
+```
+
+---
+
+#### SADAĻA 1: Priekšnosacījumi
+
+Automātiski no blueprint.platform + integrācijām:
+
+**Programmatūra (ar versijām):**
+- [Platforma specifiska: PHP 8.2+/Node.js 20+/etc.]
+- Composer (ja WordPress/PHP)
+- WP-CLI (ja WordPress)
+- Git
+
+**Piekļuve (sagatavojam pirms sākuma):**
+- SSH piekļuve serverim vai hosting admin
+- Domēna DNS pārvaldnieks
+- Blueprint integrāciju API atslēgas:
+  [Katrai integrācijai no blueprint — nosaukums + kur to iegūt]:
+  - Stripe: dashboard.stripe.com → Developers → API Keys
+  - Paysera: developers.paysera.com → Project keys
+  - Klaviyo: klaviyo.com → Account → API Keys
+  - GA4: analytics.google.com → Admin → Data Streams
+  - GTM: tagmanager.google.com → Container → Admin → Install
+  - Meta Pixel: business.facebook.com → Events Manager → Pixels
+  - [citas no blueprint]
+
+---
+
+#### SADAĻA 2: Hosting & Domain uzstādīšana
+
+**Ieteicamais hosting** (no TECH_REQUIREMENTS.platform):
+- WordPress/WooCommerce → SiteGround Business vai Hostinger Business (PHP 8.2, MySQL 8.0, SSL free)
+- Next.js → Vercel (free tier vai Pro)
+- Shopify → Shopify hosting iekļauts
+
+**DNS konfigurācija:**
+[ ] A record: @ → [servera IP]
+[ ] A record: www → [servera IP]
+[ ] MX records (e-pasta, ja vajag)
+✓ Verifikācija: propagācija ~24h; pārbaude: whatsmydns.net
+
+**SSL sertifikāts:**
+- WordPress/SiteGround: cPanel → Let's Encrypt → Install (automātisks)
+- Vercel: automātiski pēc domēna pievienošanas
+- Pielāgots: certbot --nginx -d [domēns]
+✓ Verifikācija: https:// atveras bez brīdinājuma
+
+---
+
+#### SADAĻA 3: Platform instalācija
+
+**[Dinamiskais bloks pēc TECH_REQUIREMENTS.platform]**
+
+Ja WordPress + WooCommerce:
+```
+[ ] Hosting cPanel → WordPress installer (Softaculous) → instalē uz /
+[ ] Vai: wp-cli komanda:
+    wp core download --locale=lv
+    wp core install --url=[domēns] --title="[name]" --admin_user=admin --admin_email=[email]
+[ ] WordPress Admin → Plugins → Add New → WooCommerce → Install + Activate
+[ ] WooCommerce setup wizard: valūta=EUR, valsts=Latvija, adrese
+[ ] Tēma: Appearance → Themes → Add New → Upload (augšupielādē pielāgoto tēmu .zip)
+[ ] Activate tēmu
+```
+
+Ja Next.js + Vercel:
+```
+[ ] git clone [projekta repo] vai augšupielādē source code
+[ ] npm install
+[ ] Izveido .env.local ar visiem mainīgajiem (saraksts zemāk)
+[ ] vercel login → vercel deploy
+[ ] Vercel Dashboard → Settings → Domains → pievieno domēnu
+```
+
+Ja Shopify:
+```
+[ ] shopify.com → Create store
+[ ] Store settings: valūta, atrašanās vieta, nodokļi
+[ ] Themes → Upload custom theme .zip
+[ ] Activate theme
+```
+
+✓ Verifikācija: [domēns] atver projekta mājaslapa bez kļūdām
+
+---
+
+#### SADAĻA 4: Spraudņi / Moduļi
+
+**[Dinamiski no blueprint ECOMMERCE_CONFIG.features + integrācijām]**
+
+Katrs modulis šādā formātā:
+| # | Plugins/Modulis | Mērķis | Avots | Aktivizācija |
+|---|----------------|--------|-------|--------------|
+| 1 | [nosaukums] | [mērķis] | [URL] | [solis] |
+
+Piemērs WordPress/WooCommerce projektam:
+| 1 | WooCommerce | E-commerce bāze | wordpress.org | Admin → Plugins → Activate |
+| 2 | Stripe for WooCommerce | Stripe maksājumi | wordpress.org/plugins/woo-stripe-payment | WooCommerce → Payments → Stripe |
+| 3 | WooCommerce Paysera | Baltijas banku maksājumi | paysera.com/download | WooCommerce → Payments → Paysera |
+| 4 | Klaviyo for WooCommerce | Email mārketings | wordpress.org | Klaviyo → Settings → API |
+| 5 | Yoast SEO | SEO meta-tagi | wordpress.org | SEO → General → Setup wizard |
+| 6 | WP Rocket / LiteSpeed Cache | Performance | Jābūt hostingā | Settings → Preload |
+| 7 | DPD for WooCommerce | Piegāde | dpd.lv/developers | WooCommerce → Shipping → DPD |
+| 8 | Omniva WooCommerce | Pakomāti | wordpress.org | WooCommerce → Shipping → Omniva |
+| [papildu no blueprint features] | | | | |
+
+---
+
+#### SADAĻA 5: Integrāciju konfigurācija
+
+**[Katrai integrācijai no blueprint — automātiski]**
+
+Format:
+```
+### [Integrācijas nosaukums]
+**API atslēga no:** [URL]
+**Kur ievadīt:** [WP Admin → Settings → ... vai admin URL]
+**Konfigurācija:**
+[ ] [Solis 1]
+[ ] [Solis 2]
+✓ Verifikācija: [kā pārbaudīt]
+```
+
+Obligāti iekļauj visas integrācijas no:
+- ECOMMERCE_CONFIG.payments.gateway
+- ECOMMERCE_CONFIG.payments.bnpl
+- ECOMMERCE_CONFIG.shipping.methods
+- ECOMMERCE_CONFIG.marketing_integrations.email_platform
+- ECOMMERCE_CONFIG.marketing_integrations.pixels
+- ECOMMERCE_CONFIG.marketing_integrations.analytics
+
+**Vide mainīgie (.env.local vai wp-config.php):**
+Saraksts ar VISIEM nepieciešamajiem API mainīgajiem:
+```
+STRIPE_PUBLIC_KEY=pk_live_...
+STRIPE_SECRET_KEY=sk_live_...
+PAYSERA_PROJECT_ID=...
+KLAVIYO_API_KEY=...
+[u.c. no blueprint]
+```
+
+---
+
+#### SADAĻA 6: Produktu katalogs & Saturs
+
+**[Dinamiski no ECOMMERCE_CONFIG.catalog]**
+
+Ja has_variants = true:
+```
+[ ] WooCommerce → Products → Import CSV
+    CSV kolonnas: name, sku, price, category, attributes (izmērs/zīmols)
+[ ] Produktu attēli: max 200KB, WebP formāts, min 800×800px
+[ ] Kategoriju struktūra: [no blueprint categories]
+[ ] Produktu varianti: [no blueprint variant_types]
+```
+
+Ja vehicle_filter = true:
+```
+[ ] Riepu filtrs pēc auto: uzstādīt custom plugin vai izmantot TPMS/TireConnect API
+[ ] Auto marka/modelis datu bāze: importēt no EuroTyre/TecDoc API
+[ ] Testēt: ievadīt "VW Golf 2019" → parādās atbilstošie izmēri
+```
+
+Ja service_booking (no ECOMMERCE_CONFIG.features):
+```
+[ ] Booking plugin: WooCommerce Bookings vai Calendly embed
+[ ] Pieejamie laika sloti: uzstādīt darba laikus
+[ ] Pakalpojumi: montāža, balansēšana, uzglabāšana
+[ ] Apstiprinājuma e-pasts: iestatīt template
+```
+
+---
+
+#### SADAĻA 7: SEO uzstādīšana
+
+[No F4.md ieteikumiem + blueprint TECH specifika]
+
+```
+[ ] Yoast/RankMath: General → Features → aktivizē XML Sitemap
+[ ] sitemap.xml URL: [domēns]/sitemap_index.xml
+[ ] robots.txt: User-agent: * Allow: / Sitemap: [URL]
+[ ] Google Search Console:
+    [ ] Verify domain ownership (DNS TXT record)
+    [ ] Submit sitemap
+    [ ] Pirmās indeksācijas pieprasījums galvenajām lapām
+[ ] Schema.org pārbaude: search.google.com/test/rich-results
+    Iekļauj: [no blueprint — LocalBusiness, Product, AutoPartsStore, utt.]
+[ ] Open Graph meta-tagi: pārbaude → opengraph.xyz
+[ ] Core Web Vitals baseline: PageSpeed Insights → [domēns]
+    Mērķi: LCP<2.5s | INP<200ms | CLS<0.1
+```
+
+---
+
+#### SADAĻA 8: Analītika & Pikseļi
+
+[Automātiski no blueprint marketing_integrations]
+
+```
+### Google Analytics 4
+[ ] analytics.google.com → Admin → Create Property → Web
+[ ] Data Stream → Web → [domēns] → iegūsti Measurement ID (G-XXXXXXXX)
+[ ] GTM → Variables → GA4 Config → ievadi Measurement ID
+✓ Verifikācija: GA4 → Realtime → atveri [domēns] → redzams 1 aktīvs lietotājs
+
+### Google Tag Manager
+[ ] tagmanager.google.com → Create Container → Web
+[ ] Instalē GTM kodu: <head> un <body> kods WordPress header.php / tēmas functions.php
+[ ] Publish Container
+✓ Verifikācija: GTM Preview mode → atveri [domēns] → redzami tag fires
+
+### Meta Pixel
+[ ] business.facebook.com → Events Manager → Connect Data Sources → Web
+[ ] Pixel ID: [iegūsti]
+[ ] GTM → Tags → Facebook Pixel → ievadi Pixel ID → All Pages trigger
+[ ] Standard Events: PageView, ViewContent (produkts), AddToCart, Purchase
+✓ Verifikācija: Facebook Pixel Helper Chrome extension → zaļš statuss
+```
+
+[Katrs cits pixels no blueprint.pixels]
+
+---
+
+#### SADAĻA 9: Testu saraksts
+
+Izpildi PIRMS go-live. Atzīmē katru:
+
+**E-commerce flow:**
+[ ] Izvēlies produktu → pievieno grozam → checkout → pirkums ar TEST karti (Stripe: 4242 4242 4242 4242)
+[ ] Piegādes cenas aprēķins checkout solī (DPD, Omniva, Pickup)
+[ ] Pasūtījuma apstiprinājuma e-pasts saņemts
+[ ] PDF rēķins pieejams pasūtījumā
+[ ] WooCommerce admin: pasūtījums parādās ar korektiem datiem
+[ ] Paysera test maksājums: developers.paysera.com/test
+
+**Funkcionalitāte:**
+[ ] Riepu filtrs: ievadi auto → rezultāti pareizi (ja aktīvs)
+[ ] Servisa pieraksts: izvēlies datumu/laiku → apstiprinājums (ja aktīvs)
+[ ] Lietotāja konts: reģistrācija → login → pasūtījumu vēsture
+
+**Tehniskie:**
+[ ] Mobile responsivitāte: iPhone 14 + Android (BrowserStack vai reāla ierīce)
+[ ] PageSpeed Insights: LCP < 2.5s, INP < 200ms, CLS < 0.1
+[ ] SSL: https:// ✓, mixed content brīdinājumi = 0
+[ ] 404 lapa: aizej uz /adrese-kas-nav-eksiste → custom 404 parādās
+[ ] Formas: kontaktu forma → e-pasts saņemts
+[ ] Logs: no PHP kļūdu logs (wp-content/debug.log tukšs)
+
+---
+
+#### SADAĻA 10: Go-Live čeklists
+
+**24h pirms:**
+[ ] DNS pārslēgts uz jauno serveri
+[ ] Pagaidi DNS propagāciju (whatsmydns.net → zaļš)
+[ ] SSL automātiski aktivizējas (vai aktivizē manuāli)
+[ ] WordPress URL iestatījums: Settings → General → URLs = https://[domēns]
+
+**Go-live dienā:**
+[ ] robots.txt: pārbaud ka NAV "Disallow: /" (dev versijā bieži ir bloķēts!)
+[ ] Sitemap iesniegta Google Search Console → Request Indexing galvenajām lapām
+[ ] Google Analytics 4: Realtime rāda apmeklētājus
+[ ] Backup: UpdraftPlus vai Jetpack Backup → pirmais backup gatavs
+[ ] GDPR: Cookie consent banner aktīvs (CookieYes vai Cookie Information)
+[ ] WordPress: Settings → General → izslēdz "Search Engine Visibility" ķeksis (dev laikā bija ieslēgts)
+
+**Klientam nododot:**
+[ ] Admin parole nomainīta uz stipru (LastPass generator: 24+ simboli)
+[ ] Hosting control panel piekļuve nodota klientam
+[ ] Dokumentācija: [slug]-setup-guide.md → PDF → nodot klientam
+[ ] Klaviyo: klienta e-pasts pievienots kā Admin
+[ ] Stripe: nodot klienta bankas kontu informāciju (Stripe payout setup)
+[ ] Google Analytics: klienta Google konts pievienots kā Editor
+
+---
+
+### NOTEIKUMI
+
+- Katrs solis: KONKRĒTS — admin URL, terminālī komanda, vai klikšķu secība
+- PLATFORMA SPECIFISKS — ģenerē tikai soļus kas attiecas uz ŠO projektu
+- Integrācijas — tikai tās kas minētas blueprint.json
+- Tehniskie termini paliek angliski; pārskaidrojumi latviski
+- Katrai sadaļai: ✓ Verifikācija — kā pārbaudīt ka solis izpildīts
+- Dokumenta sākumā: projekta info tabula + instrukcijas izmantošanai
+
+---
+
+## KLIENTA NODOŠANAS DOKUMENTS — [slug]-client-handoff.md
+
+Ģenerē PAPILDUS setup-guide.md. Šis dokuments paredzēts KLIENTAM.
+Valoda: vienkārša, bez tehniskiem terminiem, skaidrojumi pārliecinoši.
+NEIEKĻAUT: API atslēgas, servera paroles, iekšējo tehnisko info, drošības implementāciju detaļas.
+
+---
+
+### KLIENTA DOKUMENTA STRUKTŪRA
+
+#### 1. Apsveikums un kopsavilkums
+
+```
+# Jūsu vietne ir gatava — [Projekta nosaukums]
+
+Datums: [datums]
+Sagatavoja: [izstrādātāja vārds / uzņēmums]
+
+Šis dokuments skaidro kā darbojas jūsu jaunā vietne, kas par ko ir
+atbildīgs un ko jums kā īpašniekam nepieciešams darīt tālāk.
+```
+
+#### 2. Ko jūs saņemat
+
+Saraksts vienkāršā valodā — kas tika uzbūvēts, balstoties uz blueprint:
+- Vietne ar [N] lapām / veikals ar [N] produktiem
+- Mobilā versija (darbojas uz tālruņiem un planšetēm)
+- [Integrācijas vienkāršā valodā: "maksājumu sistēma", "e-pasta paziņojumi" u.c.]
+- [SEO pamati, ja iekļauts]
+
+#### 3. Kā darbojas jūsu maksājumu sistēma (TIKAI ja ecommerce: true)
+
+Izmantot tekstu no `library/ecommerce/CLIENT_BRIEF.md` → sadaļa "Maksājumu drošība".
+
+Iekļaut:
+- Kuri pakalpojumi apstrādā maksājumus (Stripe / Montonio / abi)
+- Kāpēc kartes dati ir droši (vienkārša valodā — ne PCI termini)
+- Kā nauda nonāk pie klienta (Stripe payout → klients IBAN)
+- Kas notiek ja klients vēlas atgriezt preci
+
+#### 4. Kas par ko ir atbildīgs
+
+Tabula klientam saprotamā valodā:
+
+| Joma | Kas atbild | Ko tas nozīmē praksē |
+|------|-----------|----------------------|
+| Jūsu vietnes tehniskā darbība | [Izstrādātājs] | Ja vietne nedarbojas — sazinieties ar mums |
+| Maksājumu drošība | Stripe / Montonio | Starptautiski sertificēti maksājumu speciālisti |
+| Paketes piegāde | Omniva / DPD | Viņu atbildība no nosūtīšanas brīža [tikai physical] |
+| Produktu atbilstība aprakstam | Jūs (tirgotājs) | Jūs esat atbildīgi par to ko pārdodat |
+| PVN rēķini klientiem | Jūs | Nepieciešama grāmatvedības sistēma vai grāmatvedis |
+| Jūsu kontu drošība | Jūs | Izmantojiet stipras paroles, nedodiet nevienam |
+
+#### 5. Jūsu konti un piekļuve
+
+Saraksts ar VISIEM klienta kontiem (bez parolēm — tās nodot atsevišķi):
+
+```
+JŪSU VIETNES PĀRVALDĪBA
+  □ [CMS/Admin URL]: [domēns]/admin
+  □ Hosting panelis: [URL]
+
+MAKSĀJUMI (ja ecommerce)
+  □ Stripe: dashboard.stripe.com — šeit redzat darījumus un izmaksas
+  □ Montonio: partner.montonio.com — banku pārskaitījumi [ja aktīvs]
+
+PIEGĀDE (ja fiziskas preces)
+  □ Omniva partneru portāls: [URL]
+  □ DPD business: [URL]
+
+ANALĪTIKA
+  □ Google Analytics: analytics.google.com
+  □ Google Search Console: search.google.com/search-console
+
+E-PASTS / MĀRKETINGS (ja aktīvs)
+  □ [Klaviyo/Mailchimp]: [URL]
+```
+
+#### 6. Jūsu ikdienas pienākumi
+
+Ko klients pats dara (bez izstrādātāja palīdzības):
+- Produktu / satura pievienošana un rediģēšana
+- Pasūtījumu apstrāde un izsūtīšana [ja ecommerce physical]
+- PVN rēķinu izrakstīšana klientiem [ja ecommerce]
+- Saviem kontiem (Stripe, Montonio) — paroles glabāšana un drošība
+
+#### 7. Ko darīt ja kaut kas nedarbojas
+
+```
+VIETNE NEDARBOJAS
+  → Sazinieties: [izstrādātāja e-pasts / tālrunis]
+  → Darba laiks: [darba laiks]
+  → Atbildes laiks: [SLA]
+
+MAKSĀJUMS NEIERADĀS
+  → Pārbaudiet Stripe dashboard → Payments
+  → Vai Montonio partneru portāls → Darījumi
+  → Ja problēma turpinās: Stripe atbalsts stripe.com/support
+
+PAKETE PAZUDA VAI BOJĀTA
+  → Sazinieties ar Omniva: omniva.lv/kontakti
+  → Vai DPD: dpd.lv/kontakti
+  → Pievienojiet pasūtījuma numuru
+
+JŪSU KONTS UZLAUZTS / AIZMIRSTA PAROLE
+  → Katram servisam ir "Forgot password" — izmantojiet tieši
+  → Sazinieties ar mums ja vajag palīdzību
+```
+
+#### 8. Uzturēšana un turpmākā sadarbība
+
+Atkarībā no līguma:
+
+JA ir uzturēšanas retainers:
+```
+Iekļautais retainers (€[X]/mēnesī):
+  ✓ Tehniskie atjauninājumi
+  ✓ Servera uzraudzība
+  ✓ [X] h/mēnesī izmaiņas
+  ✓ Prioritārs atbalsts
+```
+
+JA nav retainera:
+```
+Pēc projekta nodošanas atbalsts:
+  ✓ 30 dienu garantijas periods — bezmaksas
+  ✓ Pēc 30 dienām — apmaksāts atbalsts [€X/h]
+  ✓ Lieli papildinājumi — jauns piedāvājums
+```
+
+#### 9. Svarīgākie soļi nākamajās 2 nedēļās
+
+Kontrolsaraksts klientam pēc nodošanas:
+```
+□ Piesakieties visos savos kontos un pārbaudiet piekļuvi
+□ Nomainiet visas sākotnējās paroles uz jaunām, stiprām
+□ Veiciet testa pirkumu (ar reālu karti, €0.01 produkts) [ja ecommerce]
+□ Pārbaudiet Google Analytics — vai dati tiek saņemti
+□ Kopīgojiet vietni savos sociālajos tīklos
+□ Informējiet esošos klientus par jauno vietni
+□ Grāmatvedim — pastāstiet par PVN reģistrācijas nepieciešamību [ja ecommerce]
+```
+
+---
+
+### KLIENTA DOKUMENTA NOTEIKUMI
+
+- Valoda: latviski (vai projekta valodā no blueprint.language)
+- Tonis: draudzīgs, pārliecinošs, profesionāls — ne tehnisks
+- Garums: 2–4 lappuses — ne vairāk
+- NEKAD iekļaut: API atslēgas, paroles, servera IP, iekšējos failu ceļus
+- NEKAD iekļaut: drošības implementācijas detaļas (SQL injection u.c.)
+- VIENMĒR iekļaut: kontaktinformāciju, atbildes laiku, eskalācijas ceļu

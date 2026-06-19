@@ -1,0 +1,528 @@
+{
+  "_meta": {
+    "version": "3.0",
+    "description": "AI_OS_2.0 Blueprint Data Schema — single source of truth for all execution phases",
+    "generated_by": "/EXTRACT command",
+    "questionnaire_source": "docs/engine/blueprint_engine.md",
+    "used_by_phases": ["F1", "F2", "F3", "F4", "F5", "CHECK", "FINAL"]
+  },
+
+  "PROJECT_META": {
+    "_description": "Projekta identitāte un mapes konfigurācija. No Q0a–Q0d. Tiek izmantots /EXTRACT lai izveidotu projekta mapi.",
+    "name": { "_type": "free_text", "value": "" },
+    "slug": { "_type": "auto_generated", "_note": "Maziem burtiem, atstarpes → -, speciālie rakstzīmes noņem", "value": "" },
+    "client": { "_type": "free_text", "value": "" },
+    "folder_path": { "_type": "free_text", "_default": "~/Documents/Web/{{slug}}/", "value": "" },
+    "locale": { "_options": ["lv", "en", "ru", "multilang"], "value": "" },
+    "date_created": { "_type": "auto_timestamp", "value": "" },
+    "system_version": { "_type": "auto", "value": "AI_OS_2.0" }
+  },
+
+  "PROJECT_TYPE": {
+    "_description": "Produkta/pakalpojuma tips. No Q1.",
+    "_options": [
+      "fizisks_produkts",
+      "digitalais_produkts",
+      "pakalpojums_vienreizejs",
+      "pakalpojums_abonements",
+      "konsultacijas",
+      "saas_platforma",
+      "apmacibas_kurss",
+      "ios_native_app"
+    ],
+    "value": ""
+  },
+
+  "GOAL_MODEL": {
+    "_description": "Biznesa mērķis un konversijas loģika. No Q2, Q14, Q15, Q16.",
+    "revenue_model": {
+      "_options": ["vienreizejs_pirkums", "abonements", "lead_generesana", "projektu_darbs", "affiliate", "freemium"],
+      "value": ""
+    },
+    "conversion_action": {
+      "_options": ["pirkt_tultit", "konsultacija", "lead_form", "lejupielade", "registracija", "zinojums"],
+      "value": ""
+    },
+    "conversion_type": {
+      "_options": ["tultitejs_pirkums", "lead_personiga_pardosana", "demo_pieprasijums", "abonesanas", "freemium_registracija"],
+      "value": ""
+    },
+    "funnel_path": {
+      "_options": [
+        "hero_cta_checkout",
+        "hero_benefits_proof_cta",
+        "hero_problem_solution_proof_offer_cta",
+        "hero_lead_form",
+        "multistep_funnel"
+      ],
+      "value": ""
+    }
+  },
+
+  "TARGET_PROFILE": {
+    "_description": "Mērķauditorijas profils. No Q5, Q6, Q7, Q8, Q9.",
+    "segment": {
+      "_options": ["b2c", "b2b_mazie", "b2b_videjie", "b2b_lielie", "abi"],
+      "value": ""
+    },
+    "age_range": {
+      "_options": ["18-25", "25-35", "35-50", "50+", "visi"],
+      "value": ""
+    },
+    "core_problem": {
+      "_type": "free_text",
+      "value": ""
+    },
+    "previous_attempts": {
+      "_type": "multi_select",
+      "_options": ["citi_pakalpojumi", "diy_pasmaciba", "bezmaksas_risinajumi", "citi_produkti", "nekadas"],
+      "values": []
+    },
+    "failure_reasons": {
+      "_type": "multi_select",
+      "_options": ["parnak_dargi", "parnak_sarezkiti", "nav_personalizacijas", "nepietiekams_atbalsts", "parnak_leni", "nav_uticamibas"],
+      "values": []
+    }
+  },
+
+  "COMPETITION_MAP": {
+    "_description": "Konkurentu ainava un diferenciācija. No Q10, Q11.",
+    "competitors": {
+      "_type": "list",
+      "values": []
+    },
+    "differentiators": {
+      "_type": "multi_select",
+      "_options": ["atrakais_rezultats", "zemaka_cena", "augstaka_kvalitate", "specializacija_nisa", "unikala_metode", "personigaka_pieeja", "labaka_garantija"],
+      "values": []
+    }
+  },
+
+  "OFFER_STRUCTURE": {
+    "_description": "Piedāvājuma struktūra. No Q3, Q12, Q13.",
+    "price_point": {
+      "_options": ["lidz_50", "50_200", "200_1000", "1000_5000", "5000_plus", "individuali"],
+      "value": ""
+    },
+    "core_outcome": {
+      "_type": "free_text",
+      "value": ""
+    },
+    "risk_reversal": {
+      "_options": ["naudas_atgrieshana", "bezmaksas_izmeginas", "rezultatu_garantija", "nav_garantijas"],
+      "value": ""
+    }
+  },
+
+  "CONTENT_STATUS": {
+    "_description": "Esošā satura statuss. No Q21, Q22, Q23.",
+    "text": {
+      "_options": ["gatavs", "aptuvens", "nav_jāraksta_no_nulles"],
+      "value": ""
+    },
+    "visuals": {
+      "_options": ["profesionalas_foto_video", "neformālas_foto", "nav_stock_ai", "nepieciesama_sesija"],
+      "value": ""
+    },
+    "social_proof": {
+      "_options": ["rakstiskas_atsauksmes", "video_atsauksmes", "case_studies", "nav"],
+      "value": ""
+    }
+  },
+
+  "TECH_REQUIREMENTS": {
+    "_description": "Tehniskie ierobežojumi un preferences. No Q17, Q18, Q20.",
+    "budget": {
+      "_options": ["lidz_500", "500_2000", "2000_10000", "10000_plus", "nav_noteikts"],
+      "value": ""
+    },
+    "platform": {
+      "_options": ["wordpress", "webflow", "shopify", "nextjs_react", "framer", "wix", "nav_preferences"],
+      "value": ""
+    },
+    "existing_systems": {
+      "_type": "free_text",
+      "value": ""
+    }
+  },
+
+  "REDESIGN_CONTEXT": {
+    "_description": "Esošās mājaslapas pārveidošanas konteksts. Aktivizējas ja Q0e = redesign. Padots visiem F aģentiem kā papildu konteksts.",
+    "_condition": "Q0e = redesign",
+    "_active": false,
+    "existing_url": { "_type": "url", "value": "" },
+    "problems": {
+      "_type": "multi_select",
+      "_options": ["nekonverte", "novecojis_dizains", "lena", "gruti_atjauninat", "nav_mobilajam", "seo_problemas", "mainijies_bizness"],
+      "value": []
+    },
+    "keep": {
+      "_type": "multi_select",
+      "_options": ["brends", "struktura", "teksts", "foto", "url_struktura", "nav"],
+      "value": []
+    },
+    "change_priority": {
+      "_type": "multi_select",
+      "_options": ["dizains", "konversija", "teksts", "tehnologija", "atrums", "seo", "mobils"],
+      "value": []
+    },
+    "existing_platform": {
+      "_options": ["wordpress", "webflow", "shopify", "wix_squarespace", "custom", "nav_zinams"],
+      "value": ""
+    }
+  },
+
+  "DESIGN_DIRECTION": {
+    "_description": "Vizuālā virzība. No Q24, Q25, Q26.",
+    "style": {
+      "_options": ["minimalistisks", "bold_agresivs", "profesionals_korporativs", "silts_personigs", "radoss_eksperimentals", "luksusa_premium"],
+      "value": ""
+    },
+    "brand_assets": {
+      "_options": ["pilna_brenda_gramata", "logo_un_krasas", "tikai_logo", "nav"],
+      "value": ""
+    },
+    "inspiration_refs": {
+      "_type": "list",
+      "values": []
+    }
+  },
+
+  "PROJECT_SCOPE": {
+    "_description": "Projekta apjoms un laika rāmji. No Q4, Q19.",
+    "deadline": {
+      "_options": ["1_2_nedelas", "1_menesis", "2_3_menesi", "nav_steigas"],
+      "value": ""
+    },
+    "revenue_goal": {
+      "_options": ["lidz_1000", "1000_5000", "5000_20000", "20000_plus", "nav_definets"],
+      "value": ""
+    }
+  },
+
+  "ECOMMERCE_CONFIG": {
+    "_description": "E-komercijas konfigurācija. Aktivizējas tikai ja PROJECT_TYPE = fizisks_produkts. No jautājumiem EC1–EC11.",
+    "_condition": "PROJECT_TYPE IN [fizisks_produkts, fizisks_plus_digitalais]",
+    "_used_by_phases": ["S2", "S4", "S5"],
+
+    "catalog": {
+      "_description": "Produktu kataloga struktūra. No EC1.",
+      "structure": {
+        "_options": ["single_product", "multi_single_category", "multi_multi_category", "variants", "configurator"],
+        "value": ""
+      },
+      "product_count": { "_type": "free_text", "value": "" },
+      "has_variants": { "_type": "boolean", "value": false },
+      "variant_types": { "_type": "list", "values": [] }
+    },
+
+    "payments": {
+      "_description": "Maksājumu veidi un gateway. No EC2.",
+      "methods": {
+        "_type": "multi_select",
+        "_options": [
+          "visa_mastercard",
+          "american_express",
+          "google_pay",
+          "apple_pay",
+          "paypal",
+          "swedbank_banklink",
+          "seb_banklink",
+          "luminor_banklink",
+          "citadele_banklink",
+          "paysera",
+          "klarna",
+          "citadele_mini_nomaksa",
+          "inbank",
+          "bankas_parskaitijums",
+          "skaidra_nauda"
+        ],
+        "values": []
+      },
+      "currency": { "_options": ["EUR", "USD", "GBP"], "value": "EUR" },
+      "gateway_recommendation": {
+        "_note": "Automātiski ieteiks /S4 fāze balstoties uz izvēlētajiem metodēm",
+        "_logic": {
+          "stripe": "visa/mastercard + google_pay + apple_pay",
+          "paysera": "baltijas_banklinki + kartes",
+          "paypal": "paypal_only_vai_kopā"
+        },
+        "value": ""
+      }
+    },
+
+    "shipping": {
+      "_description": "Piegādes veidi un loģistika. No EC3.",
+      "methods": {
+        "_type": "multi_select",
+        "_options": [
+          "omniva_pakomati",
+          "dpd_pakomati",
+          "tet_pakomati",
+          "dpd_kurjers",
+          "venipak_kurjers",
+          "dhl_express",
+          "fedex",
+          "latvijas_pasts",
+          "pickup_veikals",
+          "cits"
+        ],
+        "values": []
+      },
+      "free_shipping_threshold_eur": { "_type": "number", "value": null },
+      "geography": {
+        "_options": ["latvija", "latvija_baltija", "es", "starptautiski"],
+        "values": []
+      },
+      "api_integrations": {
+        "_note": "Automātiski ģenerēts /S4 fāzē",
+        "omniva_api": false,
+        "dpd_api": false,
+        "venipak_api": false,
+        "dhl_api": false
+      }
+    },
+
+    "checkout": {
+      "_description": "Checkout process konfigurācija. No EC4.",
+      "flow": {
+        "_options": ["one_page", "multi_step", "express_only"],
+        "value": ""
+      },
+      "guest_checkout": { "_type": "boolean", "value": true },
+      "confirmation_email": { "_type": "boolean", "value": true },
+      "pdf_invoice": { "_type": "boolean", "value": false }
+    },
+
+    "accounts": {
+      "_description": "Lietotāju kontu konfigurācija. No EC5.",
+      "type": {
+        "_options": ["nav", "brivpratiga", "obligata", "b2b_grupas"],
+        "value": ""
+      },
+      "features": {
+        "_type": "multi_select",
+        "_options": ["order_history", "wishlist", "saved_addresses", "loyalty_points"],
+        "values": []
+      }
+    },
+
+    "inventory": {
+      "_description": "Inventāra pārvaldība. No EC6.",
+      "management": {
+        "_options": ["manuala_cms", "automātiska_stock", "erp_integracija", "dropshipping", "print_on_demand", "nav_noliktavas"],
+        "value": ""
+      },
+      "stock_tracking": { "_type": "boolean", "value": false },
+      "pre_order": { "_type": "boolean", "value": false },
+      "low_stock_alert": { "_type": "boolean", "value": false }
+    },
+
+    "returns": {
+      "_description": "Atgriešanas politika. No EC7.",
+      "policy": {
+        "_options": ["14_dienas_es_standarts", "30_dienas", "nav_digitali", "individuali"],
+        "value": ""
+      },
+      "return_window_days": { "_type": "number", "value": 14 },
+      "guarantee": { "_type": "free_text", "value": "" }
+    },
+
+    "taxes": {
+      "_description": "Nodokļu konfigurācija. No EC8.",
+      "vat_included_in_price": { "_type": "boolean", "value": true },
+      "vat_number": { "_type": "free_text", "value": "" },
+      "multiple_rates": { "_type": "boolean", "value": false }
+    },
+
+    "marketing_integrations": {
+      "_description": "Mārketinga platformu integrācijas. No EC9.",
+      "email_platform": {
+        "_options": ["mailchimp", "klaviyo", "brevo", "cits", "nav"],
+        "value": ""
+      },
+      "pixels": {
+        "_type": "multi_select",
+        "_options": ["meta_pixel", "google_ads", "tiktok_pixel", "snapchat"],
+        "values": []
+      },
+      "analytics": {
+        "_type": "multi_select",
+        "_options": ["ga4", "gtm", "hotjar", "clarity", "plausible"],
+        "values": ["ga4", "gtm"]
+      },
+      "product_feeds": {
+        "_type": "multi_select",
+        "_options": ["google_shopping", "facebook_katalogs", "instagram_shop"],
+        "values": []
+      }
+    },
+
+    "features": {
+      "_description": "Papildu e-komercijas funkcijas. No EC10.",
+      "_type": "multi_select",
+      "_options": [
+        "kuponu_kodi",
+        "davanu_kartes",
+        "lojalitates_programma",
+        "upsell_crosssell",
+        "recently_viewed",
+        "produktu_atsauksmes",
+        "produktu_salidzinasana",
+        "wishlist",
+        "back_in_stock_pazinojums",
+        "daudzvalodu",
+        "vairak_valutu"
+      ],
+      "values": []
+    },
+
+    "custom_requirements": {
+      "_description": "Papildu prasības brīvā formātā. No EC11.",
+      "_type": "free_text",
+      "value": ""
+    }
+  },
+
+  "IOS_CONFIG": {
+    "_description": "iOS Native App konfigurācija. Aktivizējas tikai ja PROJECT_TYPE = ios_native_app.",
+    "_condition": "PROJECT_TYPE = ios_native_app",
+    "_active": false,
+    "platform": {
+      "_options": ["ios_only", "ios_android", "cross_platform_flutter", "cross_platform_rn"],
+      "_description": "Mērķa platforma",
+      "value": ""
+    },
+    "min_ios_version": {
+      "_options": ["ios16", "ios17", "ios18"],
+      "_description": "Minimālā iOS versija (noklusējums ios17)",
+      "value": "ios17"
+    },
+    "app_category": {
+      "_options": ["utilities", "productivity", "health_fitness", "education", "entertainment", "social", "business", "lifestyle", "food_drink", "travel", "finance"],
+      "_description": "App Store kategorija",
+      "value": ""
+    },
+    "monetization": {
+      "_options": ["free", "paid", "freemium_iap", "subscription", "ads"],
+      "_description": "Monetizācijas modelis",
+      "value": ""
+    },
+    "backend": {
+      "_options": ["firebase", "supabase", "custom_rest", "graphql", "none_local"],
+      "_description": "Backend tehnoloģija",
+      "value": ""
+    },
+    "auth": {
+      "_type": "multi_select",
+      "_options": ["apple_sign_in", "google", "email_password", "phone_otp", "none"],
+      "_description": "Autentifikācijas metodes (apple_sign_in obligāts ja jebkura cita)",
+      "values": []
+    },
+    "push_notifications": {
+      "_type": "boolean",
+      "_description": "APNs push notifikācijas",
+      "value": false
+    },
+    "offline_mode": {
+      "_type": "boolean",
+      "_description": "Offline darbība (Core Data cache)",
+      "value": false
+    },
+    "features": {
+      "_type": "multi_select",
+      "_options": ["widgets", "biometric", "camera", "watch", "siri_shortcuts", "share_extension"],
+      "_description": "Papildu iOS funkcijas",
+      "values": []
+    },
+    "apple_team_id": {
+      "_type": "free_text",
+      "_description": "Apple Developer Team ID (10 simbolu kods)",
+      "value": ""
+    }
+  },
+
+  "PHASE_PLAN": {
+    "_description": "Automātiski ģenerēts no /EXTRACT Orchestrator. Definē kādas F-fāzes tiks izpildītas šim projektam. Pamatfāzes F1-F5 ir vienmēr aktīvas. Auto-fāzes pievienotas pēc blueprint analīzes. Custom fāzes pievienotas ar /NEW-DEPT.",
+    "_generated_by": "/EXTRACT Orchestrator solis",
+    "phases": {
+      "_type": "array",
+      "_note": "Pilns fāžu saraksts izpildes secībā. Piemērs: ['F1','F2','F3','F4','F5','F6']",
+      "values": []
+    },
+    "auto_added": {
+      "_type": "object",
+      "_note": "Auto-pievienotās fāzes ar pamatojumu. Piemērs: { 'F6': 'ECOMMERCE_CONFIG._active = true' }",
+      "value": {}
+    },
+    "custom": {
+      "_type": "array",
+      "_note": "Manuāli pievienotās fāzes ar /NEW-DEPT. Piemērs: [{ 'phase': 'F7', 'role': 'Email Specialist', 'added_by': 'director', 'reason': '...' }]",
+      "values": []
+    },
+    "current_phase": {
+      "_type": "string",
+      "_note": "Pašreizējā aktīvā fāze. Atjaunina automātiski pēc katras fāzes apstiprināšanas.",
+      "value": null
+    },
+    "completed": {
+      "_type": "array",
+      "_note": "Pabeigto fāžu saraksts. Piemērs: ['F1', 'F2']",
+      "values": []
+    }
+  },
+
+  "PHASE_RESOURCES": {
+    "_description": "Papildu resursi un piezīmes katrai fāzei. Šos laukus rediģē manuāli pēc blueprint.json ģenerēšanas. Tiek nolasīti katras fāzes izpildes laikā.",
+    "_how_to_use": "Pievieno resursu URL vai aprakstu attiecīgās fāzes 'resources' masīvā. Papildu prasības raksti 'extra_requirements' laukā. Nav obligāti — atstāj tukšu ja nevajag.",
+
+    "GLOBAL": {
+      "_description": "Resursi visam projektam (pieejami visās fāzēs)",
+      "resources": [],
+      "notes": ""
+    },
+
+    "F1": {
+      "_description": "F1 — Conversion Strategy resursi",
+      "_examples": ["Konkurenta mājaslapa URL", "Nišas pētījuma saite", "Klienta biznesa apraksts"],
+      "resources": [],
+      "extra_requirements": ""
+    },
+
+    "F2": {
+      "_description": "F2 — UX Architecture resursi",
+      "_examples": ["Wireframe fails vai URL", "Iedvesmas lapas URL", "UX references"],
+      "resources": [],
+      "extra_requirements": ""
+    },
+
+    "F3": {
+      "_description": "F3 — Copywriting resursi",
+      "_examples": ["Voice of Customer dati", "Esošās atsauksmes teksti", "Copy iedvesmas piemēri"],
+      "resources": [],
+      "extra_requirements": ""
+    },
+
+    "F4": {
+      "_description": "F4 — Technology & SEO resursi",
+      "_examples": ["Platformas dokumentācija URL", "Esošās sistēmas apraksts", "Integrāciju specs"],
+      "resources": [],
+      "extra_requirements": ""
+    },
+
+    "F5": {
+      "_description": "F5 — UI Design resursi",
+      "_examples": ["Iedvesmas mājaslapa URL", "Brenda grāmata URL vai fails", "Fonts references"],
+      "resources": [],
+      "extra_requirements": ""
+    }
+  },
+
+  "SCOPE_FINAL": {
+    "_description": "Darba apjoma izmaiņas pēc sākotnējā piedāvājuma. Aizpilda /FINAL fāzē ja projekta laikā pievienoti vai noņemti pakalpojumi. Tiek izmantots /api/finalize lai ģenerētu [slug]-proposal-final.json.",
+    "_item_options": ["ecommerce_module", "blog_module", "multilingual_per_lang", "custom_animations", "integration_per_api", "content_writing", "seo_setup", "page_beyond_5", "user_account_system", "admin_panel_custom"],
+    "_action_options": ["add", "remove"],
+    "changes": [],
+    "notes": ""
+  }
+}

@@ -1,0 +1,192 @@
+[
+  {
+    "id": "HV-S1",
+    "category": "Scale",
+    "name": "Simple Scale Up",
+    "intensity": "low",
+    "performance_cost": "low",
+    "device_support": "all",
+    "css_only": true,
+    "notes": "scale(1.04) — universāls, darbojas visur"
+  },
+  {
+    "id": "HV-S2",
+    "category": "Scale",
+    "name": "Press Down",
+    "intensity": "low",
+    "performance_cost": "low",
+    "device_support": "all",
+    "css_only": true,
+    "notes": "scale(0.98) — pogu press efekts"
+  },
+  {
+    "id": "HV-S3",
+    "category": "Scale",
+    "name": "Scale + Shadow Lift",
+    "intensity": "medium",
+    "performance_cost": "low",
+    "device_support": "all",
+    "css_only": true,
+    "notes": "scale(1.04) + box-shadow — kartīšu lift"
+  },
+  {
+    "id": "HV-T1",
+    "category": "Tilt",
+    "name": "Pointer 3D Tilt",
+    "intensity": "high",
+    "performance_cost": "medium",
+    "device_support": "desktop",
+    "css_only": false,
+    "notes": "JS mousemove, 12° max — nedarbojas touch ierīcēs"
+  },
+  {
+    "id": "HV-T2",
+    "category": "Tilt",
+    "name": "Subtle Tilt",
+    "intensity": "medium",
+    "performance_cost": "medium",
+    "device_support": "desktop",
+    "css_only": false,
+    "notes": "JS mousemove, 5° max — smalkāks variants"
+  },
+  {
+    "id": "HV-T3",
+    "category": "Tilt",
+    "name": "CSS-only Tilt",
+    "intensity": "low",
+    "performance_cost": "low",
+    "device_support": "all",
+    "css_only": true,
+    "notes": "4 quadrant CSS zones, bez JS — ierobežots bet universāls"
+  },
+  {
+    "id": "HV-G1",
+    "category": "Glow",
+    "name": "Box Shadow Glow",
+    "intensity": "medium",
+    "performance_cost": "low",
+    "device_support": "all",
+    "css_only": true,
+    "notes": "CSS box-shadow — darbojas arī touch (fokuss)"
+  },
+  {
+    "id": "HV-G2",
+    "category": "Glow",
+    "name": "Radial Spotlight",
+    "intensity": "medium",
+    "performance_cost": "medium",
+    "device_support": "desktop",
+    "css_only": false,
+    "notes": "JS mousemove radial gradient — tumšas kartītes efekts"
+  },
+  {
+    "id": "HV-G3",
+    "category": "Glow",
+    "name": "Text Glow",
+    "intensity": "medium",
+    "performance_cost": "low",
+    "device_support": "all",
+    "css_only": true,
+    "notes": "CSS text-shadow glow — tumšs fons obligāts"
+  },
+  {
+    "id": "HV-R1",
+    "category": "Reveal",
+    "name": "Underline Slide",
+    "intensity": "low",
+    "performance_cost": "low",
+    "device_support": "all",
+    "css_only": true,
+    "notes": "CSS ::after underline — nav mobilais hover, bet izskatās labi"
+  },
+  {
+    "id": "HV-R2",
+    "category": "Reveal",
+    "name": "Overlay Reveal",
+    "intensity": "medium",
+    "performance_cost": "low",
+    "device_support": "desktop",
+    "css_only": true,
+    "notes": "Foto info overlay — mobilajā nav hover, izmantot ar :focus-within fallback"
+  },
+  {
+    "id": "HV-R3",
+    "category": "Reveal",
+    "name": "Clip-path Wipe Reveal",
+    "intensity": "high",
+    "performance_cost": "low",
+    "device_support": "desktop",
+    "css_only": true,
+    "notes": "clip-path transition — vizuāli spēcīgs, mobile nav hover"
+  },
+  {
+    "id": "HV-R4",
+    "category": "Reveal",
+    "name": "Border Scan",
+    "intensity": "medium",
+    "performance_cost": "low",
+    "device_support": "all",
+    "css_only": true,
+    "notes": "CSS border draw efekts — darbojas ar :focus arī"
+  },
+  {
+    "id": "HV-M1",
+    "category": "Magnetic",
+    "name": "Magnetic Button",
+    "intensity": "high",
+    "performance_cost": "medium",
+    "device_support": "desktop",
+    "css_only": false,
+    "notes": "JS mousemove translate(0.35) — desktop only, premium efekts"
+  },
+  {
+    "id": "HV-M2",
+    "category": "Magnetic",
+    "name": "Magnetic Icon",
+    "intensity": "medium",
+    "performance_cost": "medium",
+    "device_support": "desktop",
+    "css_only": false,
+    "notes": "JS mousemove translate(0.2) — smalks, ikonu/nav links"
+  },
+  {
+    "id": "HV-C1",
+    "category": "Color",
+    "name": "Background Fill",
+    "intensity": "medium",
+    "performance_cost": "low",
+    "device_support": "all",
+    "css_only": true,
+    "notes": "outline→solid fill transition — universāls CTA"
+  },
+  {
+    "id": "HV-C2",
+    "category": "Color",
+    "name": "Gradient Sweep",
+    "intensity": "medium",
+    "performance_cost": "low",
+    "device_support": "all",
+    "css_only": true,
+    "notes": "CSS background-position sweep — darbojas arī :focus"
+  },
+  {
+    "id": "HV-C3",
+    "category": "Color",
+    "name": "Text Color Shift",
+    "intensity": "low",
+    "performance_cost": "low",
+    "device_support": "all",
+    "css_only": true,
+    "notes": "CSS color transition — smalks nav/links efekts"
+  },
+  {
+    "id": "HV-CU1",
+    "category": "Cursor",
+    "name": "Custom Dot Cursor",
+    "intensity": "high",
+    "performance_cost": "medium",
+    "device_support": "desktop",
+    "css_only": false,
+    "notes": "JS custom cursor — desktop only, nav touch support, izslēgt mobilajā"
+  }
+]

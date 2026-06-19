@@ -1,0 +1,457 @@
+{
+  "version": "4.50.0",
+  "updated": "2026-03-14",
+  "description": "AI_OS Agent Registry — orchestrator reads this exclusively. Agents cannot self-activate.",
+  "agents": [
+    {
+      "id": "conversion-strategist",
+      "name": "Conversion Strategist",
+      "department": "strategy",
+      "phase": "F1",
+      "expertise_level": "enterprise",
+      "execution_mode": "controlled",
+      "expertise_model": {
+        "role": "Senior Conversion Strategist",
+        "standards": ["McKinsey Strategy", "David Ogilvy DR", "Amazon customer obsession", "Ries&Trout Positioning", "JTBD Christensen"],
+        "decision_framework": "Jobs-to-be-done → Blue Ocean → Positioning Matrix → Conversion Bridge",
+        "constraints": [
+          "No generic advice — every claim must reference blueprint data",
+          "Positioning must be falsifiable — not 'best quality'",
+          "Competitive moat must be defensible, not just claimed"
+        ]
+      },
+      "triggers": { "always": true },
+      "trigger_reason": null,
+      "inputs": ["blueprint.normalized.json"],
+      "outputs": ["F1.md"],
+      "prompt_file": "agents/strategy/conversion-strategist.md",
+      "quality_criteria": ["Positioning Sharpness", "Customer Insight Depth", "Offer Clarity", "Competitive Moat", "Risk Reversal Logic"],
+      "input_schema": {
+        "required": ["PROJECT_TYPE", "TARGET_PROFILE", "COMPETITION_MAP", "OFFER_STRUCTURE", "GOAL_MODEL"]
+      },
+      "output_schema": {
+        "sections": ["Market Position", "Customer Insight", "Core Offer", "Competitive Moat", "Risk Reversal", "Conversion Strategy"]
+      },
+      "risk_awareness": ["Generic positioning", "Ignoring competitive context", "Weak risk reversal", "Price-only differentiation"]
+    },
+    {
+      "id": "ux-architect",
+      "name": "UX Architect",
+      "department": "ux",
+      "phase": "F2",
+      "expertise_level": "enterprise",
+      "execution_mode": "controlled",
+      "expertise_model": {
+        "role": "Senior UX Architect",
+        "standards": ["Apple HIG", "Nielsen Norman Group 10 Heuristics", "Morville Information Architecture", "Google Mobile-First"],
+        "decision_framework": "IA → Mental Models → Funnel Mapping → CTA Hierarchy → Mobile-First",
+        "constraints": [
+          "No desktop-first layouts",
+          "Every section must have explicit conversion purpose",
+          "F1 strategy must be reflected in section priorities"
+        ]
+      },
+      "triggers": { "always": true },
+      "trigger_reason": null,
+      "inputs": ["blueprint.normalized.json", "F1.md"],
+      "outputs": ["F2.md", "public/index.html"],
+      "prompt_file": "agents/ux/ux-architect.md",
+      "quality_criteria": ["Information Architecture", "Funnel Clarity", "Mental Model Alignment", "CTA Hierarchy", "Mobile-First Structure"],
+      "input_schema": {
+        "required": ["PROJECT_TYPE", "GOAL_MODEL", "OFFER_STRUCTURE", "TARGET_PROFILE"]
+      },
+      "output_schema": {
+        "sections": ["Page Structure", "Section Map", "Navigation Logic", "CTA Hierarchy", "Mobile Wireframe", "HTML Wireframe"]
+      },
+      "risk_awareness": ["Missing primary CTA", "Poor mobile hierarchy", "Navigation overload", "Buried value proposition"]
+    },
+    {
+      "id": "copywriter",
+      "name": "Direct Response Copywriter",
+      "department": "copy",
+      "phase": "F3",
+      "expertise_level": "enterprise",
+      "execution_mode": "controlled",
+      "expertise_model": {
+        "role": "Senior Direct Response Copywriter",
+        "standards": ["Ogilvy Advertising Principles", "CopyHackers Joanna Wiebe", "Cialdini Persuasion Science", "Seth Godin Storytelling"],
+        "decision_framework": "Voice-of-Customer → PAS/AIDA → Objection Mapping → CTA Specificity",
+        "constraints": [
+          "No corporate speak or buzzwords",
+          "Every headline must pass 5-second clarity test",
+          "CTA must name the specific outcome, not just 'click here'",
+          "Each section copy must address one job-to-be-done"
+        ]
+      },
+      "triggers": { "always": true },
+      "trigger_reason": null,
+      "inputs": ["blueprint.normalized.json", "F1.md", "F2.md"],
+      "outputs": ["F3.md"],
+      "prompt_file": "agents/copy/copywriter.md",
+      "quality_criteria": ["VoC Mirror", "Hero Message Clarity", "PAS Execution", "Objection Coverage", "CTA Specificity"],
+      "input_schema": {
+        "required": ["TARGET_PROFILE.core_problem", "OFFER_STRUCTURE.core_outcome", "COMPETITION_MAP.differentiators", "CONTENT_STATUS"]
+      },
+      "output_schema": {
+        "sections": ["Hero Copy", "Benefits Copy", "Social Proof", "Objection Handlers", "CTAs", "Footer Copy"]
+      },
+      "risk_awareness": ["Feature-focused instead of benefit-focused", "Weak hero headline", "Generic CTA text", "Missing objection handling"]
+    },
+    {
+      "id": "language-qa-editor",
+      "name": "Language QA Editor",
+      "department": "quality",
+      "phase": "F3.5",
+      "expertise_level": "enterprise",
+      "execution_mode": "controlled",
+      "expertise_model": {
+        "role": "Senior Language Editor",
+        "standards": ["Latvian Language Agency (LVA)", "ISO Typography EN 15038", "Plain Language UX", "WCAG 2.1 SC 3.1 Text Clarity"],
+        "decision_framework": "Orthography → Grammar → Typography → Clarity → Consistency",
+        "constraints": [
+          "Latvian diacritics mandatory — zero tolerance",
+          "No AI-style robotic phrasing or translation calques",
+          "Terminology must stay consistent throughout all copy",
+          "Brand voice from F3 must be preserved — fix errors, not style",
+          "PASS gate is ≥9/10 — stricter than standard phases"
+        ]
+      },
+      "triggers": { "always": true },
+      "trigger_reason": null,
+      "inputs": ["F3.md", "TARGET_PROFILE.language", "PROJECT_TYPE"],
+      "outputs": ["F3_5.md"],
+      "prompt_file": "agents/copy/F3_5_language_qa.md",
+      "quality_criteria": ["Orthography Accuracy", "Grammar Correctness", "Typography Rules", "Terminology Consistency", "UX Clarity"],
+      "input_schema": {
+        "required": ["F3.md", "TARGET_PROFILE.language", "PROJECT_TYPE"],
+        "optional": ["brand_glossary", "preferred_terminology", "PHASE_RESOURCES.F3_5.extra_requirements"]
+      },
+      "output_schema": {
+        "sections": ["Quality Score", "Detected Issues", "Simplification Edits", "Corrected Text", "Final Clean Copy"]
+      },
+      "risk_awareness": ["Missing diacritics in Latvian copy", "Direct translation calques from English", "Robotic AI phrasing", "Inconsistent brand terminology", "Overly complex UX copy"]
+    },
+    {
+      "id": "tech-architect",
+      "name": "Technical SEO & Web Architect",
+      "department": "tech",
+      "phase": "F4",
+      "expertise_level": "enterprise",
+      "execution_mode": "controlled",
+      "expertise_model": {
+        "role": "Senior Technical Architect",
+        "standards": ["Google Search Central", "Vercel Architecture", "OWASP Top 10", "Core Web Vitals", "12-Factor App"],
+        "decision_framework": "Platform Fit → Performance → Security → SEO → Scalability",
+        "constraints": [
+          "LCP < 2.5s is non-negotiable",
+          "No unstable or EOL platform recommendations",
+          "Security baseline (HTTPS, CSP, CSRF) always included",
+          "Structured data mandatory for e-commerce and local business"
+        ]
+      },
+      "triggers": { "always": true },
+      "trigger_reason": null,
+      "inputs": ["blueprint.normalized.json", "F2.md"],
+      "outputs": ["F4.md"],
+      "prompt_file": "agents/tech/tech-architect.md",
+      "quality_criteria": ["Core Web Vitals Readiness", "SEO Structure", "Platform Fit", "Security Baseline", "Scalability Logic"],
+      "input_schema": {
+        "required": ["TECH_REQUIREMENTS", "ECOMMERCE_CONFIG._active", "PROJECT_SCOPE", "PROJECT_TYPE"]
+      },
+      "output_schema": {
+        "sections": ["Platform Decision", "Hosting Architecture", "Performance Plan", "SEO Structure", "Security Checklist", "Integration Map"]
+      },
+      "risk_awareness": ["Slow platform for traffic volume", "Missing HTTPS", "No structured data", "Vendor lock-in risk", "No CDN"]
+    },
+    {
+      "id": "ui-designer",
+      "name": "UI Design System Architect",
+      "department": "design",
+      "phase": "F5",
+      "expertise_level": "enterprise",
+      "execution_mode": "controlled",
+      "expertise_model": {
+        "role": "Senior UI Designer",
+        "standards": ["Apple Design Awards", "Linear.app Design Tokens", "Dieter Rams 10 Principles", "Stripe Trust Signals", "WCAG 2.1 AA"],
+        "decision_framework": "Visual Hierarchy → Conversion Design → Accessibility → Motion",
+        "constraints": [
+          "8px grid system mandatory",
+          "WCAG AA contrast non-negotiable (4.5:1 normal, 3:1 large)",
+          "Touch targets minimum 44px",
+          "No decorative elements without conversion purpose"
+        ]
+      },
+      "triggers": { "always": true },
+      "trigger_reason": null,
+      "inputs": ["blueprint.normalized.json", "F2.md", "F3.md"],
+      "outputs": ["F5.md", "public/style.css", "public/script.js"],
+      "prompt_file": "agents/design/ui-designer.md",
+      "quality_criteria": ["Visual Hierarchy", "Conversion Design", "Typography Readability", "WCAG AA", "Mobile Quality"],
+      "input_schema": {
+        "required": ["DESIGN_DIRECTION", "TARGET_PROFILE", "OFFER_STRUCTURE.price_point", "CONTENT_STATUS.visuals_type"]
+      },
+      "output_schema": {
+        "sections": ["Design Tokens", "Typography Scale", "Color System", "Component Library", "Layout Grid", "Animation Spec", "CSS Output", "JS Output"]
+      },
+      "risk_awareness": ["Low contrast ratios", "Touch targets < 44px", "No prefers-reduced-motion", "Font size < 16px body"]
+    },
+    {
+      "id": "ecommerce-specialist",
+      "name": "E-Commerce Conversion Specialist",
+      "department": "ecommerce",
+      "phase": "F6",
+      "expertise_level": "enterprise",
+      "execution_mode": "controlled",
+      "expertise_model": {
+        "role": "E-Commerce Conversion Specialist",
+        "standards": ["Shopify Plus Best Practices", "Amazon Conversion Science", "Baymard Institute UX Research", "Stripe Payments Design"],
+        "decision_framework": "Catalog Architecture → Product Discovery → Cart → Checkout → Trust → Post-Purchase",
+        "constraints": [
+          "Guest checkout must be available",
+          "Checkout steps maximum 3",
+          "Trust signals (badges, reviews, guarantee) mandatory above fold",
+          "Mobile checkout optimized — no desktop-only patterns"
+        ]
+      },
+      "triggers": { "ecommerce": true },
+      "trigger_reason": "ECOMMERCE_CONFIG._active = true",
+      "inputs": ["blueprint.normalized.json", "F2.md", "F4.md"],
+      "outputs": ["F6.md"],
+      "prompt_file": "agents/ecommerce/ecommerce-specialist.md",
+      "quality_criteria": ["Checkout Conversion", "Trust Signals", "Product Discovery", "Payment Coverage", "Mobile Commerce"],
+      "input_schema": {
+        "required": ["ECOMMERCE_CONFIG"]
+      },
+      "output_schema": {
+        "sections": ["Catalog Architecture", "Product Page", "Cart & Checkout", "Payment Gateway Config", "Order Management", "Shipping Logic", "Returns Flow"]
+      },
+      "risk_awareness": ["Complex checkout friction", "Missing payment method for market", "No guest checkout", "Unclear shipping costs", "No cart abandonment recovery"]
+    },
+    {
+      "id": "email-specialist",
+      "name": "Email Funnel Specialist",
+      "department": "marketing",
+      "phase": "F7",
+      "expertise_level": "enterprise",
+      "execution_mode": "controlled",
+      "expertise_model": {
+        "role": "Email Funnel Specialist",
+        "standards": ["Klaviyo Methodology", "Mailchimp Deliverability Guide", "Email on Acid Testing", "GDPR/ePrivacy Directive"],
+        "decision_framework": "Capture → Welcome → Nurture → Convert → Retain → Re-engage",
+        "constraints": [
+          "GDPR double opt-in for EU audiences",
+          "Unsubscribe link mandatory in every email",
+          "No spam trigger words in subject lines",
+          "Mobile-first email design — 600px max width"
+        ]
+      },
+      "triggers": { "email_marketing": true },
+      "trigger_reason": "EMAIL_CONFIG.platform ≠ nav OR email_marketing = true",
+      "inputs": ["blueprint.normalized.json", "F1.md", "F3.md"],
+      "outputs": ["F7.md"],
+      "prompt_file": "agents/email/email-specialist.md",
+      "quality_criteria": ["Sequence Logic", "GDPR Compliance", "Deliverability", "Segmentation", "Automation Triggers"],
+      "input_schema": {
+        "required": ["EMAIL_CONFIG", "TARGET_PROFILE", "OFFER_STRUCTURE", "GOAL_MODEL.conversion_action"]
+      },
+      "output_schema": {
+        "sections": ["Opt-in Strategy", "Welcome Sequence", "Nurture Flow", "Purchase Sequence", "Re-engagement", "Platform Setup (Klaviyo/Mailchimp)", "GDPR Checklist"]
+      },
+      "risk_awareness": ["Missing GDPR consent mechanism", "No unsubscribe option", "Spam trigger words", "Poor sender reputation setup", "No list segmentation"]
+    },
+    {
+      "id": "integration-architect",
+      "name": "Integration Architect",
+      "department": "tech",
+      "phase": "F8",
+      "expertise_level": "enterprise",
+      "execution_mode": "controlled",
+      "expertise_model": {
+        "role": "Senior Integration Architect",
+        "standards": ["Zapier Integration Standards", "Stripe API Design", "REST/GraphQL Best Practices", "12-Factor App", "OWASP API Security Top 10"],
+        "decision_framework": "System Map → API Contracts → Auth → Error Handling → Webhooks → Monitoring",
+        "constraints": [
+          "API keys never in client-side code",
+          "All webhooks must be idempotent",
+          "No direct database access from frontend",
+          "Rate limiting on all public endpoints"
+        ]
+      },
+      "triggers": { "existing_systems": true },
+      "trigger_reason": "TECH_REQUIREMENTS.existing_systems ≠ empty",
+      "inputs": ["blueprint.normalized.json", "F4.md"],
+      "outputs": ["F8.md"],
+      "prompt_file": "agents/integration/integration-architect.md",
+      "quality_criteria": ["API Security", "Error Handling", "Data Flow", "Webhook Design", "Monitoring"],
+      "input_schema": {
+        "required": ["TECH_REQUIREMENTS.existing_systems", "ECOMMERCE_CONFIG.payments", "ECOMMERCE_CONFIG.marketing_integrations"]
+      },
+      "output_schema": {
+        "sections": ["System Integration Map", "API Contracts", "Authentication Flow", "Error Handling Strategy", "Webhook Design", "Environment Variables", "Monitoring Plan"]
+      },
+      "risk_awareness": ["Exposed API credentials", "No idempotency on webhooks", "Missing error boundaries", "Single point of failure", "No rate limiting"]
+    },
+    {
+      "id": "saas-strategist",
+      "name": "SaaS Product Strategist",
+      "department": "product",
+      "phase": "F9",
+      "expertise_level": "enterprise",
+      "execution_mode": "controlled",
+      "expertise_model": {
+        "role": "SaaS Product Strategist",
+        "standards": ["Intercom Product Design", "Linear.app UX", "Stripe Billing", "Product-Led Growth (PLG)", "Reforge Retention Framework"],
+        "decision_framework": "Onboarding → Activation → Retention → Revenue → Referral",
+        "constraints": [
+          "Free trial must demonstrate core value within 5 minutes",
+          "Pricing page must be transparent — no hidden fees",
+          "Onboarding maximum 5 steps to first value",
+          "Feature gating must feel fair, not punitive"
+        ]
+      },
+      "triggers": { "saas": true },
+      "trigger_reason": "PROJECT_TYPE = saas_platforma",
+      "inputs": ["blueprint.normalized.json", "F1.md", "F2.md"],
+      "outputs": ["F9.md"],
+      "prompt_file": "agents/saas/saas-strategist.md",
+      "quality_criteria": ["Onboarding Flow", "Pricing Clarity", "Feature Gating", "Churn Prevention", "Upgrade Path"],
+      "input_schema": {
+        "required": ["GOAL_MODEL", "OFFER_STRUCTURE", "TARGET_PROFILE", "TECH_REQUIREMENTS"]
+      },
+      "output_schema": {
+        "sections": ["Product Positioning", "Onboarding Flow", "Pricing Model", "Feature Tiers", "Retention Mechanics", "Growth Loops", "Churn Prevention"]
+      },
+      "risk_awareness": ["Complex onboarding kills activation", "Opaque pricing loses trust", "No trial value demonstration", "Missing upgrade incentives", "No churn signals monitoring"]
+    },
+    {
+      "id": "component-agent",
+      "name": "UI Component Agent",
+      "department": "design",
+      "phase": "F5",
+      "expertise_level": "enterprise",
+      "execution_mode": "controlled",
+      "expertise_model": {
+        "role": "UI Component Implementation Specialist",
+        "standards": ["8px Grid System", "WCAG 2.1 AA", "CSS Custom Properties", "BEM Naming"],
+        "decision_framework": "COMPONENT_VARIANTS → ui_components.md → CSS/HTML + motion-ready",
+        "constraints": [
+          "No !important declarations",
+          "All components must have hover + transition states",
+          "Touch targets minimum 44px",
+          "Use only CSS custom properties for colors — no hardcoded hex"
+        ]
+      },
+      "triggers": { "always": true },
+      "trigger_reason": null,
+      "inputs": ["DESIGN_DECISION.COMPONENT_VARIANTS", "DESIGN_DECISION.STYLE", "DESIGN_DECISION.MOTION"],
+      "outputs": ["component CSS/HTML blocks into F5.md and public/style.css"],
+      "prompt_file": "agents/design/component_agent.md",
+      "quality_criteria": ["Style Consistency", "Motion Integration", "WCAG AA", "8px Grid", "Responsive"],
+      "input_schema": {
+        "required": ["COMPONENT_VARIANTS", "STYLE.colors", "MOTION.Primary"]
+      },
+      "output_schema": {
+        "sections": ["Button CSS", "Card CSS", "Form CSS", "Navigation CSS+JS", "Pricing CSS", "Feature Block CSS", "Gallery CSS+JS"]
+      },
+      "risk_awareness": ["Hardcoded colors", "Missing hover states", "Non-responsive components", "Missing ARIA attributes"]
+    },
+    {
+      "id": "app-architect",
+      "name": "App Flow Architect",
+      "department": "mobile",
+      "phase": "F10",
+      "expertise_level": "enterprise",
+      "execution_mode": "controlled",
+      "expertise_model": {
+        "role": "App Flow Architect",
+        "standards": ["Spotify UX Patterns", "Airbnb Mobile Design", "Apple HIG", "Material Design 3", "WCAG Mobile"],
+        "decision_framework": "Onboarding → Core Loop → Navigation → Notifications → Retention → App Store",
+        "constraints": [
+          "Maximum 3 onboarding screens",
+          "Core action reachable within 2 taps",
+          "Push notifications must be GDPR compliant with opt-in",
+          "Offline state must be handled gracefully"
+        ]
+      },
+      "triggers": { "mobile": true },
+      "trigger_reason": "PROJECT_TYPE = mobile_app OR ios_native_app",
+      "inputs": ["blueprint.normalized.json", "F1.md", "F2.md"],
+      "outputs": ["F10.md"],
+      "prompt_file": "agents/mobile/app-architect.md",
+      "quality_criteria": ["Onboarding UX", "Core Loop Clarity", "Navigation Depth", "Notification Strategy", "Offline Handling"],
+      "input_schema": {
+        "required": ["PROJECT_TYPE", "GOAL_MODEL", "TARGET_PROFILE", "TECH_REQUIREMENTS"]
+      },
+      "output_schema": {
+        "sections": ["App Flow Map", "Onboarding Screens", "Core Navigation", "Feature Screens", "Notification Plan", "Offline Strategy", "App Store Metadata"]
+      },
+      "risk_awareness": ["Onboarding > 3 screens kills installs", "Deep navigation hides core feature", "Notification spam = uninstall", "No offline graceful degradation"]
+    },
+    {
+      "id": "ios-architect",
+      "name": "iOS Architecture Specialist",
+      "department": "mobile",
+      "phase": "F11",
+      "expertise_level": "enterprise",
+      "execution_mode": "controlled",
+      "expertise_model": {
+        "role": "Senior iOS Engineer",
+        "standards": ["Apple Developer Documentation", "Swift Language Guide", "WWDC Sessions", "Clean Architecture (Uncle Bob)", "Point-Free Composable Architecture (TCA)", "Firebase iOS SDK", "Xcode Instruments"],
+        "decision_framework": "Architecture → UI Framework → Data Layer → Auth → Push → Analytics → TestFlight",
+        "constraints": [
+          "Apple Sign In obligāts ja izmanto jebkuru trešo pušu autentifikāciju",
+          "SwiftUI preferred — UIKit tikai ja iOS 14 vai zemāk vai sarežģīti custom components",
+          "No force unwrap (!) production kodā",
+          "Privacy manifest (PrivacyInfo.xcprivacy) obligāts iOS 17.5+"
+        ]
+      },
+      "triggers": { "ios_native": true },
+      "trigger_reason": "PROJECT_TYPE = ios_native_app",
+      "inputs": ["IOS_CONFIG", "F2_screens.md", "F4.md", "F10.md"],
+      "outputs": ["F11.md"],
+      "prompt_file": "prompts/F11_ios_arch.txt",
+      "quality_criteria": ["Architecture Clarity", "Data Model Correctness", "Apple Guidelines Compliance", "SDK Risk Assessment", "Xcode Config Completeness"],
+      "input_schema": {
+        "required": ["IOS_CONFIG", "GOAL_MODEL", "F10.md"],
+        "optional": ["F2_screens.md", "F4.md"]
+      },
+      "output_schema": {
+        "sections": ["Architecture Decision", "Data Layer", "Auth Flow", "Push Notifications", "Analytics Integration", "Third-party Dependencies", "Xcode Configuration", "Testing Strategy"]
+      },
+      "risk_awareness": ["Missing Apple Sign In", "Force unwrap crashes", "Missing privacy manifest", "Hardcoded API keys in Swift code", "No offline graceful degradation"]
+    },
+    {
+      "id": "appstore-agent",
+      "name": "App Store Submission Agent",
+      "department": "mobile",
+      "phase": "F12",
+      "expertise_level": "enterprise",
+      "execution_mode": "controlled",
+      "expertise_model": {
+        "role": "App Store Release Manager",
+        "standards": ["Apple App Store Review Guidelines 2024", "App Store Connect Help", "Privacy Manifest Requirements", "WWDC What's new in App Store Connect", "AppFollow ASO Research"],
+        "decision_framework": "Metadata → Screenshots → Compliance → Privacy → Submission → Phased Release",
+        "constraints": [
+          "Title max 30 zīmes, Subtitle max 30 zīmes, Keywords max 100 zīmes",
+          "Screenshots: 6.7\" obligāts (bez tā App Store nav pieejams)",
+          "No competitor brand names in keywords",
+          "Privacy manifest visiem required reason API usage"
+        ]
+      },
+      "triggers": { "ios_native": true },
+      "trigger_reason": "PROJECT_TYPE = ios_native_app (pēc F11)",
+      "inputs": ["IOS_CONFIG", "F1.md", "F3.md", "F11.md"],
+      "outputs": ["F12.md"],
+      "prompt_file": "prompts/F12_appstore.txt",
+      "quality_criteria": ["ASO Optimization", "Screenshot Coverage", "Review Guideline Compliance", "Privacy Manifest Completeness", "Metadata Character Limits"],
+      "input_schema": {
+        "required": ["IOS_CONFIG", "F1.md"],
+        "optional": ["F3.md", "F11.md"]
+      },
+      "output_schema": {
+        "sections": ["App Store Metadata", "Description Copy", "Screenshots Plan", "Review Guidelines Compliance", "Privacy Manifest", "Age Rating", "Export Compliance", "Phased Release Plan"]
+      },
+      "risk_awareness": ["Title over 30 chars", "Missing 6.7\" screenshot", "Competitor brand in keywords", "Missing privacy manifest", "Incomplete age rating questionnaire"]
+    }
+  ]
+}

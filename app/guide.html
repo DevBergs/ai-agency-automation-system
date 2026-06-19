@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mājaslapas izveides ceļvedis — AIOS.LV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ─── Guide-specific styles — studio_minimal ─────────────────── */
+    body { background: var(--bg); }
+
+    #guide-app {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Hero */
+    #guide-hero {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .guide-hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 64px 32px 56px;
+    }
+
+    .guide-hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-3);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      font-family: var(--font-mono);
+    }
+
+    .guide-hero-title {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      line-height: 1.05;
+      margin-bottom: 16px;
+      text-transform: lowercase;
+    }
+
+    .guide-hero-sub {
+      font-size: 16px;
+      color: var(--text-2);
+      line-height: 1.6;
+      max-width: 520px;
+      margin: 0 0 32px;
+    }
+
+    .guide-hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 12px;
+      color: var(--text-3);
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+    }
+
+    .guide-hero-meta span { display: flex; align-items: center; gap: 5px; }
+
+    /* Section nav */
+    #guide-section-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+      height: 44px;
+      flex-shrink: 0;
+    }
+    #guide-section-nav::-webkit-scrollbar { display: none; }
+    .snav-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      height: 100%;
+      min-width: max-content;
+    }
+
+    .snav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: 0;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--text-2);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.15s, border-bottom 0.15s;
+      text-decoration: none;
+      flex-shrink: 0;
+      border-bottom: 2px solid transparent;
+    }
+    .snav-pill:hover { color: var(--text); border-bottom-color: var(--border); }
+    .snav-letter {
+      width: 16px; height: 16px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8px; font-weight: 700; color: var(--text-3);
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+    }
+
+    /* Main content */
+    #guide-content {
+      flex: 1;
+      padding: 48px 32px 80px;
+    }
+
+    .guide-inner { max-width: 760px; margin: 0 auto; }
+
+    /* Section block */
+    .guide-section {
+      margin-bottom: 48px;
+      scroll-margin-top: 120px;
+    }
+
+    .guide-section.highlighted {
+      border-left: 2px solid var(--brand);
+      padding-left: 20px;
+      margin-left: -22px;
+      background: var(--brand-bg);
+      transition: background 1.5s ease;
+    }
+
+    .guide-section-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .guide-letter {
+      width: 40px; height: 40px;
+      border-radius: 0;
+      border: 1px solid var(--text);
+      background: var(--text);
+      color: white;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+      font-family: var(--font-mono);
+    }
+
+    .guide-letter.ec {
+      border-color: #A06600;
+      background: #A06600;
+    }
+    .guide-letter.lg {
+      border-color: var(--brand);
+      background: var(--brand);
+    }
+
+    .guide-section-meta { flex: 1; }
+
+    .guide-section-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .guide-section-desc {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    /* Question explanation card */
+    .guide-q {
+      background: var(--surface);
+      border-radius: 0;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin-bottom: 0;
+      margin-top: -1px;
+      transition: border-color 0.15s;
+    }
+    .guide-q:hover { border-color: var(--text-3); }
+
+    .guide-q-head {
+      padding: 16px 18px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      user-select: none;
+    }
+
+    .guide-q-icon {
+      width: 26px; height: 26px;
+      border-radius: 0;
+      border: 1px solid var(--border);
+      background: var(--s2);
+      color: var(--text-2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    .guide-q-text { flex: 1; }
+
+    .guide-q-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .guide-q-why {
+      font-size: 12px;
+      color: var(--text-2);
+      line-height: 1.4;
+    }
+
+    .guide-q-toggle {
+      font-size: 16px;
+      color: var(--text-3);
+      transition: transform 0.2s;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    details[open] .guide-q-toggle { transform: rotate(45deg); }
+
+    .guide-q-body {
+      padding: 0 18px 16px 56px;
+      border-top: 1px solid var(--border);
+    }
+
+    .guide-q-intro {
+      font-size: 13px;
+      color: var(--text-2);
+      line-height: 1.6;
+      padding: 14px 0 10px;
+    }
+
+    /* Option rows */
+    .guide-options { display: flex; flex-direction: column; gap: 0; }
+
+    .guide-option {
+      display: flex;
+      gap: 12px;
+      padding: 9px 12px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+    .guide-option:last-child { border-bottom: none; }
+
+    .guide-option-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      min-width: 160px;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+    }
+
+    .guide-option-desc {
+      font-size: 12px;
+      color: var(--text-2);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .guide-option-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 0;
+      border: 1px solid var(--brand);
+      background: var(--brand-bg);
+      color: var(--brand);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .guide-option-badge.orange {
+      border-color: #A06600;
+      background: rgba(160,102,0,0.07);
+      color: #A06600;
+    }
+
+    .guide-option-badge.green {
+      border-color: var(--brand);
+      background: var(--brand-bg);
+      color: var(--brand);
+    }
+
+    /* Callout box */
+    .guide-callout {
+      background: var(--s1);
+      border-left: 2px solid var(--text-3);
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .guide-callout.warn {
+      background: rgba(160,102,0,0.06);
+      border-color: #A06600;
+    }
+
+    .guide-callout.tip {
+      background: var(--brand-bg);
+      border-color: var(--brand);
+    }
+
+    /* Divider with label */
+    .guide-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 40px 0 32px;
+      color: var(--text-3);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+    .guide-divider::before, .guide-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* CTA bottom */
+    #guide-cta {
+      background: var(--text);
+      padding: 64px 32px;
+      text-align: center;
+      color: white;
+    }
+
+    .guide-cta-title {
+      font-size: clamp(22px, 3.5vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+      text-transform: lowercase;
+    }
+
+    .guide-cta-sub {
+      font-size: 15px;
+      opacity: 0.65;
+      margin-bottom: 32px;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.5;
+    }
+
+    .btn-cta-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: white;
+      color: var(--text);
+      border: none;
+      border-radius: 0;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-cta-white:hover { opacity: 0.85; }
+
+    /* ─── FOOTER ──────────────────────────────────────────────────── */
+    #guide-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px 28px;
+    }
+    .guide-footer-inner {
+      max-width: 760px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .guide-footer-copy { font-size: 12px; color: var(--text-3); font-family: var(--font-mono); }
+    .guide-footer-links { display: flex; gap: 16px; }
+    .guide-footer-links a {
+      font-size: 12px; color: var(--text-3); text-decoration: none; transition: color .15s;
+    }
+    .guide-footer-links a:hover { color: var(--text-2); }
+
+    /* Language visibility */
+    html.lang-en .lv-only { display: none !important; }
+    html.lang-lv .en-only { display: none !important; }
+
+    /* Iframe mode */
+    html.in-iframe #app-header   { display: none; }
+    html.in-iframe #guide-cta    { display: none; }
+    html.in-iframe #guide-footer { display: none; }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .guide-hero-inner { padding: 40px 20px 36px; }
+      .snav-inner { padding: 0 16px; }
+      #guide-content { padding: 32px 20px 60px; }
+      #guide-cta { padding: 48px 20px; }
+      .guide-q-body { padding: 0 14px 14px 14px; }
+      .guide-option { flex-direction: column; gap: 4px; }
+      .guide-option-label { min-width: unset; }
+      .guide-footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+<div id="guide-app">
+
+  <!-- ─── HEADER ───────────────────────────────────────────────── -->
+  <header id="app-header">
+    <div class="app-header-inner">
+
+      <a href="/" class="header-logo" data-href-home>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="gTri" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#C0C0C8"/>
+              <stop offset="55%" stop-color="#8E8E93"/>
+              <stop offset="100%" stop-color="#2C2C2E"/>
+            </linearGradient>
+          </defs>
+          <polygon points="12,1 23,23 1,23" fill="url(#gTri)"/>
+        </svg>
+        <span class="header-wm">AIOS DEVELOP</span>
+      </a>
+
+      <div class="header-center">
+        <span class="header-label" data-i18n="guide_header_label">Izveides ceļvedis</span>
+      </div>
+
+      <div class="header-right">
+        <div class="lang-wrap">
+          <button class="lang-btn active" data-lang="lv" onclick="setLangGuide('lv')">LV</button>
+          <button class="lang-btn" data-lang="en" onclick="setLangGuide('en')">EN</button>
+        </div>
+        <a href="anketa.html" class="header-home" id="guide-start-btn" data-i18n="nav_questionnaire">Anketa</a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="guide-hero">
+  <div class="guide-hero-inner">
+    <div class="guide-hero-eyebrow" data-i18n="guide_eyebrow">
+      Pirms aizpildi anketu
+    </div>
+    <h1 class="guide-hero-title" data-i18n="guide_hero_title">Mājaslapas izveides ceļvedis</h1>
+    <p class="guide-hero-sub" data-i18n="guide_hero_sub">8 soļi, tikai klikšķini — nav jāraksta teksts. Šis ceļvedis paskaidro, ko katra izvēle nozīmē praksē.</p>
+    <div class="guide-hero-meta">
+      <span><span class="lv-only">Chip-select — tikai klikšķini</span><span class="en-only">Chip-select — just click</span></span>
+      <span><span class="lv-only">08 soļi</span><span class="en-only">08 steps</span></span>
+      <span><span class="lv-only">EC + LG sadaļas e-veikaliem</span><span class="en-only">EC + LG sections for e-stores</span></span>
+      <span><span class="lv-only">~5 min</span><span class="en-only">~5 min</span></span>
+    </div>
+  </div>
+  </section>
+
+  <!-- Section nav -->
+  <nav id="guide-section-nav">
+    <div class="snav-inner">
+      <a class="snav-pill" href="#s0"><div class="snav-letter">0</div> <span class="lv-only">Identitāte</span><span class="en-only">Identity</span></a>
+      <a class="snav-pill" href="#sA"><div class="snav-letter">A</div> <span class="lv-only">Tips</span><span class="en-only">Type</span></a>
+      <a class="snav-pill" href="#sB"><div class="snav-letter">B</div> <span class="lv-only">Vibe</span><span class="en-only">Vibe</span></a>
+      <a class="snav-pill" href="#sC"><div class="snav-letter">C</div> <span class="lv-only">Animācijas</span><span class="en-only">Motion</span></a>
+      <a class="snav-pill" href="#sD"><div class="snav-letter">D</div> <span class="lv-only">Saturs</span><span class="en-only">Content</span></a>
+      <a class="snav-pill" href="#sE"><div class="snav-letter">E</div> <span class="lv-only">Papildinājumi</span><span class="en-only">Extras</span></a>
+      <a class="snav-pill" href="#sEC" style="color:#C47B00"><div class="snav-letter" style="background:rgba(255,149,0,0.15);color:#C47B00">EC</div> <span class="lv-only">E-veikals</span><span class="en-only">E-store</span></a>
+      <a class="snav-pill" href="#sLG" style="color:#1A8A3A"><div class="snav-letter" style="background:rgba(48,209,88,0.15);color:#1A8A3A">LG</div> <span class="lv-only">Loģistika</span><span class="en-only">Logistics</span></a>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <main id="guide-content">
+  <div class="guide-inner">
+
+    <!-- Intro callout -->
+    <div class="guide-callout" style="margin-bottom:32px;font-size:14px;">
+      <span class="lv-only"><strong>Kā strādā anketa:</strong> Katrā solī redzi kartītes ar ikonām — klikšķini uz tām, kas atbilst tavām vajadzībām. Var izvēlēties vairākas (izņemot animāciju soli, kur izvēle ir viena). Sistēma pielāgo nākamos soļus pēc tava izvēlētā.</span>
+      <span class="en-only"><strong>How the questionnaire works:</strong> Each step shows cards with icons — click the ones that match your needs. You can select multiple (except the motion step, which is single-select). The system adapts the next steps based on your choices.</span>
+    </div>
+
+    <!-- ─── SADAĻA 0 ─────────────────────────────────────────── -->
+    <section class="guide-section" id="s0">
+      <div class="guide-section-head">
+        <div class="guide-letter">0</div>
+        <div class="guide-section-meta">
+          <div class="guide-section-title" data-en="Project Identity">Projekta Identitāte</div>
+          <div class="guide-section-desc" data-en="Two text fields — project name and client name. Everything else is chip-select.">Divi teksta lauki — projekta nosaukums un klienta vārds. Viss pārējais ir chip-select.</div>
+        </div>
+      </div>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">NM</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Project name">Projekta nosaukums</div>
+            <div class="guide-q-why" data-en="Becomes the folder name and project identifier in all outputs">Kļūst par mapes nosaukumu un projekta identifikatoru visās izvadēs</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Ieraksti nosaukumu bez atstarpēm — izmanto defisi. Sistēma automātiski izveido mapi <code>~/Documents/Web/[nosaukums]/</code>.</p>
+          <div class="guide-callout">
+            <strong>Ieteikums:</strong> Mazākie burti, defises atstarpju vietā, bez latviešu burtiem.<br>
+            ✅ Labi: <code>kafijas-veikals</code>, <code>marta-coaching</code>, <code>techpro-landing</code><br>
+            ❌ Ne tik labi: <code>Kafijas Veikals</code>, <code>mājas lapa</code>
+          </div>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">CL</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Client / company name">Klienta vārds / uzņēmums</div>
+            <div class="guide-q-why" data-en="Used in project materials — not public">Tiek izmantots projekta materiālos — nav publisks</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Juridiskais nosaukums vai tas, kā uzņēmums pazīstams klientiem. Piemēri: <em>SIA "Kafijas Pasaule"</em> vai <em>Marta Ozola</em>. Nav obligāts.</p>
+        </div>
+      </details>
+    </section>
+
+    <div class="guide-divider"><span class="lv-only">Galvenie soļi</span><span class="en-only">Main steps</span></div>
+
+    <!-- ─── SADAĻA A ─────────────────────────────────────────── -->
+    <section class="guide-section" id="sA">
+      <div class="guide-section-head">
+        <div class="guide-letter">A</div>
+        <div class="guide-section-meta">
+          <div class="guide-section-title" data-en="Project Type">Projekta tips</div>
+          <div class="guide-section-desc" data-en="The most important step — determines which additional sections appear and how the system builds the project plan.">Svarīgākais solis — nosaka, kuras papildu sadaļas parādās un kā sistēma veido projekta plānu.</div>
+        </div>
+      </div>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">LP</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Landing Page">Landing Page</div>
+            <div class="guide-q-why" data-en="One goal, one CTA — best for promotions, events, single services">Viens mērķis, viens CTA — labākais reklāmām, pasākumiem, viena pakalpojuma lapām</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Landing page ir koncentrēta lapa ar vienu skaidru mērķi: pieteikties, pirkt, lejupielādēt. Nav navigācijas, nav izvēles — tikai viens ceļš. Ideāla pakalpojumiem, kursiem, promo kampaņām.</p>
+          <div class="guide-callout tip">
+            <strong>Piemēri:</strong> Koučinga sesijas pieteikšanās lapa · Kursa pārdošanas lapa · Pasākuma reģistrācija · Produkta prelaunch
+          </div>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">BS</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Business Site">Business Site</div>
+            <div class="guide-q-why" data-en="Company presentation with multiple pages — about, services, contacts">Uzņēmuma prezentācija ar vairākām lapām — par mums, pakalpojumi, kontakti</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Pilna uzņēmuma mājaslapa ar vairākām sadaļām. Potenciālie klienti var iepazīties ar uzņēmumu, pakalpojumiem, komandu. Aktivizē Loģistikas sadaļu (LG).</p>
+          <div class="guide-callout tip">
+            <strong>Piemēri:</strong> Juridiskā firma · Arhitektu birojs · SPA salons · Restorāns · Konsultāciju uzņēmums
+          </div>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">EC</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="E-Commerce">E-Commerce <span class="guide-option-badge orange">Aktivizē EC + LG</span></div>
+            <div class="guide-q-why" data-en="Online store — activates E-Commerce and Logistics sections automatically">Tiešsaistes veikals — automātiski aktivizē E-Commerce un Loģistikas sadaļas</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Tiešsaistes veikals ar produktu katalogu, grozu un maksājumiem. Izvēloties šo tipu, anketā automātiski parādās divas papildu sadaļas: <strong>EC</strong> (maksājumi, produkti) un <strong>LG</strong> (loģistika, konti).</p>
+          <div class="guide-callout tip">
+            <strong>Piemēri:</strong> Apģērbu veikals · Kosmētikas veikals · Digitālo kursu pārdošana · Mājas dekoru veikals
+          </div>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">CP</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Custom Portal">Custom Portal</div>
+            <div class="guide-q-why" data-en="User accounts, dashboards, data — requires backend development">Lietotāju konti, paneļi, dati — prasa backend izstrādi</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Pielāgota platforma ar autentifikāciju, lietotāju profiliem vai datu pārvaldību. Sarežģītāks projekts ar individuālu backend loģiku.</p>
+          <div class="guide-callout tip">
+            <strong>Piemēri:</strong> Klientu portāls · Booking sistēma · SaaS dashboard · Iekšējais rīks uzņēmumam
+          </div>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon" style="background:rgba(0,122,255,0.12);color:#0066CC">iOS</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="iOS Native App">iOS Native App <span class="guide-option-badge" style="background:rgba(0,122,255,0.12);color:#0066CC">Aktivizē iOS sadaļu</span></div>
+            <div class="guide-q-why" data-en="Swift/SwiftUI — native iOS app for the App Store">Swift/SwiftUI — natīva iOS lietotne App Store</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Natīva iOS lietotne rakstīta Swift/SwiftUI. Izvēloties šo tipu, anketā automātiski parādās <strong>iOS</strong> sadaļa ar specifiskiem jautājumiem par platformu, monetizāciju, backend un funkcijām. Tīmekļa dizains (F5) tiek izlaists — tā vietā darbojas App Store specifiska fāze.</p>
+          <div class="guide-callout tip">
+            <strong>Piemēri:</strong> Fitness lietotne · Produktivitātes rīks · Sociālais tīkls · On-demand serviss · SaaS mobilā versija
+          </div>
+          <div class="guide-callout" style="border-color:rgba(0,122,255,0.3);background:rgba(0,122,255,0.04)">
+            <strong>iOS sadaļā jautā:</strong> Platforma (iPhone/iPad) · Monetizācija (IAP, subscription, bezmaksas) · Backend (Firebase, Supabase, custom API) · Papildu funkcijas (push, offline, Apple Sign In)
+          </div>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">RD</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Redesign">Redesign</div>
+            <div class="guide-q-why" data-en="Existing website gets a new visual identity — content stays, look changes">Esošā lapā jauna vizuālā identitāte — saturs paliek, izskats mainās</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Ja tev jau ir mājaslapa, bet tā izskatās novecojusi vai nedarbojas labi. Sistēma analizē esošo lapu un iesaka uzlabojumus. Var kombinēt ar citiem tipiem — piem. <em>Redesign + E-Commerce</em>.</p>
+        </div>
+      </details>
+
+      <div class="guide-callout" style="margin-top:8px">
+        <strong>Var izvēlēties vairākus:</strong> Piem. "Business Site + Redesign" — tad sistēma zina, ka veidojam jaunu uzņēmuma lapu uz esošas bāzes.
+      </div>
+    </section>
+
+    <!-- ─── SADAĻA B ─────────────────────────────────────────── -->
+    <section class="guide-section" id="sB">
+      <div class="guide-section-head">
+        <div class="guide-letter">B</div>
+        <div class="guide-section-meta">
+          <div class="guide-section-title" data-en="Visual Character">Vizuālais raksturs</div>
+          <div class="guide-section-desc" data-en="The feeling your website creates. Not about colors — about the emotion a visitor experiences. The system adapts suggestions based on Step A.">Kādu sajūtu rada mājaslapa. Nav par krāsām — par emociju, ko izjūt apmeklētājs. Sistēma pielāgo ieteikumus pēc A soļa izvēles.</div>
+        </div>
+      </div>
+
+      <div class="guide-callout tip" style="margin-bottom:16px">
+        <strong>✦ Ieteicamais</strong> — pēc A soļa izvēles, daži stili tiek atzīmēti kā ieteicami tavai situācijai. Izvēlies to, kas vistuvāk tavas zīmola sajūtai.
+      </div>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">✦</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Hotel / Luxury">Hotel / Luxury</div>
+            <div class="guide-q-why" data-en="Silent elegance — photography, white space, serif typography">Klusa elegance — fotogrāfija, baltā telpa, serif tipogrāfija</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Luksusa estētika — minimal teksts, grandiozing attēli, neliela navigācija. Vispiemērotākā premium pakalpojumiem, kur cena nav galvenais arguments.</p>
+          <div class="guide-callout tip"><strong>Ideāli:</strong> Viesnīcas · SPA · Juvelieru veikali · Premium arhitektūra · Luksusa nekustamais īpašums</div>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">◈</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Tech / Minimal">Tech / Minimal</div>
+            <div class="guide-q-why" data-en="Clean, functional, fast — technology speaks for itself">Tīrs, funkcionāls, ātrs — tehnoloģija runā pati par sevi</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Modernā minimālisma estētika — monochromatic krāsu palete, sistemātiska kompozīcija, datu vizualizācija. Produkts ir centrā, UI paliek fonā.</p>
+          <div class="guide-callout tip"><strong>Ideāli:</strong> SaaS produkti · Tech startups · Digitālie rīki · Portfoliji · Inženieru biroji</div>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">◉</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Colorful / Playful">Colorful / Playful</div>
+            <div class="guide-q-why" data-en="Energetic, joyful — bold colors, dynamic layout, personality">Enerģisks, dzīvespriecīgs — spilgtas krāsas, dinamiska kompozīcija, personība</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Drosmīga vizuālā valoda — kontrastainas krāsas, neparasts layout, liela tipogrāfija. Piesaista uzmanību, komunicē enerģiju un radošumu.</p>
+          <div class="guide-callout tip"><strong>Ideāli:</strong> Bērnu pakalpojumi · Radošās aģentūras · Spēles/apps · Ēdināšana · Veselības un fitness zīmoli</div>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">▣</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Corporate / Clean">Corporate / Clean</div>
+            <div class="guide-q-why" data-en="Trustworthy, professional — structured, readable, no surprises">Uzticams, profesionāls — strukturēts, lasāms, bez pārsteigumiem</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Klasiskā biznesa estētika — zils/balts/pelēks, simetrisks layout, skaidra hierarhija. Klienti jūtas droši, saprotot ka uzņēmums ir stabils un uzticams.</p>
+          <div class="guide-callout tip"><strong>Ideāli:</strong> Juridiskās firmas · Finanšu pakalpojumi · B2B uzņēmumi · Medicīna · Apdrošināšana</div>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">◆</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Dark Mode">Dark Mode</div>
+            <div class="guide-q-why" data-en="Technological, modern — dark background, neon accents, premium digital feel">Tehnoloģisks, moderns — tumšs fons, neon akcenti, premium digitālā sajūta</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Tumšā paletes estētika — izskatās futuristisks un ekskluzīvs digitālā kontekstā. Labs efekts ja produkts ir "nakts" sfēra vai ja vēlas izcelties pūlī.</p>
+          <div class="guide-callout tip"><strong>Ideāli:</strong> Crypto/Web3 · Gaming · Drošības rīki · Naktsdzīves vietas · Cybersecurity</div>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">◍</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Organic">Organic</div>
+            <div class="guide-q-why" data-en="Natural, warm, genuine — earthy tones, rounded shapes, human touch">Dabisks, silts, sirsnīgs — zemes toņi, noapaļotas formas, cilvēciskums</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Dabas ietekmēta estētika — organiskās formas, siltu krāsu palete, tekstūras. Komunicē autentiskumu, ilgtspēju un rūpes. Mūsdienu variants: biomorfiski blob elementi, Instrument Serif, wave dividers — 2026 organic tonis.</p>
+          <div class="guide-callout tip"><strong>Ideāli:</strong> Bioloģiskās pārtikas zīmoli · Wellness · Koučings · Handmade produkti · Vides organizācijas · Moderni zīmoli ar "cilvēcīgu" toni</div>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">◫</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Narrative / Story">Narrative / Story</div>
+            <div class="guide-q-why" data-en="Story with drama — chapters, prologue, epilogue, cinematic dark tone">Stāsts ar dramaturģiju — nodaļas, prologs, epilogs, kinemātisks tumšs tonis</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Lapa kā naratīvs ceļojums. Nevis sekcijas, bet nodaļas ar numuriem un nosaukumiem. Problēma → sistēma → rezultāts → aicinājums. Darbojas teiktā vietā, kur ne tikai informē, bet pārliecina caur stāstu.</p>
+          <div class="guide-callout tip"><strong>Ideāli:</strong> Aģentūras · Konsultācijas · AI produkti ar stāstu · Biznesa pakalpojumi ar kompleksu piedāvājumu</div>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">⊡</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="System / Dashboard">System / Dashboard</div>
+            <div class="guide-q-why" data-en="Precise, functional, tool-like — status indicators, terminal elements, pipeline">Precīzs, funkcionāls, instrumentam līdzīgs — status indikatori, terminālbloki, pipeline</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Lapa jūtas kā darbojoša sistēma — ne mārketings, bet instruments. Monospace fonti, status dots, pipeline vizualizācija, pipeline step states (done/active/pending). Lieliski tech produktiem, kur auditorija pati ir tehniski kompetenta.</p>
+          <div class="guide-callout tip"><strong>Ideāli:</strong> AI rīki · Developer platforms · B2B SaaS ar tech auditoriju · API pakalpojumi · Workflow automatizācija</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ─── SADAĻA C ─────────────────────────────────────────── -->
+    <section class="guide-section" id="sC">
+      <div class="guide-section-head">
+        <div class="guide-letter">C</div>
+        <div class="guide-section-meta">
+          <div class="guide-section-title" data-en="Animation Level">Interaktivitātes līmenis</div>
+          <div class="guide-section-desc" data-en="How 'alive' the page is — animations affect loading speed and visual complexity. Single choice only. System suggests based on Step B.">Cik "dzīva" ir lapa — animācijas ietekmē ielādes ātrumu un vizuālo sarežģītību. Tikai viena izvēle. Sistēma iesaka pēc B soļa.</div>
+        </div>
+      </div>
+
+      <div class="guide-callout warn" style="margin-bottom:16px">
+        <strong>Tikai 1 izvēle</strong> — animāciju intensitātes līmeņi nevar kombinēt. Augstāks līmenis = vairāk laika izstrādē.
+      </div>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">ST</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Static / Fast">Static / Fast</div>
+            <div class="guide-q-why" data-en="No animations — maximum speed and SEO performance">Bez animācijām — maksimāls ātrums un SEO veiktspēja</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Lapa ielādējas acumirklī. Nekādu kustību efektu — tikai saturs. Ideāli konversijas lapām kur katra sekundes ielādes kavēšanās nozīmē zaudētu klientu. Google PageSpeed 95+.</p>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">◎</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Standard Animation">Standard Animation</div>
+            <div class="guide-q-why" data-en="Subtle scroll reveal effects — elements appear as you scroll down">Smalki scroll reveal efekti — elementi parādās scrollojot</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Labais vidusceļš — lapa izskatās moderna un dinamiski, bet ielādējas ātri. Elementi parādās ar smooth fade-in efektiem scrollojot. Ieteicams lielākajai daļai projektu.</p>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">◉</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Cinematic">Cinematic</div>
+            <div class="guide-q-why" data-en="Dramatic animations — page transitions, kinetic typography, immersive effects">Dramatiskas animācijas — lapas pārejas, kinetiskā tipogrāfija, imersīvi efekti</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Lapa kļūst par vizuālu pieredzi. "Durvu" pārejas starp lapām, teksts, kas animējas ienākot, parallax slāņi. Apmeklētājs to atceras. Prasa vairāk izstrādes laika.</p>
+          <div class="guide-callout warn">Cinematic animācijas palielina projekta apjomu. Ieteicams tiem, kur vizuālais iespaids ir galvenais produkta arguments.</div>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">◈</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Parallax Story">Parallax Story</div>
+            <div class="guide-q-why" data-en="Scroll-linked photographic story — images move at different speeds creating depth">Scroll-linked fotogrāfiju stāsts — attēli kustas ar dažādiem ātrumiem</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Fotogrāfijas veido naratīvu scrollojot. Priekšplāns un fons kustas ar dažādiem ātrumiem, radot dziļumu. Maksimāls imersijas efekts — klients "ceļo" caur lapu.</p>
+          <div class="guide-callout tip"><strong>Ideāli:</strong> Resort/viesnīcas · Ceļojumu zīmoli · Luksusa pieredzes · Arhitektu portfoliji</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ─── SADAĻA D ─────────────────────────────────────────── -->
+    <section class="guide-section" id="sD">
+      <div class="guide-section-head">
+        <div class="guide-letter">D</div>
+        <div class="guide-section-meta">
+          <div class="guide-section-title" data-en="Content Readiness">Satura gatavība</div>
+          <div class="guide-section-desc" data-en="What content do you already have? This determines which preparation phase is needed before design.">Kāds saturs jau ir sagatavots? Tas nosaka, kāda sagatavošanas fāze vajadzīga pirms dizaina.</div>
+        </div>
+      </div>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">OK</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Everything Ready">Everything Ready</div>
+            <div class="guide-q-why" data-en="Texts and images prepared — fastest path to launch">Teksti un attēli sagatavoti — ātrākais ceļš uz palaišanu</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Tev ir visi teksti (par mums, pakalpojumi, apraksti) un augstas kvalitātes attēli. Var tieši pārvietoties uz dizaina fāzi.</p>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">TX</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="AI Copywriting">AI Copywriting</div>
+            <div class="guide-q-why" data-en="Texts need to be written — AI generates based on your business context">Teksti jāraksta — AI ģenerē pēc tavā biznesa konteksta</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Nav sagatavotu tekstu vai esošie ir jāpārraksta. Sistēma izmanto F3 satura fāzi, kur AI raksta tekstus balstoties uz projekta stratēģiju (F1) un mērķauditoriju (F2).</p>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">VIS</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="AI Visuals">AI Visuals</div>
+            <div class="guide-q-why" data-en="Images need to be created — AI generates brand-consistent visuals">Attēli jārada — AI ģenerē zīmolam atbilstošus vizuālos</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Nav profesionālu fotografiju vai ilustrāciju. Sistēma iesaka AI attēlu ģenerēšanas stratēģiju, kas atbilst izvēlētajam vizuālajam stilam.</p>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">MG</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Migration">Migration</div>
+            <div class="guide-q-why" data-en="Moving from WordPress / Shopify — existing content needs to be transferred">Pāreja no WordPress / Shopify — esošais saturs jāpārceļ</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Tev jau ir esošā platforma (WordPress, Shopify, Wix u.c.) ar saturu, ko vēlies pārcelt. Sistēma plāno migrācijas procesu — datu eksportu, satura pārkārtošanu un SEO saglabāšanu.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ─── SADAĻA E ─────────────────────────────────────────── -->
+    <section class="guide-section" id="sE">
+      <div class="guide-section-head">
+        <div class="guide-letter">E</div>
+        <div class="guide-section-meta">
+          <div class="guide-section-title" data-en="Extra Power">Papildu jauda</div>
+          <div class="guide-section-desc" data-en="Additional integrations that expand the website's capabilities. Each extra affects project scope and cost.">Papildu integrācijas, kas paplašina mājaslapas iespējas. Katrs papildinājums ietekmē projekta apjomu un izmaksas.</div>
+        </div>
+      </div>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">SEO</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="SEO Optimization">SEO Optimization</div>
+            <div class="guide-q-why" data-en="Search engine optimization — your website appears higher in Google results">Meklētājprogrammu optimizācija — mājaslapa parādās augstāk Google rezultātos</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro"><strong>SEO</strong> (Search Engine Optimization) = process, ar kura palīdzību Google "saprot" un augstu vērtē tavu lapu. Iekļauj: meta tagus, strukturētos datus, ātrdarbību, sitemap, keyword optimizāciju tekstos.</p>
+          <div class="guide-callout tip">Ieteicams visiem — īpaši biznesa lapām, kur klienti tevi meklē Google.</div>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">MK</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Marketing Popups">Marketing Popups</div>
+            <div class="guide-q-why" data-en="Lead capture forms, promo banners, exit-intent offers">Lead capture formas, promo banneri, exit-intent piedāvājumi</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Viedās uznirstošās formas, kas parādās pareizajā brīdī: kad apmeklētājs gatavojas aiziet (<strong>exit-intent</strong>), pēc noteikta laika vai scrollošanas. Palielina e-pasta sarakstu un konversijas.</p>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">CH</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Live Chat">Live Chat</div>
+            <div class="guide-q-why" data-en="Real-time client support directly on the website">Klientu atbalsts reālajā laikā tieši mājaslapā</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Čata lodziņš mājaslapā, caur kuru apmeklētāji var uzdot jautājumus un saņemt atbildes nekavējoties. Integrējas ar Intercom, Crisp, Tidio vai citiem rīkiem.</p>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon">CRM</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="CRM Integration">CRM Integration</div>
+            <div class="guide-q-why" data-en="Connect with HubSpot, Pipedrive — leads automatically go to your CRM">Savienojums ar HubSpot, Pipedrive — potenciālie klienti automātiski nonāk CRM</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro"><strong>CRM</strong> (Customer Relationship Management) = sistēma, kur glabājas visi klientu kontakti un pārdošanas process. Integrācija nozīmē, ka katrs pieteikums no mājaslapas automātiski parādās CRM sistēmā.</p>
+          <div class="guide-callout tip"><strong>Populārākie:</strong> HubSpot (bezmaksas plāns) · Pipedrive · Salesforce · Zoho CRM</div>
+        </div>
+      </details>
+    </section>
+
+    <div class="guide-divider"><span class="lv-only">Nosacītās sadaļas</span><span class="en-only">Conditional sections</span></div>
+
+    <!-- ─── SADAĻA EC ─────────────────────────────────────────── -->
+    <section class="guide-section" id="sEC">
+      <div class="guide-section-head">
+        <div class="guide-letter ec">EC</div>
+        <div class="guide-section-meta">
+          <div class="guide-section-title" data-en="E-Commerce Engine">Pārdošanas dzinējs</div>
+          <div class="guide-section-desc" data-en="Appears automatically when E-Commerce is selected in Step A. Defines what the store can do and which payment methods to integrate.">Parādās automātiski, ja A solī izvēlēts "E-Commerce". Nosaka, ko veikals var darīt un kādas maksājumu metodes integrēt.</div>
+        </div>
+      </div>
+
+      <div class="guide-callout warn" style="margin-bottom:16px">
+        <strong>— Nosacīta sadaļa</strong> — parādās tikai ja A solī izvēlēts E-Commerce.
+      </div>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon" style="background:rgba(255,149,0,0.12);color:#C47B00">TX</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Transaction types">Transakciju veidi</div>
+            <div class="guide-q-why" data-en="What can the store do — catalog, cart, payments, invoices, subscriptions">Ko veikals var darīt — katalogs, grozs, maksājumi, rēķini, abonementi</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <div class="guide-options">
+            <div class="guide-option">
+              <span class="guide-option-label">Product Catalog</span>
+              <span class="guide-option-desc">Preču katalogs ar kategorijām, filtriem un meklēšanu. Bez pirkšanas iespējas — tikai demonstrācija.</span>
+            </div>
+            <div class="guide-option">
+              <span class="guide-option-label">Shopping Cart</span>
+              <span class="guide-option-desc">Grozs + pasūtījuma process. Klients var pievienot preces, mainīt daudzumu un noformēt pasūtījumu.</span>
+            </div>
+            <div class="guide-option">
+              <span class="guide-option-label">Online Payments</span>
+              <span class="guide-option-desc">Reālie maksājumi — kartes, banklinki. Nepieciešams kopā ar Shopping Cart.</span>
+            </div>
+            <div class="guide-option">
+              <span class="guide-option-label">Invoicing / PDF</span>
+              <span class="guide-option-desc">Automātiska rēķinu ģenerēšana PDF formātā pēc katra pasūtījuma. Vajadzīgs B2B veikaliem.</span>
+            </div>
+            <div class="guide-option">
+              <span class="guide-option-label">Subscription Model</span>
+              <span class="guide-option-desc">Ikmēneša vai gada abonements — klients maksā regulāri un saņem piekļuvi vai preci automātiski.</span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon" style="background:rgba(255,149,0,0.12);color:#C47B00">PM</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Payment methods">Maksājumu metodes</div>
+            <div class="guide-q-why" data-en="More options = fewer abandoned carts">Vairāk variantu = mazāk pamesto grozu</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <div class="guide-options">
+            <div class="guide-option">
+              <span class="guide-option-label">Stripe</span>
+              <span class="guide-option-desc">Vadošais starptautiskais maksājumu pakalpojums. Visa/Mastercard + Apple/Google Pay vienā. Vienkārša integrācija, labs dizains.</span>
+            </div>
+            <div class="guide-option">
+              <span class="guide-option-label">Banklink (MakeCommerce)</span>
+              <span class="guide-option-desc"><strong>Banklink</strong> = tiešais maksājums caur Latvijas banku (Swedbank, SEB, Luminor, Citadele). Klients maksā savā internetbankā — ļoti uzticams Latvijā. Notiek caur MakeCommerce platformu.</span>
+            </div>
+            <div class="guide-option">
+              <span class="guide-option-label">PayPal</span>
+              <span class="guide-option-desc">Globāli populārs, īpaši starptautiskiem klientiem. Laba aizsardzība pircējam, augstākas komisijas.</span>
+            </div>
+            <div class="guide-option">
+              <span class="guide-option-label">Apple / Google Pay</span>
+              <span class="guide-option-desc">Ātrie mobilā maksājumi — klients apstiprina ar Face ID vai pirkstu. Palielina mobilās konversijas, jo nav jāievada kartes dati.</span>
+            </div>
+          </div>
+          <div class="guide-callout tip" style="margin-top:10px">
+            <strong>Ieteikums Latvijai:</strong> Stripe + Banklink = aptver 95% klientu vēlmju.
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ─── SADAĻA LG ─────────────────────────────────────────── -->
+    <section class="guide-section" id="sLG">
+      <div class="guide-section-head">
+        <div class="guide-letter lg">LG</div>
+        <div class="guide-section-meta">
+          <div class="guide-section-title" data-en="Logistics &amp; Operations">Loģistika un operācijas</div>
+          <div class="guide-section-desc" data-en="Appears when E-Commerce or Business Site is selected. Backend features — delivery, stock, admin panel, accounts.">Parādās ja izvēlēts E-Commerce vai Business Site. Servera puses funkcijas — piegāde, krājumi, admin panelis, konti.</div>
+        </div>
+      </div>
+
+      <div class="guide-callout" style="background:rgba(48,209,88,0.08);border-color:#30D158;margin-bottom:16px">
+        <strong>— Nosacīta sadaļa</strong> — parādās ja A solī izvēlēts E-Commerce vai Business Site.
+      </div>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon" style="background:rgba(48,209,88,0.12);color:#1A8A3A">DL</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Omniva / DPD — delivery integration">Omniva / DPD — piegādes integrācija</div>
+            <div class="guide-q-why" data-en="Automatic parcel locker list and tracking numbers">Automātisks pakomātu saraksts un izsekošanas numuri</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">API integrācija ar Omniva, DPD vai citiem kurjeriem. Mājaslapa automātiski ielādē tuvāko pakomātu sarakstu pēc pasta indeksa, ģenerē izsekošanas numurus un paziņojumus klientam.</p>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon" style="background:rgba(48,209,88,0.12);color:#1A8A3A">ST</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Stock Management">Stock Management</div>
+            <div class="guide-q-why" data-en="Automatic inventory tracking — you see what's running out">Automātiska krājumu uzraudzība — redzat, kas beidzas</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Sistēma automātiski samazina krājumus pēc katra pasūtījuma un brīdina kad prece gandrīz beigusies. Var sinhronizēt ar fizisko noliktavu skeneru.</p>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon" style="background:rgba(48,209,88,0.12);color:#1A8A3A">AD</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Admin Dashboard">Admin Dashboard</div>
+            <div class="guide-q-why" data-en="Secure panel to manage orders, products and content without touching code">Drošs panelis pasūtījumu, preču un satura pārvaldībai bez koda pieskāriena</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Privāta sadaļa priekš tava uzņēmuma — pievienot preces, rediģēt tekstus, apskatīt pasūtījumus, lejupielādēt atskaites. Nav jāzina kods.</p>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon" style="background:rgba(48,209,88,0.12);color:#1A8A3A">CA</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Customer Accounts">Customer Accounts</div>
+            <div class="guide-q-why" data-en="Clients can register, log in, track orders and manage preferences">Klienti var reģistrēties, ielogoties, sekot pasūtījumiem, pārvaldīt preferences</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Klientu konti ar pasūtījumu vēsturi, saglabātām adresēm un personalizētiem piedāvājumiem. Palielina atkārtoto pirkumu skaitu.</p>
+        </div>
+      </details>
+
+      <details class="guide-q">
+        <summary class="guide-q-head">
+          <div class="guide-q-icon" style="background:rgba(48,209,88,0.12);color:#1A8A3A">ML</div>
+          <div class="guide-q-text">
+            <div class="guide-q-label" data-en="Multi-language">Multi-language</div>
+            <div class="guide-q-why" data-en="Website available in multiple languages — LV, EN, RU or others">Mājaslapa pieejama vairākās valodās — LV, EN, RU vai citās</div>
+          </div>
+          <div class="guide-q-toggle">+</div>
+        </summary>
+        <div class="guide-q-body">
+          <p class="guide-q-intro">Pilna daudzvalodu sistēma — saturs, pogas, SEO meta dati visās valodās. Ievērojami palielina projekta apjomu, bet nepieciešams ja klienti nāk no vairākām valstīm.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- Final CTA within content -->
+    <div style="background:var(--surface);border:1px solid var(--border);padding:32px;text-align:center;margin-top:48px;">
+      <div style="font-size:20px;font-weight:700;letter-spacing:-0.02em;margin-bottom:8px;"><span class="lv-only">Esat gatavi aizpildīt anketu</span><span class="en-only">Ready to fill in the questionnaire</span></div>
+      <div style="font-size:15px;color:var(--text-2);margin-bottom:24px;max-width:400px;margin-left:auto;margin-right:auto;"><span class="lv-only">Aizpildīšana aizņems ~5 minūtes. Tikai klikšķini uz kartītēm — nekas jāraksta.</span><span class="en-only">It takes ~5 minutes. Just click cards — no typing required.</span></div>
+      <a href="anketa.html" class="btn-generate" style="max-width:320px;margin:0 auto;text-decoration:none;display:flex;" data-i18n="cta_btn">Sākt anketu</a>
+    </div>
+
+  </div>
+  </main>
+
+  <!-- Footer CTA -->
+  <section id="guide-cta">
+    <div class="guide-cta-title" data-i18n="cta_title">Gatavs izveidot mājaslapu?</div>
+    <p class="guide-cta-sub" data-i18n="cta_sub">Aizpildi anketu — tā ģenerē projekta plānu, ko AI izstrādā soli pa solim.</p>
+    <a href="anketa.html" class="btn-cta-white" data-i18n="cta_btn">
+      Sākt anketu
+    </a>
+  </section>
+
+</div>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────── -->
+<footer id="guide-footer">
+  <div class="guide-footer-inner">
+    <span class="guide-footer-copy">© 2026 AIOS DEVELOP · <span data-i18n="footer_rights">Visas tiesības aizsargātas</span></span>
+    <div class="guide-footer-links">
+      <a href="/" data-href-home data-i18n="nav_home">Galvenā</a>
+      <a href="anketa.html" data-i18n="nav_questionnaire">Anketa</a>
+      <a href="/#faq" data-href-faq>FAQ</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const GT = {
+    lv: {
+      nav_home:'Galvenā', nav_questionnaire:'Anketa', guide_header_label:'Izveides ceļvedis',
+      guide_eyebrow:'Pirms aizpildi anketu',
+      guide_hero_title:'Mājaslapas izveides ceļvedis',
+      guide_hero_sub:'8 soļi, tikai klikšķini — nav jāraksta teksts. Šis ceļvedis paskaidro, ko katra izvēle nozīmē praksē.',
+      cta_title:'Gatavs izveidot mājaslapu?',
+      cta_sub:'Aizpildi anketu — tā ģenerē projekta plānu, ko AI izstrādā soli pa solim.',
+      cta_btn:'Sākt anketu',
+      footer_rights:'Visas tiesības aizsargātas'
+    },
+    en: {
+      nav_home:'Home', nav_questionnaire:'Questionnaire', guide_header_label:'Website Guide',
+      guide_eyebrow:'Before filling in the questionnaire',
+      guide_hero_title:'Website creation guide',
+      guide_hero_sub:'8 steps, just click — no typing required. This guide explains what each choice means in practice.',
+      cta_title:'Ready to create a website?',
+      cta_sub:'Fill in the questionnaire — it generates a project plan that AI develops step by step.',
+      cta_btn:'Start questionnaire',
+      footer_rights:'All rights reserved'
+    }
+  };
+
+  function setLangGuide(lang) {
+    const inIframe = document.documentElement.classList.contains('in-iframe');
+    document.documentElement.className = 'lang-' + lang + (inIframe ? ' in-iframe' : '');
+    document.title = lang === 'en'
+      ? 'Website creation guide — AIOS DEVELOP'
+      : 'Mājaslapas izveides ceļvedis — AIOS DEVELOP';
+    localStorage.setItem('lang', lang);
+    const t = GT[lang] || GT.lv;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+    if (lang === 'en') {
+      document.querySelectorAll('[data-en]').forEach(el => {
+        if (!el._origLv) el._origLv = el.textContent;
+        el.textContent = el.dataset.en;
+      });
+    } else {
+      document.querySelectorAll('[data-en]').forEach(el => {
+        if (el._origLv) el.textContent = el._origLv;
+      });
+    }
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+    document.documentElement.lang = lang;
+  }
+
+  (function() {
+    if (window.self !== window.top) {
+      document.documentElement.classList.add('in-iframe');
+    }
+    const lang = localStorage.getItem('lang') || 'lv';
+    setLangGuide(lang);
+  })();
+
+  // Smooth scroll for nav pills
+  document.querySelectorAll('.snav-pill').forEach(pill => {
+    pill.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(pill.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  // Highlight section referenced via URL hash
+  const hash = window.location.hash;
+  if (hash) {
+    const target = document.querySelector(hash);
+    if (target && target.classList.contains('guide-section')) {
+      target.classList.add('highlighted');
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
+      setTimeout(() => {
+        target.style.transition = 'background 2s ease, border-left-color 2s ease, padding-left 0.3s ease';
+      }, 4000);
+    }
+  }
+</script>
+<script src="config.js"></script>
+<script src="track.js"></script>
+<script>
+  // ─── Guide analytics ──────────────────────────────────────────
+  (function () {
+    const tracked = new Set();
+
+    // Section views via IntersectionObserver (50% redzams)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !tracked.has(entry.target.id)) {
+          tracked.add(entry.target.id);
+          window.AIOS_TRACK?.('section_view', { section: entry.target.id });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('.guide-section[id]').forEach(el => observer.observe(el));
+
+    // CTA clicks
+    document.querySelectorAll('a[href="anketa.html"], .btn-generate, .btn-cta-white').forEach(el => {
+      el.addEventListener('click', (e) => {
+        window.AIOS_TRACK?.('cta_click', { label: el.textContent.trim().slice(0, 40) });
+        // Iframe mode: aizvēr guide overlay un atgriežas pie anketas
+        if (window.self !== window.top) {
+          e.preventDefault();
+          try { window.parent.closeGuideOverlay(); } catch(_) {}
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>

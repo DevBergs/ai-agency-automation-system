@@ -1,0 +1,157 @@
+{
+  "_comment": "Style → recommended hero, layouts, motion, hover combinations. Primary = best match, alternates = valid options.",
+  "ST-01": {
+    "name": "Minimal SaaS",
+    "hero": { "primary": "HI-8", "alternates": ["H6", "H2"] },
+    "layouts": { "primary": "LY-01", "alternates": ["LY-15", "LY-20"] },
+    "motion": { "primary": "MO-01", "alternates": ["MO-03", "MO-04"] },
+    "hover": { "primary": "HV-S1", "alternates": ["HV-G1", "HV-R1"] }
+  },
+  "ST-02": {
+    "name": "Neo Editorial",
+    "hero": { "primary": "HI-1", "alternates": ["H4", "H2"] },
+    "layouts": { "primary": "LY-14", "alternates": ["LY-04", "LY-19"] },
+    "motion": { "primary": "MO-12", "alternates": ["MO-11", "MO-08"] },
+    "hover": { "primary": "HV-R2", "alternates": ["HV-T1", "HV-C2"] }
+  },
+  "ST-03": {
+    "name": "Luxury Editorial",
+    "hero": { "primary": "HI-7", "alternates": ["H3", "H4"] },
+    "layouts": { "primary": "LY-05", "alternates": ["LY-12", "LY-21"] },
+    "motion": { "primary": "MO-13", "alternates": ["MO-11", "MO-10"] },
+    "hover": { "primary": "HV-G2", "alternates": ["HV-R3", "HV-C1"] }
+  },
+  "ST-04": {
+    "name": "Organic Brand",
+    "hero": { "primary": "H3", "alternates": ["H1", "H2"] },
+    "layouts": { "primary": "LY-08", "alternates": ["LY-04", "LY-05"] },
+    "motion": { "primary": "MO-09", "alternates": ["MO-05", "MO-07"] },
+    "hover": { "primary": "HV-S2", "alternates": ["HV-G1", "HV-C1"] }
+  },
+  "ST-05": {
+    "name": "Editorial Photo",
+    "hero": { "primary": "HI-9", "alternates": ["H3", "H2"] },
+    "layouts": { "primary": "LY-04", "alternates": ["LY-05", "LY-21"] },
+    "motion": { "primary": "MO-10", "alternates": ["MO-11", "MO-03"] },
+    "hover": { "primary": "HV-R3", "alternates": ["HV-G2", "HV-S2"] }
+  },
+  "ST-06": {
+    "name": "Aurora Personal",
+    "hero": { "primary": "HI-10", "alternates": ["H1", "H2"] },
+    "layouts": { "primary": "LY-03", "alternates": ["LY-17", "LY-20"] },
+    "motion": { "primary": "MO-07", "alternates": ["MO-05", "MO-06"] },
+    "hover": { "primary": "HV-G3", "alternates": ["HV-M1", "HV-S2"] }
+  },
+  "ST-07": {
+    "name": "Soft Motion AI",
+    "hero": { "primary": "HI-4", "alternates": ["H1", "H6"] },
+    "layouts": { "primary": "LY-01", "alternates": ["LY-13", "LY-15"] },
+    "motion": { "primary": "MO-07", "alternates": ["MO-09", "MO-05"] },
+    "hover": { "primary": "HV-S1", "alternates": ["HV-G1", "HV-C1"] }
+  },
+  "ST-08": {
+    "name": "Bold Wellness",
+    "hero": { "primary": "H2", "alternates": ["H1", "H3"] },
+    "layouts": { "primary": "LY-02", "alternates": ["LY-08", "LY-01"] },
+    "motion": { "primary": "MO-09", "alternates": ["MO-03", "MO-05"] },
+    "hover": { "primary": "HV-C2", "alternates": ["HV-G1", "HV-S2"] }
+  },
+  "ST-09": {
+    "name": "Sport Local",
+    "hero": { "primary": "H2", "alternates": ["H3", "H1"] },
+    "layouts": { "primary": "LY-02", "alternates": ["LY-08", "LY-01"] },
+    "motion": { "primary": "MO-03", "alternates": ["MO-08", "MO-01"] },
+    "hover": { "primary": "HV-C3", "alternates": ["HV-S2", "HV-G1"] }
+  },
+  "ST-10": {
+    "name": "Premium Sport",
+    "hero": { "primary": "H3", "alternates": ["H2", "H4"] },
+    "layouts": { "primary": "LY-06", "alternates": ["LY-05", "LY-04"] },
+    "motion": { "primary": "MO-11", "alternates": ["MO-10", "MO-08"] },
+    "hover": { "primary": "HV-G2", "alternates": ["HV-R3", "HV-T1"] }
+  },
+  "ST-11": {
+    "name": "Dark Tech",
+    "hero": { "primary": "H5", "alternates": ["H4", "H6"] },
+    "layouts": { "primary": "LY-01", "alternates": ["LY-09", "LY-15"] },
+    "motion": { "primary": "MO-04", "alternates": ["MO-01", "MO-03"] },
+    "hover": { "primary": "HV-G1", "alternates": ["HV-R1", "HV-C2"] }
+  },
+  "ST-12": {
+    "name": "System Dashboard",
+    "hero": { "primary": "H5", "alternates": ["H2", "H6"] },
+    "layouts": { "primary": "LY-16", "alternates": ["LY-09", "LY-01"] },
+    "motion": { "primary": "MO-04", "alternates": ["MO-01", "MO-02"] },
+    "hover": { "primary": "HV-G1", "alternates": ["HV-R1", "HV-S1"] }
+  },
+  "ST-13": {
+    "name": "Conversion Direct",
+    "hero": { "primary": "H1", "alternates": ["H2", "H6"] },
+    "layouts": { "primary": "LY-02", "alternates": ["LY-08", "LY-09"] },
+    "motion": { "primary": "MO-01", "alternates": ["MO-03", "MO-02"] },
+    "hover": { "primary": "HV-S1", "alternates": ["HV-G1", "HV-R1"] }
+  },
+  "ST-14": {
+    "name": "Vibrant Directory",
+    "hero": { "primary": "H1", "alternates": ["H2", "H5"] },
+    "layouts": { "primary": "LY-10", "alternates": ["LY-15", "LY-16"] },
+    "motion": { "primary": "MO-14", "alternates": ["MO-03", "MO-08"] },
+    "hover": { "primary": "HV-C2", "alternates": ["HV-S2", "HV-G2"] }
+  },
+  "ST-15": {
+    "name": "Dark Magazine",
+    "hero": { "primary": "H4", "alternates": ["H3", "H2"] },
+    "layouts": { "primary": "LY-11", "alternates": ["LY-12", "LY-14"] },
+    "motion": { "primary": "MO-11", "alternates": ["MO-12", "MO-08"] },
+    "hover": { "primary": "HV-R2", "alternates": ["HV-C1", "HV-G2"] }
+  },
+  "ST-16": {
+    "name": "Narrative Cinematic",
+    "hero": { "primary": "H3", "alternates": ["H4", "H7"] },
+    "layouts": { "primary": "LY-12", "alternates": ["LY-13", "LY-05"] },
+    "motion": { "primary": "MO-13", "alternates": ["MO-11", "MO-10"] },
+    "hover": { "primary": "HV-G3", "alternates": ["HV-R4", "HV-T2"] }
+  },
+  "ST-17": {
+    "name": "Spatial Depth",
+    "hero": { "primary": "HI-2", "alternates": ["HI-6", "H4"] },
+    "layouts": { "primary": "LY-13", "alternates": ["LY-06", "LY-14"] },
+    "motion": { "primary": "MO-16", "alternates": ["MO-06", "MO-11"] },
+    "hover": { "primary": "HV-T2", "alternates": ["HV-G3", "HV-M2"] }
+  },
+  "ST-18": {
+    "name": "Neo Brutalist",
+    "hero": { "primary": "HI-3", "alternates": ["H4", "H7"] },
+    "layouts": { "primary": "LY-18", "alternates": ["LY-19", "LY-14"] },
+    "motion": { "primary": "MO-15", "alternates": ["MO-12", "MO-11"] },
+    "hover": { "primary": "HV-T3", "alternates": ["HV-C3", "HV-M2"] }
+  },
+  "ST-19": {
+    "name": "Brutafresh",
+    "hero": { "primary": "HI-3", "alternates": ["H4", "H1"] },
+    "layouts": { "primary": "LY-18", "alternates": ["LY-02", "LY-15"] },
+    "motion": { "primary": "MO-14", "alternates": ["MO-15", "MO-12"] },
+    "hover": { "primary": "HV-C3", "alternates": ["HV-T3", "HV-G2"] }
+  },
+  "ST-20": {
+    "name": "Soft Motion",
+    "hero": { "primary": "HI-4", "alternates": ["H1", "H6"] },
+    "layouts": { "primary": "LY-01", "alternates": ["LY-17", "LY-03"] },
+    "motion": { "primary": "MO-09", "alternates": ["MO-07", "MO-05"] },
+    "hover": { "primary": "HV-S2", "alternates": ["HV-G1", "HV-C1"] }
+  },
+  "ST-21": {
+    "name": "Grid Atelier",
+    "hero": { "primary": "HI-5", "alternates": ["H4", "H2"] },
+    "layouts": { "primary": "LY-14", "alternates": ["LY-19", "LY-04"] },
+    "motion": { "primary": "MO-12", "alternates": ["MO-03", "MO-06"] },
+    "hover": { "primary": "HV-CU1", "alternates": ["HV-R2", "HV-T1"] }
+  },
+  "ST-22": {
+    "name": "Studio Minimal",
+    "hero": { "primary": "H6", "alternates": ["H4", "H2"] },
+    "layouts": { "primary": "LY-04", "alternates": ["LY-03", "LY-14"] },
+    "motion": { "primary": "MO-01", "alternates": ["MO-10", "MO-03"] },
+    "hover": { "primary": "HV-R1", "alternates": ["HV-S1", "HV-C1"] }
+  }
+}

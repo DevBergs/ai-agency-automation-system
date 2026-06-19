@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIOS.LV — Tīmekļa izstrāde Latvijā | Stratēģija, Dizains, Tehnoloģija</title>
+  <meta name="description" content="AIOS.LV — tīmekļa projektu izstrāde Latvijā. Mājaslapa, biedru portāls, e-komercija. Strukturēts process: stratēģija, dizains, saturs, tehnoloģija.">
+  <meta name="keywords" content="tīmekļa izstrāde Latvijā, mājaslapa cena, web dizains Rīga, mājaslapa uzņēmumam, AIOS, aios.lv">
+  <link rel="canonical" href="https://aios.lv/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AIOS.LV — Tīmekļa izstrāde Latvijā">
+  <meta property="og:description" content="Mājaslapa, biedru portāls, e-komercija. Strukturēts process — skaidri soļi, paredzams rezultāts.">
+  <meta property="og:url" content="https://aios.lv/">
+  <meta property="og:image" content="https://aios.lv/og-image.png">
+  <meta property="og:locale" content="lv_LV">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AIOS.LV — Tīmekļa izstrāde Latvijā">
+  <meta name="twitter:description" content="Mājaslapa, biedru portāls, e-komercija. Strukturēts process — skaidri soļi, paredzams rezultāts.">
+  <meta name="twitter:image" content="https://aios.lv/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="/aios-icon.svg">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <meta name="robots" content="index, follow">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "AIOS",
+    "url": "https://aios.lv",
+    "description": "Tīmekļa projektu izstrāde Latvijā — mājaslapa, biedru portāls, e-komercija.",
+    "address": { "@type": "PostalAddress", "addressCountry": "LV" },
+    "areaServed": "LV",
+    "serviceType": ["Tīmekļa izstrāde", "Web dizains", "SEO"],
+    "inLanguage": "lv"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+    :root {
+      --bg:        #FFFFFF;
+      --text:      #0A0A0A;
+      --muted:     #888888;
+      --border:    #E5E5E5;
+      --surface:   #F7F7F7;
+      --font:      'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --mono:      'JetBrains Mono', 'Courier New', monospace;
+      --max-w:     1080px;
+      --pad-x:     clamp(20px, 5vw, 56px);
+      --pad-sec:   clamp(64px, 10vw, 120px);
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 52px;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-x);
+      height: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+    }
+    .nav-link {
+      font-size: 12px; color: var(--muted); text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.15s;
+    }
+    .nav-link:hover { color: var(--text); }
+    .nav-cta {
+      font-size: 12px; font-weight: 500; color: var(--text);
+      text-decoration: none; letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--text);
+      padding-bottom: 1px;
+      transition: opacity 0.15s;
+    }
+    .nav-cta:hover { opacity: 0.5; }
+    .lang-switch {
+      display: flex; align-items: center; gap: 2px;
+      font-family: var(--mono); font-size: 11px;
+    }
+    .lang-switch button {
+      background: none; border: none; cursor: pointer;
+      color: var(--muted); padding: 3px 5px; letter-spacing: 0.06em;
+      border-radius: 3px; transition: color 0.15s, background 0.15s;
+    }
+    .lang-switch button:hover { color: var(--text); }
+    .lang-switch button.active { color: var(--text); background: var(--border); font-weight: 600; }
+
+    /* ─── LAYOUT ──────────────────────────────────────────── */
+    .section {
+      max-width: var(--max-w); margin: 0 auto;
+      padding: var(--pad-sec) var(--pad-x);
+    }
+    .divider {
+      max-width: var(--max-w); margin: 0 auto;
+      height: 1px; background: var(--border);
+      padding: 0 var(--pad-x);
+    }
+    .divider-full { height: 1px; background: var(--border); }
+
+    /* ─── SECTION HEADER ──────────────────────────────────── */
+    .sec-meta {
+      display: flex; align-items: baseline;
+      gap: 16px; margin-bottom: clamp(40px, 6vw, 72px);
+    }
+    .sec-index {
+      font-family: var(--mono);
+      font-size: 10px; font-weight: 500;
+      letter-spacing: 0.12em; color: var(--muted);
+      flex-shrink: 0; padding-top: 2px;
+    }
+    .sec-display {
+      font-family: var(--font);
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 700; letter-spacing: -0.04em;
+      line-height: 0.92; color: var(--text);
+      text-transform: lowercase;
+    }
+
+    /* ─── HERO ────────────────────────────────────────────── */
+    .hero {
+      min-height: 100svh; display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 52px var(--pad-x) clamp(48px, 8vw, 80px);
+      max-width: 100%;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .hero-inner {
+      max-width: var(--max-w); margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: flex-end; gap: 48px;
+    }
+    .hero-label {
+      font-family: var(--mono);
+      font-size: 10px; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: clamp(16px, 3vw, 28px);
+    }
+    .hero-h1 {
+      font-size: clamp(3.2rem, 8vw, 8rem);
+      font-weight: 700; letter-spacing: -0.05em;
+      line-height: 0.9; color: var(--text);
+      margin-bottom: clamp(24px, 4vw, 40px);
+    }
+    .hero-h1 em {
+      font-style: normal; color: var(--muted);
+    }
+    .hero-sub {
+      font-size: clamp(14px, 1.8vw, 16px);
+      color: var(--muted); line-height: 1.6;
+      max-width: 440px; margin-bottom: clamp(28px, 4vw, 44px);
+    }
+    .hero-actions {
+      display: flex; align-items: center; gap: 32px;
+    }
+    .btn-primary {
+      font-size: 13px; font-weight: 500;
+      color: var(--bg); background: var(--text);
+      text-decoration: none; padding: 11px 24px;
+      letter-spacing: 0.02em;
+      transition: opacity 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.75; }
+    .btn-ghost {
+      font-size: 13px; color: var(--muted);
+      text-decoration: none; border-bottom: 1px solid var(--border);
+      padding-bottom: 1px; transition: color 0.15s, border-color 0.15s;
+      letter-spacing: 0.02em;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+
+    /* Hero meta — labajā pusē */
+    .hero-meta {
+      display: flex; flex-direction: column;
+      align-items: flex-end; gap: 20px;
+      padding-bottom: 4px;
+    }
+    .hero-meta-item {
+      text-align: right;
+    }
+    .hero-meta-val {
+      font-family: var(--mono);
+      font-size: 28px; font-weight: 600;
+      letter-spacing: -0.03em; line-height: 1;
+      display: block;
+    }
+    .hero-meta-label {
+      font-size: 10px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted);
+      margin-top: 3px; display: block;
+    }
+    .hero-meta-sep {
+      width: 1px; height: 32px; background: var(--border);
+      margin: 0 0 0 auto;
+    }
+
+    /* ─── PROCESS ─────────────────────────────────────────── */
+    .steps-list {
+      display: flex; flex-direction: column;
+    }
+    .step-row {
+      display: grid;
+      grid-template-columns: 48px 1fr 200px;
+      align-items: start;
+      gap: 24px;
+      padding: clamp(20px, 3vw, 32px) 0;
+      border-top: 1px solid var(--border);
+    }
+    .step-row:last-child { border-bottom: 1px solid var(--border); }
+    .step-num {
+      font-family: var(--mono);
+      font-size: 11px; font-weight: 500;
+      letter-spacing: 0.1em; color: var(--muted);
+      padding-top: 3px;
+    }
+    .step-title {
+      font-size: clamp(17px, 2.2vw, 22px);
+      font-weight: 600; letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .step-desc {
+      font-size: 14px; color: var(--muted);
+      line-height: 1.65; max-width: 520px;
+    }
+    .step-tag {
+      font-family: var(--mono);
+      font-size: 10px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted);
+      text-align: right; padding-top: 4px;
+    }
+
+    /* ─── SERVICES (posmi) ────────────────────────────────── */
+    .posms-list {
+      display: flex; flex-direction: column;
+    }
+    .posms-row {
+      display: grid;
+      grid-template-columns: 48px 1fr 120px;
+      align-items: center;
+      gap: 24px;
+      padding: clamp(16px, 2.5vw, 24px) 0;
+      border-top: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+    .posms-row:last-child { border-bottom: 1px solid var(--border); }
+    .posms-row--dark {
+      background: var(--text);
+      margin: 0 calc(-1 * var(--pad-x));
+      padding-left: var(--pad-x); padding-right: var(--pad-x);
+    }
+    .posms-num {
+      font-family: var(--mono);
+      font-size: 10px; font-weight: 500;
+      letter-spacing: 0.1em; color: var(--muted);
+    }
+    .posms-row--dark .posms-num { color: rgba(255,255,255,0.3); }
+
+    .posms-content {}
+    .posms-name {
+      font-size: clamp(15px, 2vw, 18px);
+      font-weight: 600; letter-spacing: -0.02em;
+      margin-bottom: 3px;
+    }
+    .posms-row--dark .posms-name { color: #fff; }
+    .posms-desc {
+      font-size: 13px; color: var(--muted); line-height: 1.5;
+    }
+    .posms-row--dark .posms-desc { color: rgba(255,255,255,0.4); }
+
+    .posms-badge {
+      font-family: var(--mono);
+      font-size: 10px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted);
+      text-align: right;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      white-space: nowrap;
+      justify-self: end;
+    }
+    .posms-row--dark .posms-badge {
+      border-color: rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.25);
+    }
+    .posms-badge--check {
+      border-color: var(--text);
+      color: var(--text);
+    }
+    .posms-row--dark .posms-badge--check {
+      border-color: rgba(255,255,255,0.5);
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ─── WHY ─────────────────────────────────────────────── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .why-item {
+      padding: clamp(24px, 4vw, 40px);
+      border: 1px solid var(--border);
+      margin: -1px 0 0 -1px; /* collapse borders */
+    }
+    .why-num {
+      font-family: var(--mono);
+      font-size: 10px; letter-spacing: 0.1em;
+      color: var(--muted); margin-bottom: 20px;
+    }
+    .why-title {
+      font-size: clamp(16px, 1.8vw, 19px);
+      font-weight: 600; letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .why-desc {
+      font-size: 13px; color: var(--muted); line-height: 1.7;
+    }
+
+    /* ─── CTA SECTION ─────────────────────────────────────── */
+    .cta-section {
+      background: var(--text);
+      padding: clamp(64px, 10vw, 120px) var(--pad-x);
+    }
+    .cta-inner {
+      max-width: var(--max-w); margin: 0 auto;
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: end; gap: 48px;
+    }
+    .cta-display {
+      font-size: clamp(2.4rem, 6vw, 6rem);
+      font-weight: 700; letter-spacing: -0.05em;
+      line-height: 0.92; color: #fff;
+    }
+    .cta-display em {
+      font-style: italic;
+      font-family: Georgia, 'Times New Roman', serif;
+      color: rgba(255,255,255,0.5);
+    }
+    .cta-right {
+      display: flex; flex-direction: column;
+      align-items: flex-end; gap: 20px;
+    }
+    .cta-sub {
+      font-size: 13px; color: rgba(255,255,255,0.45);
+      text-align: right; max-width: 220px; line-height: 1.6;
+    }
+    .btn-cta {
+      font-size: 13px; font-weight: 500;
+      color: var(--text); background: #fff;
+      text-decoration: none; padding: 12px 24px;
+      letter-spacing: 0.02em;
+      transition: opacity 0.15s; white-space: nowrap;
+    }
+    .btn-cta:hover { opacity: 0.85; }
+
+    /* ─── FAQ ─────────────────────────────────────────────── */
+    .faq-list { display: flex; flex-direction: column; }
+    .faq-item { border-top: 1px solid var(--border); }
+    .faq-item:last-child { border-bottom: 1px solid var(--border); }
+    .faq-q {
+      width: 100%; background: none; border: none;
+      font-family: var(--font);
+      font-size: clamp(14px, 1.8vw, 16px);
+      font-weight: 500; color: var(--text);
+      padding: clamp(16px, 2.5vw, 22px) 0;
+      text-align: left; cursor: pointer;
+      display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+      letter-spacing: -0.01em;
+      transition: color 0.15s;
+    }
+    .faq-q:hover { color: var(--muted); }
+    .faq-icon {
+      font-size: 18px; font-weight: 300;
+      color: var(--muted); flex-shrink: 0;
+      line-height: 1; transition: transform 0.25s ease;
+      font-family: var(--font);
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      font-size: 14px; color: var(--muted);
+      line-height: 1.7; max-width: 640px;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .faq-item.open .faq-a { max-height: 300px; padding-bottom: clamp(16px, 2.5vw, 24px); }
+
+    /* ─── FOOTER ──────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+    }
+    .footer-top {
+      max-width: var(--max-w); margin: 0 auto;
+      padding: clamp(40px, 6vw, 64px) var(--pad-x);
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: 40px;
+    }
+    .footer-brand {
+      font-family: var(--mono);
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 0.08em; margin-bottom: 14px;
+    }
+    .footer-tagline {
+      font-size: 13px; color: var(--muted);
+      line-height: 1.55; max-width: 240px;
+      margin-bottom: 20px;
+    }
+    .footer-contact {
+      font-size: 13px; color: var(--muted); margin-bottom: 5px;
+    }
+    .footer-contact a { color: inherit; text-decoration: none; }
+    .footer-contact a:hover { color: var(--text); }
+    .footer-col-title {
+      font-family: var(--mono);
+      font-size: 9px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 18px;
+    }
+    .footer-link {
+      display: block; font-size: 13px;
+      color: var(--muted); text-decoration: none;
+      margin-bottom: 10px; transition: color 0.15s;
+      letter-spacing: -0.01em;
+    }
+    .footer-link:hover { color: var(--text); }
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      max-width: var(--max-w); margin: 0 auto;
+      padding: 16px var(--pad-x);
+      display: flex; align-items: center;
+      justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .footer-copy {
+      font-family: var(--mono);
+      font-size: 11px; color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .footer-legal { display: flex; gap: 20px; }
+    .footer-legal a {
+      font-size: 12px; color: var(--muted);
+      text-decoration: none; transition: color 0.15s;
+    }
+    .footer-legal a:hover { color: var(--text); }
+
+    /* ─── COOKIE BANNER ───────────────────────────────────── */
+    #cookie-bar {
+      position: fixed; bottom: 20px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 300; background: var(--text);
+      padding: 14px 20px;
+      display: flex; align-items: center; gap: 16px;
+      max-width: 560px; width: calc(100% - 40px);
+      animation: slideUp .3s ease;
+    }
+    @keyframes slideUp {
+      from { opacity:0; transform: translateX(-50%) translateY(10px); }
+      to   { opacity:1; transform: translateX(-50%) translateY(0); }
+    }
+    #cookie-bar.hidden { display: none; }
+    .cookie-text { font-size: 12px; color: rgba(255,255,255,0.6); flex: 1; line-height: 1.5; }
+    .cookie-btns { display: flex; gap: 8px; flex-shrink: 0; }
+    .cookie-acc {
+      font-size: 12px; font-weight: 500;
+      color: var(--text); background: #fff;
+      border: none; padding: 7px 14px;
+      cursor: pointer; font-family: var(--font);
+      transition: opacity .15s;
+    }
+    .cookie-acc:hover { opacity: .85; }
+    .cookie-dec {
+      font-size: 12px; color: rgba(255,255,255,0.5);
+      background: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 7px 12px;
+      cursor: pointer; font-family: var(--font);
+      transition: color .15s, border-color .15s;
+    }
+    .cookie-dec:hover { color: rgba(255,255,255,0.8); border-color: rgba(255,255,255,0.4); }
+
+    /* ─── LANG MODAL ──────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(4px);
+      z-index: 400; display: flex;
+      align-items: center; justify-content: center; padding: 20px;
+      opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 40px; max-width: 520px; width: 100%;
+      max-height: 80vh; overflow-y: auto;
+      transform: translateY(8px); transition: transform .2s;
+    }
+    .modal-overlay.open .modal { transform: translateY(0); }
+    .modal h2 {
+      font-size: 20px; font-weight: 700;
+      letter-spacing: -0.03em; margin-bottom: 20px;
+    }
+    .modal-body { font-size: 14px; color: var(--muted); line-height: 1.7; }
+    .modal-body h3 {
+      font-size: 13px; font-weight: 600;
+      color: var(--text); margin: 16px 0 6px;
+    }
+    .modal-close {
+      float: right; background: none; border: none;
+      font-size: 20px; cursor: pointer; color: var(--muted);
+      font-family: var(--font); transition: color .15s;
+      line-height: 1;
+    }
+    .modal-close:hover { color: var(--text); }
+
+    /* ── Solutions ── */
+    .solutions-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); border:1px solid var(--border); }
+    .sol-card { padding:28px 28px 32px; background:var(--bg); }
+    .sol-card--accent { background:var(--surface); }
+    .sol-tag { font-family:var(--mono); font-size:9px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; }
+    .sol-title { font-size:15px; font-weight:700; letter-spacing:-.01em; margin-bottom:10px; line-height:1.35; }
+    .sol-desc { font-size:12px; color:var(--muted); line-height:1.65; margin-bottom:14px; }
+    .sol-list { margin:0; padding:0; list-style:none; }
+    .sol-list li { font-size:12px; padding:5px 0; padding-left:14px; position:relative; border-bottom:1px solid var(--border); color:var(--text-2); }
+    .sol-list li:last-child { border:none; }
+    .sol-list li::before { content:'→'; position:absolute; left:0; color:var(--muted); }
+
+    /* ── Examples ── */
+    .section-sub { font-size:13px; color:var(--muted); margin:0 0 28px; }
+    .examples-row { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .example-card {}
+    .example-browser { border:1px solid var(--border); background:var(--surface); }
+    .browser-bar { display:flex; align-items:center; gap:10px; padding:8px 12px; border-bottom:1px solid var(--border); background:var(--bg); }
+    .browser-dots { display:flex; gap:4px; }
+    .browser-dots span { width:7px; height:7px; border-radius:50%; background:var(--border); display:block; }
+    .browser-url { font-family:var(--mono); font-size:9px; color:var(--muted); }
+    .example-screen { height:160px; padding:10px; overflow:hidden; position:relative; }
+    .example-label { font-size:13px; font-weight:700; margin-top:12px; }
+    .example-desc { font-size:11px; color:var(--muted); margin-top:3px; }
+    /* Landing mockup */
+    .ex-landing { background:var(--bg); }
+    .ex-nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .ex-logo { width:32px; height:8px; background:var(--text); }
+    .ex-nav-links { display:flex; gap:6px; }
+    .ex-nav-links span { width:20px; height:5px; background:var(--border); display:block; border-radius:1px; }
+    .ex-hero-block { margin-bottom:12px; }
+    .ex-headline { width:70%; height:10px; background:var(--text); margin-bottom:6px; border-radius:1px; }
+    .ex-subline { width:55%; height:6px; background:var(--border); margin-bottom:10px; border-radius:1px; }
+    .ex-btn { width:28%; height:18px; background:var(--text); border-radius:1px; }
+    .ex-features { display:flex; gap:6px; }
+    .ex-feat { flex:1; height:36px; background:var(--surface); border:1px solid var(--border); }
+    /* Shop mockup */
+    .ex-shop .ex-cart { font-size:12px; }
+    .ex-product-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+    .ex-product { background:var(--surface); border:1px solid var(--border); padding:6px; }
+    .ex-product--wide { grid-column:1/3; display:flex; gap:6px; }
+    .ex-prod-img { width:100%; height:36px; background:var(--border); margin-bottom:4px; }
+    .ex-product--wide .ex-prod-img { width:50%; height:40px; margin:0; }
+    .ex-prod-title { height:5px; background:var(--text); width:60%; border-radius:1px; margin-bottom:3px; }
+    .ex-prod-price { height:5px; background:var(--border); width:35%; border-radius:1px; }
+    /* Portal mockup */
+    .ex-portal { display:flex; padding:0; gap:0; }
+    .ex-sidebar { width:28px; background:var(--text); padding:8px 4px; display:flex; flex-direction:column; gap:4px; }
+    .ex-sb-item { height:8px; background:rgba(255,255,255,.15); border-radius:1px; }
+    .ex-sb-item.active { background:rgba(255,255,255,.5); }
+    .ex-portal-main { flex:1; padding:8px; }
+    .ex-stats { display:flex; gap:4px; margin-bottom:8px; }
+    .ex-stat { flex:1; height:24px; background:var(--surface); border:1px solid var(--border); }
+    .ex-table-mock { display:flex; flex-direction:column; gap:3px; }
+    .ex-row { height:10px; background:var(--surface); border:1px solid var(--border); }
+
+    /* ── Value ── */
+    .value-split { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-bottom:48px; }
+    .value-headline { font-size:22px; font-weight:700; letter-spacing:-.02em; line-height:1.3; margin:0 0 16px; }
+    .value-headline em { font-style:normal; color:var(--muted); }
+    .value-body { font-size:13px; color:var(--muted); line-height:1.7; margin:0 0 12px; }
+    .value-item { display:flex; gap:16px; padding:14px 0; border-bottom:1px solid var(--border); align-items:flex-start; }
+    .value-item:last-child { border:none; }
+    .value-icon { font-size:16px; color:var(--muted); width:20px; flex-shrink:0; margin-top:1px; }
+    .value-item-title { font-size:13px; font-weight:700; margin-bottom:2px; }
+    .value-item-desc { font-size:11px; color:var(--muted); line-height:1.55; }
+    .platform-compare { border:1px solid var(--border); }
+    .compare-title { padding:14px 20px; font-family:var(--mono); font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--border); }
+    .compare-grid { display:grid; grid-template-columns:1fr 1fr; }
+    .compare-col { padding:16px 20px; }
+    .compare-col--bad { border-right:1px solid var(--border); }
+    .compare-col-label { font-family:var(--mono); font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:10px; color:var(--muted); }
+    .compare-col--good .compare-col-label { color:var(--text); }
+    .compare-row { font-size:12px; padding:6px 0; border-bottom:1px solid var(--border); color:var(--muted); }
+    .compare-row:last-child { border:none; }
+    .compare-col--good .compare-row { color:var(--text-2); }
+    .compare-col--bad .compare-row::before { content:'— '; }
+    .compare-col--good .compare-row::before { content:'✓ '; color:#3D5C3A; }
+
+    /* ─── DARBI ──────────────────────────────────────────────── */
+    .darbi-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; border: 1px solid var(--border);
+    }
+    .darbi-card {
+      display: flex; flex-direction: column;
+      padding: 0;
+      border-right: 1px solid var(--border);
+      text-decoration: none; color: var(--text);
+      transition: background 0.18s;
+      overflow: hidden;
+    }
+    .darbi-card:last-child { border-right: none; }
+    .darbi-card:hover { background: var(--surface); }
+
+    /* Browser preview window */
+    .darbi-browser {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .darbi-browser-bar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 10px; border-bottom: 1px solid var(--border);
+      background: var(--bg); height: 26px;
+    }
+    .darbi-browser-dots { display: flex; gap: 4px; }
+    .darbi-browser-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--border); display: block; }
+    .darbi-browser-url { font-family: var(--mono); font-size: 8px; color: var(--muted); }
+    .darbi-browser-screen {
+      height: 150px; overflow: hidden;
+      position: relative; background: var(--surface);
+    }
+    .darbi-browser-screen img {
+      width: 100%; height: auto; display: block;
+      object-fit: cover; object-position: top;
+    }
+
+    /* Card body */
+    .darbi-body {
+      display: flex; flex-direction: column; flex: 1;
+      padding: clamp(20px, 3vw, 32px);
+    }
+    .darbi-num {
+      font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.1em; color: var(--muted); margin-bottom: 16px;
+    }
+    .darbi-type {
+      font-family: var(--mono); font-size: 9px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 14px;
+      border-left: 2px solid var(--border); padding-left: 8px;
+    }
+    .darbi-title {
+      font-size: clamp(20px, 2.4vw, 26px); font-weight: 700;
+      letter-spacing: -0.03em; line-height: 1; margin-bottom: 12px;
+    }
+    .darbi-desc {
+      font-size: 13px; color: var(--muted);
+      line-height: 1.65; margin-bottom: 20px; flex: 1;
+    }
+    .darbi-tags {
+      font-family: var(--mono); font-size: 9px;
+      letter-spacing: 0.08em; color: var(--muted); margin-bottom: 18px;
+    }
+    .darbi-link {
+      font-size: 12px; font-weight: 500; color: var(--text);
+      letter-spacing: 0.02em; align-self: flex-start;
+      border-bottom: 1px solid var(--text); padding-bottom: 1px;
+      transition: opacity 0.15s;
+    }
+    .darbi-card:hover .darbi-link { opacity: 0.5; }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-meta { display: none; }
+      .step-row { grid-template-columns: 36px 1fr; }
+      .step-tag { display: none; }
+      .posms-row { grid-template-columns: 36px 1fr; }
+      .posms-badge { display: none; }
+      .why-grid { grid-template-columns: 1fr; }
+      .solutions-grid { grid-template-columns:1fr; }
+      .examples-row { grid-template-columns:1fr; }
+      .value-split { grid-template-columns:1fr; gap:24px; }
+      .compare-grid { grid-template-columns:1fr; }
+      .compare-col--bad { border-right:none; border-bottom:1px solid var(--border); }
+      .darbi-grid { grid-template-columns: 1fr; }
+      .darbi-card { border-right: none; border-bottom: 1px solid var(--border); }
+      .darbi-card:last-child { border-bottom: none; }
+      .cta-inner { grid-template-columns: 1fr; }
+      .cta-right { align-items: flex-start; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-top > :first-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ──────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">AIOS.LV</a>
+    <div class="nav-links">
+      <a href="#darbi" class="nav-link" data-i18n="nav_darbi">Darbi</a>
+      <a href="#process" class="nav-link" data-i18n="nav_process">Process</a>
+      <a href="#faq" class="nav-link">FAQ</a>
+      <div class="lang-switch">
+        <button onclick="setLang('lv')" id="lang-lv" class="active">LV</button>
+        <button onclick="setLang('en')" id="lang-en">EN</button>
+      </div>
+      <a href="/anketa.html" class="nav-cta" data-i18n="nav_cta" data-track="nav_cta">Sākt projektu →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <p class="hero-label" data-i18n="hero_label">Tīmekļa projektu izstrāde · Rīga</p>
+      <h1 class="hero-h1" data-i18n-html="hero_h1">
+        No idejas<br>
+        <em>līdz</em> projektam.
+      </h1>
+      <p class="hero-sub" data-i18n="hero_sub">
+        Stratēģija, dizains, saturs un tehnoloģija — vienā pārdomātā procesā. Skaidri soļi, paredzams rezultāts.
+      </p>
+      <div class="hero-actions">
+        <a href="/anketa.html" class="btn-primary" data-i18n="hero_btn1" data-track="hero_sakt_projektu">Sākt projektu</a>
+        <a href="#darbi" class="btn-ghost" data-i18n="hero_btn2" data-track="hero_uzzini_vairak">Apskatīt darbus</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DARBI ─────────────────────────────────────────────────── -->
+<section class="section" id="darbi">
+  <div class="sec-meta">
+    <span class="sec-index">§01</span>
+    <h2 class="sec-display" data-i18n="darbi_display">darbi</h2>
+  </div>
+
+  <div class="darbi-grid">
+
+    <a class="darbi-card" href="https://mhea.lv" target="_blank" rel="noopener">
+      <div class="darbi-browser">
+        <div class="darbi-browser-bar">
+          <div class="darbi-browser-dots"><span></span><span></span><span></span></div>
+          <div class="darbi-browser-url">mhea.lv</div>
+        </div>
+        <div class="darbi-browser-screen">
+          <img src="/screenshots/mhea.png" alt="MHEA mājaslapa" loading="lazy">
+        </div>
+      </div>
+      <div class="darbi-body">
+        <div class="darbi-num">01</div>
+        <div class="darbi-type" data-i18n="darbi_t1">Biedru portāls</div>
+        <div class="darbi-title">MHEA</div>
+        <div class="darbi-desc" data-i18n="darbi_d1">Mazās Hidroenerģijas Asociācijas mājaslapa ar slēgtu biedru zonu, jaunumiem, administrācijas paneli un e-pasta integrāciju.</div>
+        <div class="darbi-tags">Stratēģija · Dizains · Izstrāde · Portāls</div>
+        <div class="darbi-link">mhea.lv →</div>
+      </div>
+    </a>
+
+    <a class="darbi-card" href="https://devbergs.github.io/bike-service-web/index.html" target="_blank" rel="noopener">
+      <div class="darbi-browser">
+        <div class="darbi-browser-bar">
+          <div class="darbi-browser-dots"><span></span><span></span><span></span></div>
+          <div class="darbi-browser-url">devbergs.github.io/bike-service-web</div>
+        </div>
+        <div class="darbi-browser-screen">
+          <img src="/screenshots/bergsvelo.png" alt="VELO.SERVIS mājaslapa" loading="lazy">
+        </div>
+      </div>
+      <div class="darbi-body">
+        <div class="darbi-num">02</div>
+        <div class="darbi-type" data-i18n="darbi_t2">Pakalpojumu mājaslapa</div>
+        <div class="darbi-title">VELO.SERVIS</div>
+        <div class="darbi-desc" data-i18n="darbi_d2">Mobilā veloservisa mājaslapa ar pakalpojumu katalogu, cenrādi un pieprasījumu veidlapu.</div>
+        <div class="darbi-tags">Dizains · Izstrāde</div>
+        <div class="darbi-link">demo →</div>
+      </div>
+    </a>
+
+    <a class="darbi-card" href="https://karlsbergs.lv" target="_blank" rel="noopener">
+      <div class="darbi-browser">
+        <div class="darbi-browser-bar">
+          <div class="darbi-browser-dots"><span></span><span></span><span></span></div>
+          <div class="darbi-browser-url">karlsbergs.lv</div>
+        </div>
+        <div class="darbi-browser-screen">
+          <img src="/screenshots/karlsbergs.png" alt="karlsbergs portfolio" loading="lazy">
+        </div>
+      </div>
+      <div class="darbi-body">
+        <div class="darbi-num">03</div>
+        <div class="darbi-type" data-i18n="darbi_t3">Portfolio</div>
+        <div class="darbi-title">karlsbergs</div>
+        <div class="darbi-desc" data-i18n="darbi_d3">Personīgā portfolio lapa — darbu prezentācija, kompetences un pieredze.</div>
+        <div class="darbi-tags">Dizains · Izstrāde</div>
+        <div class="darbi-link">karlsbergs.lv →</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<div class="divider-full"></div>
+
+<!-- ─── PROCESS ──────────────────────────────────────────────── -->
+<section class="section" id="process">
+  <div class="sec-meta">
+    <span class="sec-index">§02</span>
+    <h2 class="sec-display" data-i18n="proc_display">process</h2>
+  </div>
+
+  <div class="steps-list">
+    <div class="step-row">
+      <span class="step-num">01</span>
+      <div>
+        <div class="step-title" data-i18n="s1_title">Pastāsti par projektu</div>
+        <div class="step-desc" data-i18n="s1_desc">Aizpildi projekta anketu — ~15 minūtes.</div>
+      </div>
+      <span class="step-tag" data-i18n="s1_tag">Anketa</span>
+    </div>
+    <div class="step-row">
+      <span class="step-num">02</span>
+      <div>
+        <div class="step-title" data-i18n="s2_title">Saņem koncepciju</div>
+        <div class="step-desc" data-i18n="s2_desc">Detalizēta projekta koncepcija — cena, saturs, termiņš. Viss saskaņots pirms darba sākuma.</div>
+      </div>
+      <span class="step-tag" data-i18n="s2_tag">Koncepcija</span>
+    </div>
+    <div class="step-row">
+      <span class="step-num">03</span>
+      <div>
+        <div class="step-title" data-i18n="s3_title">Projekts tiek izstrādāts</div>
+        <div class="step-desc" data-i18n="s3_desc">Secīgi posmi — katrs apstiprināts pirms turpināšanas.</div>
+      </div>
+      <span class="step-tag" data-i18n="s3_tag">Izstrāde</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider-full"></div>
+
+<!-- ─── CTA ───────────────────────────────────────────────────── -->
+<div class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-display" data-i18n-html="cta_display">
+      Sāc <em>savu</em><br>projektu.
+    </div>
+    <div class="cta-right">
+      <p class="cta-sub" data-i18n="cta_sub">Aizpildi anketu un saņem pilnu projekta koncepciju.</p>
+      <a href="/anketa.html" class="btn-cta" data-i18n="cta_btn" data-track="cta_aizpildi_anketu">Aizpildi anketu →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── FAQ ───────────────────────────────────────────────────── -->
+<section class="section" id="faq">
+  <div class="sec-meta">
+    <span class="sec-index">§03</span>
+    <h2 class="sec-display" data-i18n="faq_display">faq</h2>
+  </div>
+
+  <div class="faq-list" id="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q1">Cik ilgs ir izstrādes laiks?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a" data-i18n="faq_a1">Atkarīgs no apjoma: vienkārša vienas lapas vietne — 2–4 nedēļas, plašāks projekts ar vairākām lapām — 6–10 nedēļas. Precīzs termiņš tiek noteikts pēc anketas aizpildīšanas.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q2">Ko man jāsagatavo pirms sākam?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a" data-i18n="faq_a2">Tikai atbildes uz anketu — apmēram 15 minūtes. Visu pārējo (koncepciju, tekstus, dizainu) izstrādājam kopā pakāpeniski.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q3">Kāda ir maksājuma kārtība?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a" data-i18n="faq_a3">50% priekšapmaksa pirms darba sākuma, 50% pēc projekta pabeigšanas un nodošanas. Rēķins tiek izsniegts elektroniski.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q4">Vai pēc nodošanas var veikt izmaiņas?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a" data-i18n="faq_a4">Pirmajā mēnesī pēc nodošanas ir iekļauti nelieli labojumi bez papildus maksas. Lielākas izmaiņas tiek vienotas atsevišķi ar papildus piedāvājumu.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q5">Vai jūs uzturiet mājaslapu pēc nodošanas?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a" data-i18n="faq_a5">Ir iespējama tehniskā uzturēšana kā papildus pakalpojums. Tā ietver hosting pārvaldību, atjauninājumus un nelielas satura izmaiņas. Cena pēc vienošanās.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span data-i18n="faq_q6">Vai varu iesaistīties dizaina procesā?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a" data-i18n="faq_a6">Noteikti. Katrs posms beidzas ar apstiprināšanu — tev ir iespēja sniegt atsauksmes pirms turpinām. Mērķis ir rezultāts, ko tu apstiprini, nevis pārsteigums.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">AIOS.LV</div>
+      <p class="footer-tagline" data-i18n="footer_tagline">Strukturēts process tīmekļa projektu izstrādei. Stratēģija, dizains, saturs, tehnoloģija.</p>
+      <p class="footer-contact"><a href="mailto:info@aios.lv">info@aios.lv</a></p>
+      <p class="footer-contact">Rīga, Latvija</p>
+    </div>
+    <div>
+      <div class="footer-col-title" data-i18n="footer_col1">Process</div>
+      <a href="#darbi" class="footer-link" data-i18n="nav_darbi">Darbi</a>
+      <a href="#process" class="footer-link" data-i18n="footer_l1">Process</a>
+      <a href="#faq" class="footer-link">FAQ</a>
+    </div>
+    <div>
+      <div class="footer-col-title" data-i18n="footer_col2">Sākt</div>
+      <a href="/anketa.html" class="footer-link" data-i18n="footer_l4">Projekta anketa</a>
+      <a href="#" onclick="openModal('privacy-modal')" class="footer-link" data-i18n="footer_l5">Privātuma politika</a>
+      <a href="#" onclick="openModal('terms-modal')" class="footer-link" data-i18n="footer_l6">Noteikumi</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 AIOS.LV — Tīmekļa izstrāde Latvijā. <span data-i18n="footer_copy">Visas tiesības aizsargātas.</span></span>
+    <div class="footer-legal">
+      <a href="#" onclick="openModal('privacy-modal')" data-i18n="footer_privacy">Privātums</a>
+      <a href="#" onclick="openModal('terms-modal')" data-i18n="footer_terms">Noteikumi</a>
+      <a href="#" onclick="document.getElementById('cookie-bar').classList.remove('hidden')" data-i18n="footer_cookies">Sīkdatnes</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── COOKIE BANNER ─────────────────────────────────────────── -->
+<div id="cookie-bar" class="hidden">
+  <p class="cookie-text" data-i18n="cookie_text">Mēs izmantojam sīkdatnes, lai uzlabotu lietošanas pieredzi.</p>
+  <div class="cookie-btns">
+    <button class="cookie-acc" onclick="acceptCookies()" data-i18n="cookie_accept">Piekrist</button>
+    <button class="cookie-dec" onclick="declineCookies()" data-i18n="cookie_decline">Noraidīt</button>
+  </div>
+</div>
+
+<!-- ─── PRIVACY MODAL ─────────────────────────────────────────── -->
+<div class="modal-overlay" id="privacy-modal" onclick="if(event.target===this)closeModal('privacy-modal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('privacy-modal')">×</button>
+    <h2 data-i18n="privacy_title">Privātuma politika</h2>
+    <div class="modal-body">
+      <h3 data-i18n="priv_h1">Datu vākšana</h3>
+      <p data-i18n="priv_p1">Mēs vācam tikai tos datus, kurus tu brīvprātīgi sniedz aizpildot projekta anketu: vārds, e-pasts, projekta apraksts. Šie dati tiek izmantoti tikai saziņai ar tevi par projektu.</p>
+      <h3 data-i18n="priv_h2">Sīkdatnes</h3>
+      <p data-i18n="priv_p2">Mēs izmantojam tikai funkcionālās sīkdatnes, kas nepieciešamas lapas darbībai. Mēs neizmantojam reklāmu vai izsekošanas sīkdatnes.</p>
+      <h3 data-i18n="priv_h3">Datu glabāšana</h3>
+      <p data-i18n="priv_p3">Projektu dati tiek glabāti droši un netiek nodoti trešajām pusēm bez tavas piekrišanas.</p>
+      <h3 data-i18n="priv_h4">Saziņa</h3>
+      <p data-i18n="priv_p4">Jautājumu gadījumā raksti: <a href="mailto:info@devberg.lv">info@devberg.lv</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TERMS MODAL ───────────────────────────────────────────── -->
+<div class="modal-overlay" id="terms-modal" onclick="if(event.target===this)closeModal('terms-modal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('terms-modal')">×</button>
+    <h2 data-i18n="terms_title">Pakalpojumu noteikumi</h2>
+    <div class="modal-body">
+      <h3 data-i18n="terms_h1">Pakalpojuma apraksts</h3>
+      <p data-i18n="terms_p1">AIOS DEVELOP sniedz tīmekļa projektu izstrādes pakalpojumus, kas ietver stratēģiju, dizainu, satura izstrādi, tehnoloģisko risinājumu un SEO optimizāciju.</p>
+      <h3 data-i18n="terms_h2">Maksājumi</h3>
+      <p data-i18n="terms_p2">Pakalpojumu apmaksa tiek veikta divos maksājumos: 50% pirms darba sākuma, 50% pēc projekta pabeigšanas. Maksājums tiek veikts 5 darba dienu laikā pēc rēķina saņemšanas.</p>
+      <h3 data-i18n="terms_h3">Izmaiņas un labojumi</h3>
+      <p data-i18n="terms_p3">Pirmajā mēnesī pēc nodošanas ir iekļauti nelieli labojumi bez papildus maksas. Būtiskas izmaiņas tiek saskaņotas ar papildus piedāvājumu.</p>
+      <h3 data-i18n="terms_h4">Intelektuālais īpašums</h3>
+      <p data-i18n="terms_p4">Pēc pilnas apmaksas visas izstrādātā projekta tiesības pāriet pasūtītājam. AIOS DEVELOP patur tiesības izmantot projektu savā portfolio.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── i18n ─────────────────────────────────────────────────────
+  const TRANSLATIONS = {
+    lv: {
+      nav_process: 'Process', nav_posmi: 'Posmi', nav_darbi: 'Darbi', nav_cta: 'Sākt projektu →',
+      hero_h1: 'No idejas<br><em>līdz</em> projektam.',
+      meta_stages: 'Posmi', meta_quality: 'Min. kvalitāte', meta_docs: 'Dokumentēts',
+      cta_display: 'Sāc <em>savu</em><br>projektu.',
+      hero_label: 'Tīmekļa projektu izstrāde · Rīga',
+      hero_sub: 'Stratēģija, dizains, saturs un tehnoloģija — vienā pārdomātā procesā. Skaidri soļi, paredzams rezultāts.',
+      hero_btn1: 'Sākt projektu', hero_btn2: 'Uzzini vairāk',
+      proc_display: 'process',
+      s1_title: 'Pastāsti par projektu', s1_desc: 'Aizpildi projekta anketu — ~15 minūtes.', s1_tag: 'Anketa',
+      s2_title: 'Saņem koncepciju', s2_desc: 'Detalizēta projekta koncepcija — cena, saturs, termiņš. Viss saskaņots pirms darba sākuma.', s2_tag: 'Koncepcija',
+      s3_title: 'Projekts tiek izstrādāts', s3_desc: 'Secīgi posmi — katrs apstiprināts pirms turpināšanas.', s3_tag: 'Izstrāde',
+      svc_display: 'posmi',
+      svc_s1_name: 'Analīze un stratēģija', svc_s1_desc: 'Mērķauditorija, pozicionēšana, USP, konversijas virziens', svc_s1_role: 'Stratēģija',
+      svc_s2_name: 'Struktūra un arhitektūra', svc_s2_desc: 'Lapas struktūra, navigācija, informācijas hierarhija, funnel', svc_s2_role: 'UX',
+      svc_s3_name: 'Saturs un teksti', svc_s3_desc: 'Virsraksti, apraksti, aicinājumi uz darbību, FAQ — klientu valodā', svc_s3_role: 'Copy',
+      svc_s4_name: 'Tehnoloģija un SEO', svc_s4_desc: 'Pareiza platforma, URL struktūra, Schema.org, ātrums, hostings', svc_s4_role: 'Tech',
+      svc_s5_name: 'Dizains', svc_s5_desc: 'Krāsu sistēma, tipogrāfija, layout, vizuālā hierarhija', svc_s5_role: 'UI',
+      svc_check_name: 'Kvalitātes validācija', svc_check_desc: '7 dimensijas, min. 8/10 — ja mazāk, posms tiek atkārtots', svc_check_role: '8/10 min.',
+      why_display: 'kāpēc',
+      w1_title: 'Dokumentēts process', w1_desc: 'Katrs projekta posms ir pierakstīts un apstiprināts. Tev vienmēr ir pilna skaidrība par to, kas tiek darīts un kāpēc.',
+      w2_title: 'Bez pārsteigumiem', w2_desc: 'Koncepcija tiek saskaņota pirms izstrādes sākuma. Zini ko saņemsi — cenu, saturu un termiņu.',
+      w3_title: 'Mērāmi mērķi', w3_desc: 'Mērķi tiek definēti pirmajā posmā. Rezultātu ir iespējams novērtēt, salīdzināt un uzlabot.',
+      w4_title: 'Atkārtojami standarti', w4_desc: 'Katrs projekts tiek izstrādāts pēc vieniem principiem. Kvalitāte nav atkarīga no noskaņojuma vai apstākļiem.',
+      darbi_display: 'darbi',
+      darbi_t1: 'Biedru portāls', darbi_d1: 'Mazās Hidroenerģijas Asociācijas mājaslapa ar slēgtu biedru zonu, jaunumiem, administrācijas paneli un e-pasta integrāciju.',
+      darbi_t2: 'Pakalpojumu mājaslapa', darbi_d2: 'Mobilā veloservisa mājaslapa ar pakalpojumu katalogu, cenrādi un pieprasījumu veidlapu.',
+      darbi_t3: 'Portfolio', darbi_d3: 'Personīgā portfolio lapa — darbu prezentācija, kompetences un pieredze.',
+      cta_sub: 'Aizpildi anketu un saņem pilnu projekta koncepciju.', cta_btn: 'Aizpildi anketu →',
+      faq_display: 'faq',
+      faq_q1: 'Cik ilgs ir izstrādes laiks?', faq_a1: 'Atkarīgs no apjoma: vienkārša vienas lapas vietne — 2–4 nedēļas, plašāks projekts ar vairākām lapām — 6–10 nedēļas. Precīzs termiņš tiek noteikts pēc anketas aizpildīšanas.',
+      faq_q2: 'Ko man jāsagatavo pirms sākam?', faq_a2: 'Tikai atbildes uz anketu — apmēram 15 minūtes. Visu pārējo (koncepciju, tekstus, dizainu) izstrādājam kopā pakāpeniski.',
+      faq_q3: 'Kāda ir maksājuma kārtība?', faq_a3: '50% priekšapmaksa pirms darba sākuma, 50% pēc projekta pabeigšanas un nodošanas. Rēķins tiek izsniegts elektroniski.',
+      faq_q4: 'Vai pēc nodošanas var veikt izmaiņas?', faq_a4: 'Pirmajā mēnesī pēc nodošanas ir iekļauti nelieli labojumi bez papildus maksas. Lielākas izmaiņas tiek vienotas atsevišķi ar papildus piedāvājumu.',
+      faq_q5: 'Vai jūs uzturiet mājaslapu pēc nodošanas?', faq_a5: 'Ir iespējama tehniskā uzturēšana kā papildus pakalpojums. Tā ietver hosting pārvaldību, atjauninājumus un nelielas satura izmaiņas.',
+      faq_q6: 'Vai varu iesaistīties dizaina procesā?', faq_a6: 'Noteikti. Katrs posms beidzas ar apstiprināšanu — tev ir iespēja sniegt atsauksmes pirms turpinām.',
+      footer_tagline: 'Strukturēts process tīmekļa projektu izstrādei. Stratēģija, dizains, saturs, tehnoloģija.',
+      footer_col1: 'Process', footer_col2: 'Sākt',
+      footer_l1: 'Kā tas notiek', footer_l2: 'Posmi', footer_l3: 'Kāpēc šī pieeja',
+      footer_l4: 'Projekta anketa', footer_l5: 'Privātuma politika', footer_l6: 'Noteikumi',
+      footer_copy: 'Visas tiesības aizsargātas.',
+      footer_privacy: 'Privātums', footer_terms: 'Noteikumi', footer_cookies: 'Sīkdatnes',
+      cookie_text: 'Mēs izmantojam sīkdatnes, lai uzlabotu lietošanas pieredzi.',
+      cookie_accept: 'Piekrist', cookie_decline: 'Noraidīt',
+      privacy_title: 'Privātuma politika', terms_title: 'Pakalpojumu noteikumi',
+      priv_h1:'Datu vākšana',priv_p1:'Mēs vācam tikai tos datus, kurus tu brīvprātīgi sniedz aizpildot projekta anketu. Šie dati tiek izmantoti tikai saziņai par projektu.',
+      priv_h2:'Sīkdatnes',priv_p2:'Mēs izmantojam tikai funkcionālās sīkdatnes. Mēs neizmantojam reklāmu vai izsekošanas sīkdatnes.',
+      priv_h3:'Datu glabāšana',priv_p3:'Projektu dati tiek glabāti droši un netiek nodoti trešajām pusēm bez tavas piekrišanas.',
+      priv_h4:'Saziņa',priv_p4:'Jautājumu gadījumā raksti: info@devberg.lv',
+      terms_h1:'Pakalpojuma apraksts',terms_p1:'AIOS DEVELOP sniedz tīmekļa projektu izstrādes pakalpojumus, kas ietver stratēģiju, dizainu, satura izstrādi, tehnoloģisko risinājumu un SEO optimizāciju.',
+      terms_h2:'Maksājumi',terms_p2:'50% pirms darba sākuma, 50% pēc projekta pabeigšanas. Maksājums 5 darba dienu laikā pēc rēķina saņemšanas.',
+      terms_h3:'Izmaiņas un labojumi',terms_p3:'Pirmajā mēnesī iekļauti nelieli labojumi. Būtiskas izmaiņas tiek saskaņotas ar papildus piedāvājumu.',
+      terms_h4:'Intelektuālais īpašums',terms_p4:'Pēc pilnas apmaksas visas tiesības pāriet pasūtītājam. AIOS DEVELOP patur tiesības izmantot projektu savā portfolio.',
+    },
+    en: {
+      nav_process: 'Process', nav_posmi: 'Stages', nav_darbi: 'Work', nav_cta: 'Start project →',
+      hero_h1: 'From idea<br><em>to</em> project.',
+      meta_stages: 'Stages', meta_quality: 'Min. quality', meta_docs: 'Documented',
+      cta_display: 'Start <em>your</em><br>project.',
+      hero_label: 'Web development · Riga',
+      hero_sub: 'Strategy, design, content and technology — in one thoughtful process. Clear steps, predictable results.',
+      hero_btn1: 'Start project', hero_btn2: 'Learn more',
+      proc_display: 'process',
+      s1_title: 'Tell us about your project', s1_desc: 'Fill in the project form — ~15 minutes.', s1_tag: 'Brief',
+      s2_title: 'Receive a concept', s2_desc: 'Detailed project concept — price, scope, timeline. Everything agreed before work begins.', s2_tag: 'Concept',
+      s3_title: 'Project is developed', s3_desc: 'Sequential stages — each approved before continuing.', s3_tag: 'Build',
+      svc_display: 'stages',
+      svc_s1_name: 'Analysis & Strategy', svc_s1_desc: 'Target audience, positioning, USP, conversion direction', svc_s1_role: 'Strategy',
+      svc_s2_name: 'Structure & Architecture', svc_s2_desc: 'Page structure, navigation, information hierarchy, funnel', svc_s2_role: 'UX',
+      svc_s3_name: 'Content & Copy', svc_s3_desc: 'Headlines, descriptions, calls to action, FAQ — in customer language', svc_s3_role: 'Copy',
+      svc_s4_name: 'Technology & SEO', svc_s4_desc: 'Right platform, URL structure, Schema.org, speed, hosting', svc_s4_role: 'Tech',
+      svc_s5_name: 'Design', svc_s5_desc: 'Color system, typography, layout, visual hierarchy', svc_s5_role: 'UI',
+      svc_check_name: 'Quality Validation', svc_check_desc: '7 dimensions, min. 8/10 — if less, the stage is repeated', svc_check_role: '8/10 min.',
+      why_display: 'why',
+      w1_title: 'Documented process', w1_desc: 'Every project stage is written and approved. You always have full clarity on what is being done and why.',
+      w2_title: 'No surprises', w2_desc: 'The concept is agreed before development starts. Know what you\'ll get — price, content and timeline.',
+      w3_title: 'Measurable goals', w3_desc: 'Goals are defined in stage one. Results can be evaluated, compared and improved.',
+      w4_title: 'Repeatable standards', w4_desc: 'Every project is built on the same principles. Quality is independent of mood or circumstances.',
+      darbi_display: 'work',
+      darbi_t1: 'Members portal', darbi_d1: 'Small Hydropower Association website with a private members area, news, admin panel and email integration.',
+      darbi_t2: 'Service website', darbi_d2: 'Mobile bike service site with a service catalogue, pricing and contact form.',
+      darbi_t3: 'Portfolio', darbi_d3: 'Personal portfolio site — project showcase, skills and experience.',
+      cta_sub: 'Fill in the form and receive a full project concept.', cta_btn: 'Fill in the form →',
+      faq_display: 'faq',
+      faq_q1: 'How long does development take?', faq_a1: 'Depends on scope: a simple one-page site — 2–4 weeks, a larger multi-page project — 6–10 weeks. Exact timeline set after the brief.',
+      faq_q2: 'What do I need to prepare?', faq_a2: 'Only answers to the form — about 15 minutes. Everything else (concept, copy, design) we develop together step by step.',
+      faq_q3: 'What is the payment structure?', faq_a3: '50% upfront before work begins, 50% after project delivery. Invoice issued electronically.',
+      faq_q4: 'Can changes be made after delivery?', faq_a4: 'Minor corrections are included for the first month after delivery. Larger changes are agreed separately.',
+      faq_q5: 'Do you maintain the site after delivery?', faq_a5: 'Technical maintenance is available as an additional service — hosting management, updates and minor content changes.',
+      faq_q6: 'Can I be involved in the design process?', faq_a6: 'Absolutely. Each stage ends with an approval step — you give feedback before we continue.',
+      footer_tagline: 'Structured process for web project development. Strategy, design, content, technology.',
+      footer_col1: 'Process', footer_col2: 'Start',
+      footer_l1: 'How it works', footer_l2: 'Stages', footer_l3: 'Why this approach',
+      footer_l4: 'Project brief', footer_l5: 'Privacy policy', footer_l6: 'Terms',
+      footer_copy: 'All rights reserved.',
+      footer_privacy: 'Privacy', footer_terms: 'Terms', footer_cookies: 'Cookies',
+      cookie_text: 'We use cookies to improve your experience.',
+      cookie_accept: 'Accept', cookie_decline: 'Decline',
+      privacy_title: 'Privacy Policy', terms_title: 'Terms of Service',
+      priv_h1:'Data collection',priv_p1:'We only collect data you voluntarily provide via the project form. This data is used solely to communicate with you about your project.',
+      priv_h2:'Cookies',priv_p2:'We only use functional cookies required for the site to operate. We do not use advertising or tracking cookies.',
+      priv_h3:'Data storage',priv_p3:'Project data is stored securely and not shared with third parties without your consent.',
+      priv_h4:'Contact',priv_p4:'For questions: info@devberg.lv',
+      terms_h1:'Service description',terms_p1:'AIOS DEVELOP provides web development services including strategy, design, content, technology and SEO.',
+      terms_h2:'Payments',terms_p2:'50% upfront, 50% after delivery. Payment within 5 business days of invoice.',
+      terms_h3:'Changes',terms_p3:'Minor corrections included in first month. Significant changes agreed separately.',
+      terms_h4:'Intellectual property',terms_p4:'Upon full payment all rights transfer to the client. AIOS DEVELOP retains the right to feature the project in portfolio.',
+    }
+  };
+
+  let currentLang = localStorage.getItem('lang') || 'lv';
+
+  function setLang(lang) {
+    currentLang = lang;
+    localStorage.setItem('lang', lang);
+    applyTranslations();
+    document.getElementById('lang-lv').classList.toggle('active', lang === 'lv');
+    document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+  }
+
+  function applyTranslations() {
+    const t = TRANSLATIONS[currentLang] || TRANSLATIONS.lv;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const key = el.dataset.i18nHtml;
+      if (t[key] !== undefined) el.innerHTML = t[key];
+    });
+    document.documentElement.lang = currentLang;
+  }
+
+  // ── FAQ ───────────────────────────────────────────────────────
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ── Modals ────────────────────────────────────────────────────
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(m => {
+        m.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    }
+  });
+
+  // ── Cookies ───────────────────────────────────────────────────
+  function acceptCookies() {
+    localStorage.setItem('cookie_consent', 'accepted');
+    document.getElementById('cookie-bar').classList.add('hidden');
+  }
+  function declineCookies() {
+    localStorage.setItem('cookie_consent', 'declined');
+    document.getElementById('cookie-bar').classList.add('hidden');
+  }
+
+  // ── Scroll reveal ─────────────────────────────────────────────
+  const revealEls = document.querySelectorAll('.step-row, .posms-row, .why-item, .faq-item');
+  revealEls.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 0.5s ease';
+  });
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  revealEls.forEach(el => io.observe(el));
+
+  // ── Init ──────────────────────────────────────────────────────
+  applyTranslations();
+  document.getElementById('lang-lv').classList.toggle('active', currentLang === 'lv');
+  document.getElementById('lang-en').classList.toggle('active', currentLang === 'en');
+  if (!localStorage.getItem('cookie_consent')) {
+    setTimeout(() => document.getElementById('cookie-bar').classList.remove('hidden'), 1200);
+  }
+</script>
+<script src="/track.js"></script>
+</body>
+</html>

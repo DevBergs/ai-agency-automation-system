@@ -1,0 +1,233 @@
+[
+  {
+    "id": "LY-01",
+    "file": "saas_standard.md",
+    "name": "SaaS Standard",
+    "section_flow": ["hero", "features", "social_proof", "pricing", "faq", "cta"],
+    "industry": ["saas", "dev_tool", "b2b", "productivity"],
+    "content_bias": "mixed",
+    "density": "balanced",
+    "best_styles": ["ST-01", "ST-11", "ST-12"],
+    "notes": "Universālais SaaS ietvars — Hero → Features → Proof → Price → FAQ → CTA"
+  },
+  {
+    "id": "LY-02",
+    "file": "conversion_landing.md",
+    "name": "Conversion Landing",
+    "section_flow": ["hero", "hook", "benefits", "proof", "cta", "proof", "cta"],
+    "industry": ["landing_page", "lead_gen", "offer_page", "ecommerce"],
+    "content_bias": "text",
+    "density": "balanced",
+    "best_styles": ["ST-13", "ST-08", "ST-09"],
+    "notes": "Konversija pirmajā vietā — CTA atkārtojas, proof augsti"
+  },
+  {
+    "id": "LY-03",
+    "file": "freelancer_portfolio.md",
+    "name": "Freelancer Portfolio",
+    "section_flow": ["hero", "portfolio", "benefits", "offer", "process", "journey", "testimonials", "cta"],
+    "industry": ["freelancer", "personal_brand", "web_developer", "designer"],
+    "content_bias": "mixed",
+    "density": "balanced",
+    "best_styles": ["ST-06", "ST-22", "ST-01"],
+    "notes": "Personīgais portfolio — darbi + process + journey"
+  },
+  {
+    "id": "LY-04",
+    "file": "editorial_story.md",
+    "name": "Editorial Story",
+    "section_flow": ["hero", "story", "gallery", "process", "contact"],
+    "industry": ["photography", "agency", "design_studio", "creative"],
+    "content_bias": "visual",
+    "density": "editorial",
+    "best_styles": ["ST-02", "ST-05", "ST-22"],
+    "notes": "Naratīvs ar foto galeriju un procesu — mazāk sekciju, vairāk dziļuma"
+  },
+  {
+    "id": "LY-05",
+    "file": "photographic_storyteller.md",
+    "name": "Photographic Storyteller",
+    "section_flow": ["hero", "photo_feature", "about", "photo_feature", "contact"],
+    "industry": ["photography", "videography", "visual_brand"],
+    "content_bias": "visual",
+    "density": "editorial",
+    "best_styles": ["ST-05", "ST-16", "ST-03"],
+    "notes": "Foto IS saturs — teksts tikai pamatnostādnes"
+  },
+  {
+    "id": "LY-06",
+    "file": "product_showcase.md",
+    "name": "Product Showcase",
+    "section_flow": ["hero", "demo", "features", "specs", "reviews", "buy"],
+    "industry": ["product", "hardware", "consumer_tech", "ecommerce"],
+    "content_bias": "visual",
+    "density": "rich",
+    "best_styles": ["ST-22", "ST-01", "ST-10"],
+    "notes": "Produkts centrā — demo, specifikācijas, reviews"
+  },
+  {
+    "id": "LY-07",
+    "file": "ecommerce_category_showcase.md",
+    "name": "E-Commerce Category Showcase",
+    "section_flow": ["hero", "categories", "featured_products", "promo_banner", "cta"],
+    "industry": ["ecommerce", "retail", "marketplace"],
+    "content_bias": "visual",
+    "density": "rich",
+    "best_styles": ["ST-13", "ST-04", "ST-08"],
+    "notes": "Kategoriju navigācija ar featured produktiem"
+  },
+  {
+    "id": "LY-08",
+    "file": "local_business_hub.md",
+    "name": "Local Business Hub",
+    "section_flow": ["hero", "services", "about", "testimonials", "contact"],
+    "industry": ["restaurant", "local_service", "salon", "clinic", "gym"],
+    "content_bias": "mixed",
+    "density": "balanced",
+    "best_styles": ["ST-04", "ST-09", "ST-01"],
+    "notes": "Vietējais bizness — pakalpojumi + par mums + kontakti"
+  },
+  {
+    "id": "LY-09",
+    "file": "proof_first.md",
+    "name": "Proof First",
+    "section_flow": ["social_proof", "hero", "features", "pricing"],
+    "industry": ["b2b", "enterprise", "saas"],
+    "content_bias": "data",
+    "density": "balanced",
+    "best_styles": ["ST-12", "ST-01", "ST-11"],
+    "notes": "Proof pirms hero — uzticamībai kritisks B2B"
+  },
+  {
+    "id": "LY-10",
+    "file": "directory_platform.md",
+    "name": "Directory Platform",
+    "section_flow": ["hero_search", "listings", "categories", "how_it_works"],
+    "industry": ["directory", "marketplace", "aggregator", "listing_platform"],
+    "content_bias": "data",
+    "density": "rich",
+    "best_styles": ["ST-14", "ST-01"],
+    "notes": "Meklēšana kā pirmā darbība — kategorijas un listing tīkls"
+  },
+  {
+    "id": "LY-11",
+    "file": "magazine_feed.md",
+    "name": "Magazine Feed",
+    "section_flow": ["masthead", "featured_article", "grid_feed", "sidebar"],
+    "industry": ["media", "blog", "news", "journal"],
+    "content_bias": "mixed",
+    "density": "editorial",
+    "best_styles": ["ST-15", "ST-02"],
+    "notes": "Žurnāla masthead + featured + grid rakstu feed"
+  },
+  {
+    "id": "LY-12",
+    "file": "chapter_narrative.md",
+    "name": "Chapter Narrative",
+    "section_flow": ["chapter_1", "chapter_2", "chapter_3", "chapter_4"],
+    "industry": ["brand_story", "cultural_brand", "film", "documentary"],
+    "content_bias": "visual",
+    "density": "editorial",
+    "best_styles": ["ST-16", "ST-15", "ST-03"],
+    "notes": "Lapa kā nodaļas — parallax chapter reveals"
+  },
+  {
+    "id": "LY-13",
+    "file": "scroll_storytelling.md",
+    "name": "Scroll Storytelling",
+    "section_flow": ["sticky_intro", "scroll_section_1", "scroll_section_2", "scroll_section_3", "cta"],
+    "industry": ["product_launch", "narrative_brand", "interactive"],
+    "content_bias": "visual",
+    "density": "editorial",
+    "best_styles": ["ST-16", "ST-17", "ST-07"],
+    "notes": "Sticky scroll sekcijas — katrs skats pārstāj"
+  },
+  {
+    "id": "LY-14",
+    "file": "editorial_grid.md",
+    "name": "Editorial Grid",
+    "section_flow": ["hero", "editorial_grid", "about", "contact"],
+    "industry": ["design_studio", "agency", "architecture"],
+    "content_bias": "visual",
+    "density": "editorial",
+    "best_styles": ["ST-02", "ST-21", "ST-22"],
+    "notes": "Grid-based editorial — foto un teksts grid sistēmā"
+  },
+  {
+    "id": "LY-15",
+    "file": "bento_grid.md",
+    "name": "Bento Grid",
+    "section_flow": ["hero", "bento_features", "stats", "cta"],
+    "industry": ["saas", "app", "consumer_tech"],
+    "content_bias": "mixed",
+    "density": "rich",
+    "best_styles": ["ST-01", "ST-11", "ST-06"],
+    "notes": "Bento grid kā features showcase — dažāda izmēra tile kombinācijas"
+  },
+  {
+    "id": "LY-16",
+    "file": "meta_grid_v2.md",
+    "name": "Meta Grid V2",
+    "section_flow": ["hero", "metrics_grid", "features_table", "integrations", "cta"],
+    "industry": ["b2b_saas", "data_platform", "analytics"],
+    "content_bias": "data",
+    "density": "rich",
+    "best_styles": ["ST-12", "ST-11"],
+    "notes": "Meta-stila dense grid — metriku tiles + features tabula"
+  },
+  {
+    "id": "LY-17",
+    "file": "center_biometric.md",
+    "name": "Center Biometric",
+    "section_flow": ["hero_centered", "bio", "skills", "work", "contact"],
+    "industry": ["personal_brand", "consultant", "speaker"],
+    "content_bias": "mixed",
+    "density": "minimal",
+    "best_styles": ["ST-01", "ST-06", "ST-22"],
+    "notes": "Centrēts bio layout — persona kā primārais elements"
+  },
+  {
+    "id": "LY-18",
+    "file": "stack_diagonal.md",
+    "name": "Stack Diagonal",
+    "section_flow": ["hero_diagonal", "section_stack", "cta"],
+    "industry": ["startup", "radical_brand", "creative"],
+    "content_bias": "visual",
+    "density": "editorial",
+    "best_styles": ["ST-18", "ST-19"],
+    "notes": "Diagonālas sekcijas stacked — anti-rectangle kompozīcija"
+  },
+  {
+    "id": "LY-19",
+    "file": "offset_grid.md",
+    "name": "Offset Grid",
+    "section_flow": ["hero_offset", "offset_features", "gallery_offset", "cta"],
+    "industry": ["design_studio", "creative_agency", "editorial"],
+    "content_bias": "visual",
+    "density": "editorial",
+    "best_styles": ["ST-02", "ST-21", "ST-18"],
+    "notes": "Asimetrisks offset grid — elementi ārpus kolonnas"
+  },
+  {
+    "id": "LY-20",
+    "file": "split_hero.md",
+    "name": "Split Hero",
+    "section_flow": ["hero_split", "features", "testimonials", "cta"],
+    "industry": ["service_business", "consulting", "agency"],
+    "content_bias": "mixed",
+    "density": "balanced",
+    "best_styles": ["ST-01", "ST-06", "ST-02"],
+    "notes": "Split hero fokuss — servisiem ar vizuālu pierādījumu"
+  },
+  {
+    "id": "LY-21",
+    "file": "fullbleed_hero.md",
+    "name": "Fullbleed Hero",
+    "section_flow": ["hero_fullbleed", "about", "work", "contact"],
+    "industry": ["photography", "videography", "visual_brand"],
+    "content_bias": "visual",
+    "density": "minimal",
+    "best_styles": ["ST-05", "ST-16", "ST-03"],
+    "notes": "Fullbleed foto/video hero — minimālas sekcijas pēc tam"
+  }
+]
